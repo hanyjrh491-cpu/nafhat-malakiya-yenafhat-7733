@@ -1534,4 +1534,101 @@
         if (customObj) {
           const loader = new THREE.TextureLoader();
           loader.load(customObj.image, (tex) => {
-            const aspect = tex
+            const aspect = tex.image.width / tex.image.height;
+            const height = 2.7;
+            const width = Math.min(2.6, height * aspect);
+
+            // إنشاء مجسم ثلاثي الأبعاد متعدد الطبقات لإعطاء عمق وسُمك ذهبي للعطر المقصوص
+            const layers = 8;
+            const depth = 0.14;
+            for (let i = 0; i < layers; i++) {
+              const zPos = -depth / 2 + (i / (layers - 1)) * depth;
+              const isEdge = i > 0 && i < layers - 1;
+              const mat = new THREE.MeshStandardMaterial({
+                map: tex,
+                transparent: true,
+                alphaTest: 0.15,
+                color: isEdge ? 0xd4af37 : 0xffffff,
+                metalness: isEdge ? 0.75 : 0.1,
+                roughness: isEdge ? 0.25 : 0.4,
+                side: THREE.DoubleSide
+              });
+              const plane = new THREE.Mesh(new THREE.PlaneGeometry(width, height), mat);
+              plane.position.set(0, 0.05, zPos);
+              currentGroup.add(plane);
+            }
+          });
+        }
+      } else if (type === "atheer" || type === "mirzam") {
+        const isAtheer = type === "atheer";
+        const liquidColor = isAtheer ? 0xe6b83a : 0xc97b18;
+        const capColor = isAtheer ? 0x0b3d91 : 0x111111;
+
+        const glassGeo = new THREE.CylinderGeometry(0.72, 0.72, 2.3, 32);
+        const glassMat = new THREE.MeshPhysicalMaterial({
+          color: liquidColor,
+          metalness: 0.1,
+          roughness: 0.1,
+          transmission: 0.55,
+          transparent: true,
+          opacity: 0.92
+        });
+        const bottle = new THREE.Mesh(glassGeo, glassMat);
+        bottle.position.y = -0.2;
+        currentGroup.add(bottle);
+
+        const labelGeo = new THREE.CylinderGeometry(0.735, 0.735, 1.1, 32, 1, true, -0.7, 1.4);
+        const labelMat = new THREE.MeshStandardMaterial({ color: 0x120d08, metalness: 0.4, roughness: 0.5 });
+        const label = new THREE.Mesh(labelGeo, labelMat);
+        label.position.y = -0.2;
+        currentGroup.add(label);
+
+        const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, 0.22, 32), goldMat);
+        collar.position.y = 1.05;
+        currentGroup.add(collar);
+
+        const capMat = new THREE.MeshStandardMaterial({ color: capColor, metalness: 0.6, roughness: 0.25 });
+        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.75, 32), capMat);
+        cap.position.y = 1.52;
+        currentGroup.add(cap);
+      } else {
+        const base = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.85, 0.45, 32), goldMat);
+        base.position.y = -1.1;
+        currentGroup.add(base);
+
+        const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.35, 0.7, 32), goldMat);
+        stem.position.y = -0.55;
+        currentGroup.add(stem);
+
+        const bowl = new THREE.Mesh(new THREE.SphereGeometry(0.85, 32, 20, 0, Math.PI * 2, 0.3, 2.2), goldMat);
+        bowl.position.y = 0.25;
+        currentGroup.add(bowl);
+
+        const crownTop = new THREE.Mesh(new THREE.ConeGeometry(0.65, 0.75, 16, 1, true), goldMat);
+        crownTop.position.y = 1.05;
+        currentGroup.add(crownTop);
+
+        for (let i = 0; i < 14; i++) {
+          const sGeo = new THREE.SphereGeometry(0.14 + Math.random() * 0.1, 12, 12);
+          const sMat = new THREE.MeshBasicMaterial({ color: 0xf5efe0, transparent: true, opacity: Math.random() * 0.5 });
+          const smoke = new THREE.Mesh(sGeo, sMat);
+          smoke.position.set((Math.random() - 0.5) * 0.25, 0.9 + i * 0.18, (Math.random() - 0.5) * 0.25);
+          currentGroup.add(smoke);
+          smokeParticles.push(smoke);
+        }
+      }
+
+      const pedestal = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.45, 1.55, 0.16, 48),
+        new THREE.MeshStandardMaterial({ color: 0x1a130b, metalness: 0.5, roughness: 0.4 })
+      );
+      pedestal.position.y = -1.42;
+      currentGroup.add(pedestal);
+
+      scene.add(currentGroup);
+    }
+
+    renderProducts();
+  </script>
+</body>
+  </html>
