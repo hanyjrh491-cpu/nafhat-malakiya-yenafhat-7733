@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نفحات ملكية | متجر العطور والبخور الفاخر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root {
+      --bg-dark: #090705;
+      --bg-card: #130f0a;
+      --bg-elevated: #1c160f;
+      --gold-primary: #d4af37;
+      --gold-light: #f6e08b;
+      --gold-dark: #997318;
+      --text-main: #f8f4eb;
+      --text-muted: #b8ab92;
+      --border-gold: rgba(212, 175, 55, 0.28);
+      --shadow-gold: 0 10px 30px rgba(212, 175, 55, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(212, 175, 55, 0.08), transparent 35%),
+        radial-gradient(circle at 80% 70%, rgba(153, 115, 24, 0.07), transparent 40%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* شريط العروض المتحرك */
+    .promo-bar {
+      background: linear-gradient(90deg, #1b1408, #4d3810, #1b1408);
+      border-bottom: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      padding: 8px 15px;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    /* الهيدر */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(9, 7, 5, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 14px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .crown-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.25), rgba(212, 175, 55, 0.05));
+      border: 1px solid var(--gold-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
+    }
+
+    .brand-title h1 {
+      font-family: 'Amiri', serif;
+      font-size: 1.75rem;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-primary), var(--gold-dark));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+    }
+
+    .brand-title span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-outline:hover {
+      background: rgba(212, 175, 55, 0.14);
+      border-color: var(--gold-primary);
+    }
+
+    .btn-cart {
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+      color: #0b0804;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+      transition: transform 0.2s;
+    }
+
+    .btn-cart:hover {
+      transform: translateY(-2px);
+    }
+
+    .cart-badge {
+      background: #090705;
+      color: var(--gold-light);
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+    }
+
+    /* قسم البانر الرئيسي */
+    .hero {
+      text-align: center;
+      padding: 50px 20px 35px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero-crown {
+      font-size: 2.4rem;
+      margin-bottom: 8px;
+      filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.5));
+    }
+
+    .hero h2 {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2.1rem, 5vw, 3.3rem);
+      background: linear-gradient(135deg, #fff3c4, var(--gold-primary), #b6891e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 620px;
+      margin: 0 auto 28px;
+      line-height: 1.7;
+    }
+
+    /* أيقونة العرض ثلاثي الأبعاد المنفردة */
+    .showcase-3d-trigger-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 10px auto 25px;
+    }
+
+    .btn-3d-royal {
+      position: relative;
+      background: linear-gradient(145deg, #1b140b, #0e0a06);
+      border: 1.5px solid var(--gold-primary);
+      border-radius: 22px;
+      padding: 16px 28px;
+      color: var(--gold-light);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+      box-shadow: 0 0 28px rgba(212, 175, 55, 0.25), inset 0 0 15px rgba(212, 175, 55, 0.1);
+      transition: all 0.35s ease;
+      overflow: hidden;
+    }
+
+    .btn-3d-royal::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(246, 224, 139, 0.18), transparent 60%);
+      animation: rotateGlow 6s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes rotateGlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .btn-3d-royal:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 12px 35px rgba(212, 175, 55, 0.42);
+      border-color: var(--gold-light);
+    }
+
+    .icon-3d-orb {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+      color: #090705;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.65rem;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+      flex-shrink: 0;
+    }
+
+    .text-3d-box {
+      text-align: right;
+    }
+
+    .text-3d-box strong {
+      display: block;
+      font-size: 1.08rem;
+      color: var(--gold-light);
+      margin-bottom: 2px;
+    }
+
+    .text-3d-box small {
+      color: var(--text-muted);
+      font-size: 0.83rem;
+    }
+
+    /* التصنيفات */
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 0 20px 30px;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      color: var(--text-muted);
+      padding: 9px 20px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: all 0.25s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+      color: #090705;
+      font-weight: 700;
+      border-color: transparent;
+    }
+
+    /* شبكة المنتجات */
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px 60px;
+      flex: 1;
+      width: 100%;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-gold);
+      border-color: var(--gold-primary);
+    }
+
+    .badge-offer {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: linear-gradient(135deg, #d4af37, #8e6812);
+      color: #090705;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 4px 12px;
+      border-radius: 20px;
+      z-index: 2;
+    }
+
+    .product-img-wrap {
+      width: 100%;
+      height: 250px;
+      background: #0d0a07;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .product-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-cat {
+      font-size: 0.78rem;
+      color: var(--gold-primary);
+      margin-bottom: 4px;
+    }
+
+    .product-title {
+      font-family: 'Amiri', serif;
+      font-size: 1.45rem;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .product-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(212, 175, 55, 0.14);
+      padding-top: 14px;
+      gap: 10px;
+    }
+
+    .price-box {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-current {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .price-old {
+      font-size: 0.82rem;
+      color: #887c68;
+      text-decoration: line-through;
+    }
+
+    .btn-add {
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+      color: #090705;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-add:hover {
+      opacity: 0.9;
+    }
+
+    /* النوافذ المنبثقة (Modals) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-primary);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-gold);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+
+    .modal-header h3 {
+      font-family: 'Amiri', serif;
+      font-size: 1.5rem;
+      color: var(--gold-light);
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-gold);
+      color: var(--text-main);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    /* السلة */
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-elevated);
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      gap: 10px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--gold-primary);
+      background: transparent;
+      color: var(--gold-light);
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      background: #0b0805;
+      border: 1px solid var(--border-gold);
+      color: var(--text-main);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--gold-primary);
+    }
+
+    .btn-whatsapp-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #fff;
+      text-decoration: none;
+      padding: 13px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-top: 10px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.25);
+    }
+
+    .btn-copy-order {
+      width: 100%;
+      background: transparent;
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      padding: 10px;
+      border-radius: 10px;
+      margin-top: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    /* نافذة العرض ثلاثي الأبعاد 3D */
+    .modal-3d-box {
+      max-width: 760px;
+      padding: 18px;
+    }
+
+    #canvas3dContainer {
+      width: 100%;
+      height: 390px;
+      background: radial-gradient(circle at center, #241a0d 0%, #070503 100%);
+      border-radius: 16px;
+      border: 1px solid var(--border-gold);
+      position: relative;
+      overflow: hidden;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #canvas3dContainer:active {
+      cursor: grabbing;
+    }
+
+    .controls-3d-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .item-3d-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-gold);
+      color: var(--text-main);
+      padding: 8px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    .item-3d-btn.active, .item-3d-btn:hover {
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+      color: #090705;
+      font-weight: 700;
+    }
+
+    /* الفوتر وتوقيع الإعداد والتقديم في مكان مناسب وهادئ أسفل الصفحة */
+    footer {
+      background: #060403;
+      border-top: 1px solid var(--border-gold);
+      padding: 28px 20px 22px;
+      text-align: center;
+      margin-top: auto;
+    }
+
+    .footer-brand {
+      font-family: 'Amiri', serif;
+      font-size: 1.4rem;
+      color: var(--gold-primary);
+      margin-bottom: 6px;
+    }
+
+    .footer-sub {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+    }
+
+    .footer-credits {
+      border-top: 1px solid rgba(212, 175, 55, 0.14);
+      padding-top: 14px;
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: #9e917a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .footer-credits span {
+      color: var(--gold-light);
+      font-weight: 500;
+    }
+
+    .footer-credits a {
+      color: var(--gold-primary);
+      text-decoration: none;
+      direction: ltr;
+    }
+
+    .footer-credits a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شريط العروض -->
+  <div class="promo-bar" id="promoBarText">
+    ✨ نفحات ملكية — توصيل سريع لجميع المحافظات • عروض حصرية على العطور الملكية والبخور اليمني الفاخر ✨
+  </div>
+
+  <!-- الهيدر -->
+  <header>
+    <div class="brand">
+      <div class="crown-icon">👑</div>
+      <div class="brand-title">
+        <h1>نفحات ملكية</h1>
+        <span>لأن الذوق الرفيع يستحق العطر الأجمل</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button class="btn-outline" onclick="openAdminAuth()">⚙️ لوحة التحكم</button>
+      <button class="btn-cart" onclick="openCartModal()">
+        🛒 السلة <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- القسم الترحيبي -->
+  <section class="hero">
+    <div class="hero-crown">👑</div>
+    <h2>فخامة العطور الملكية وعبق البخور الأصيل</h2>
+    <p>تشكيلة منتقاة بعناية من أرقى العطور الشرقية والعود المخلوط والبخور العدني واليمني الفاخر لتمنحك حضوراً لا يُنسى.</p>
+
+    <!-- أيقونة العرض ثلاثي الأبعاد المنفردة -->
+    <div class="showcase-3d-trigger-wrap">
+      <button class="btn-3d-royal" onclick="open3DShowcase()">
+        <div class="icon-3d-orb">🔮</div>
+        <div class="text-3d-box">
+          <strong>المعرض الملكي ثلاثي الأبعاد (3D)</strong>
+          <small>اضغط هنا لتحريك وتدوير العطور والمبخرة بيدك 360°</small>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- أزرار التصنيفات -->
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterProducts('all', this)">الكل</button>
+    <button class="filter-btn" onclick="filterProducts('عطور ملكية', this)">عطور ملكية</button>
+    <button class="filter-btn" onclick="filterProducts('بخور فاخر', this)">بخور فاخر</button>
+    <button class="filter-btn" onclick="filterProducts('عروض خاصة', this)">عروض خاصة</button>
+  </div>
+
+  <!-- شبكة المنتجات -->
+  <main class="container">
+    <div class="products-grid" id="productsGrid"></div>
+  </main>
+
+  <!-- نافذة المعرض ثلاثي الأبعاد 3D -->
+  <div class="modal-backdrop" id="modal3D">
+    <div class="modal-box modal-3d-box">
+      <div class="modal-header">
+        <h3>✨ المعاينة التفاعلية ثلاثية الأبعاد (3D)</h3>
+        <button class="close-btn" onclick="closeModal('modal3D')">✕</button>
+      </div>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px; text-align: center;">
+        اسحب بإصبعك أو بالماوس لتدوير المنتج 360 درجة واستكشاف تفاصيل الفخامة
+      </p>
+      <div id="canvas3dContainer"></div>
+      <div class="controls-3d-bar">
+        <button class="item-3d-btn active" onclick="switch3DModel('atheer', this)">عطر أثير الملكي</button>
+        <button class="item-3d-btn" onclick="switch3DModel('mirzam', this)">عطر مرزام بالعود</button>
+        <button class="item-3d-btn" onclick="switch3DModel('incense', this)">مبخرة سنا العنبر</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة سلة التسوق -->
+  <div class="modal-backdrop" id="cartModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>🛒 سلة المشتريات</h3>
+        <button class="close-btn" onclick="closeModal('cartModal')">✕</button>
+      </div>
+
+      <div id="cartItemsList"></div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-top:1px solid var(--border-gold); margin-top:10px;">
+        <span style="color:var(--text-muted);">الإجمالي الكلي:</span>
+        <strong style="font-size:1.25rem; color:var(--gold-light);" id="cartTotal">0 ريال</strong>
+      </div>
+
+      <div id="checkoutForm" style="margin-top:12px;">
+        <div class="form-group">
+          <label>الاسم الكامل *</label>
+          <input type="text" id="custName" class="form-control" placeholder="اكتب اسمك الكريم" oninput="updateWhatsAppHref()">
+        </div>
+        <div class="form-group">
+          <label>رقم الجوال *</label>
+          <input type="tel" id="custPhone" class="form-control" placeholder="مثال: 77xxxxxxx" oninput="updateWhatsAppHref()">
+        </div>
+        <div class="form-group">
+          <label>المدينة / العنوان *</label>
+          <input type="text" id="custAddress" class="form-control" placeholder="مثال: مأرب - شارع الجامعة" oninput="updateWhatsAppHref()">
+        </div>
+
+        <a id="whatsappCheckoutLink" href="#" target="_blank" rel="noopener" class="btn-whatsapp-link" onclick="return validateAndSendWhatsApp(event)">
+          📲 إرسال الطلب مباشرة عبر واتساب
+        </a>
+        <button type="button" class="btn-copy-order" onclick="copyOrderText()">📋 نسخ تفاصيل الطلب يدوياً</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة تسجيل دخول لوحة التحكم -->
+  <div class="modal-backdrop" id="adminAuthModal">
+    <div class="modal-box" style="max-width: 380px; text-align:center;">
+      <div class="modal-header">
+        <h3>🔐 دخول الإدارة</h3>
+        <button class="close-btn" onclick="closeModal('adminAuthModal')">✕</button>
+      </div>
+      <div class="form-group">
+        <label>أدخل الرمز السري للوحة التحكم</label>
+        <input type="password" id="adminPassInput" class="form-control" style="text-align:center; letter-spacing:4px;" placeholder="••••••">
+      </div>
+      <button class="btn-add" style="width:100%; padding:11px;" onclick="verifyAdmin()">دخول</button>
+    </div>
+  </div>
+
+  <!-- نافذة لوحة التحكم -->
+  <div class="modal-backdrop" id="adminPanelModal">
+    <div class="modal-box" style="max-width: 650px;">
+      <div class="modal-header">
+        <h3>⚙️ لوحة إدارة متجر نفحات ملكية</h3>
+        <button class="close-btn" onclick="closeModal('adminPanelModal')">✕</button>
+      </div>
+
+      <!-- إعدادات المتجر -->
+      <div style="background:var(--bg-elevated); padding:14px; border-radius:12px; margin-bottom:18px; border:1px solid var(--border-gold);">
+        <h4 style="color:var(--gold-light); margin-bottom:10px;">إعدادات التواصل والشريط المتحرك</h4>
+        <div class="form-group">
+          <label>رقم واتساب استقبال الطلبات (بدون + أو 00، يبدأ بـ 967)</label>
+          <input type="text" id="adminWhatsappInput" class="form-control" value="967773329391">
+        </div>
+        <div class="form-group">
+          <label>نص شريط العروض العلوي</label>
+          <input type="text" id="adminPromoInput" class="form-control">
+        </div>
+        <button class="btn-add" onclick="saveStoreSettings()">حفظ الإعدادات</button>
+      </div>
+
+      <!-- إضافة منتج جديد -->
+      <div style="background:var(--bg-elevated); padding:14px; border-radius:12px; margin-bottom:18px; border:1px solid var(--border-gold);">
+        <h4 style="color:var(--gold-light); margin-bottom:10px;">➕ إضافة عطر أو بخور جديد</h4>
+        <div class="form-group">
+          <label>اسم المنتج</label>
+          <input type="text" id="prodName" class="form-control" placeholder="مثال: عطر أثير الملكي">
+        </div>
+        <div class="form-group">
+          <label>التصنيف</label>
+          <select id="prodCat" class="form-control">
+            <option value="عطور ملكية">عطور ملكية</option>
+            <option value="بخور فاخر">بخور فاخر</option>
+            <option value="عروض خاصة">عروض خاصة</option>
+          </select>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="form-group">
+            <label>السعر الحالي (ريال)</label>
+            <input type="number" id="prodPrice" class="form-control" placeholder="5000">
+          </div>
+          <div class="form-group">
+            <label>السعر قبل الخصم (اختياري)</label>
+            <input type="number" id="prodOldPrice" class="form-control" placeholder="6500">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>وصف مختصر</label>
+          <input type="text" id="prodDesc" class="form-control" placeholder="عطر فواح هادئ بلمسة من الأناقة...">
+        </div>
+        <div class="form-group">
+          <label>صورة المنتج (اختر من جهازك أو ضع رابط صورة)</label>
+          <input type="file" id="prodImageFile" accept="image/*" class="form-control" style="margin-bottom:8px;">
+          <input type="text" id="prodImageUrl" class="form-control" placeholder="أو الصق رابط الصورة المباشر هنا...">
+        </div>
+        <button class="btn-add" style="width:100%; padding:11px;" onclick="addNewProduct()">نشر المنتج في المتجر</button>
+      </div>
+
+      <!-- قائمة المنتجات الحالية للحذف -->
+      <h4 style="color:var(--gold-light); margin-bottom:10px;">المنتجات المعروضة حالياً</h4>
+      <div id="adminProductsList"></div>
+    </div>
+  </div>
+
+  <!-- التذييل (Footer) مع توقيع الإعداد والتقديم في مكان هادئ ومناسب -->
+  <footer>
+    <div class="footer-brand">👑 نفحات ملكية</div>
+    <div class="footer-sub">لأن الذوق الرفيع يستحق العطر الأجمل • عطور ملكية وبخور يمني فاخر</div>
+    <div class="footer-credits">
+      من إعداد وتقديم / <span>هاني جعره</span>
+      <span>•</span>
+      للتواصل: <a href="https://api.whatsapp.com/send?phone=967773329391" target="_blank" rel="noopener">773329391</a>
+    </div>
+  </footer>
+
+  <script>
+    const ADMIN_PIN = "555083";
+    let storeWhatsapp = localStorage.getItem("nafhat_wa") || "967773329391";
+    let promoText = localStorage.getItem("nafhat_promo") || "✨ نفحات ملكية — توصيل سريع لجميع المحافظات • عروض حصرية على العطور الملكية والبخور اليمني الفاخر ✨";
+
+    const defaultProducts = [
+      {
+        id: 1,
+        name: "عطر أثير (ATHEER)",
+        category: "عطور ملكية",
+        price: 4500,
+        oldPrice: 5500,
+        desc: "عطر فواح هادئ بلمسة من الأناقة الملكية وثبات يدوم طويلاً.",
+        image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 2,
+        name: "عطر مرزام (MIRZAM)",
+        category: "عطور ملكية",
+        price: 5000,
+        oldPrice: 6000,
+        desc: "عطر العود المخلوط بهيبة لا تُقاوم، مصمم لعشاق الفخامة والأصالة.",
+        image: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 3,
+        name: "بخور سنا العنبر الفاخر",
+        category: "بخور فاخر",
+        price: 3500,
+        oldPrice: 4500,
+        desc: "بخور يمني فاخر بعبق العود والعنبر الأصيل يملأ المجالس بالدفء والمهابة.",
+        image: "https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 4,
+        name: "باقة التميز الملكية (أثير + مرزام)",
+        category: "عروض خاصة",
+        price: 8500,
+        oldPrice: 11500,
+        desc: "احصل على عطر أثير الهادئ وعطر مرزام بالعود معاً بسعر العرض الملكي الخاص.",
+        image: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    let products = JSON.parse(localStorage.getItem("nafhat_products")) || defaultProducts;
+    let cart = [];
+    let currentFilter = "all";
+
+    document.getElementById("promoBarText").textContent = promoText;
+
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      grid.innerHTML = "";
+      const filtered = currentFilter === "all" ? products : products.filter(p => p.category === currentFilter);
+
+      filtered.forEach(prod => {
+        const card = document.createElement("div");
+        card.className = "product-card";
+        card.innerHTML = `
+          ${prod.oldPrice ? `<span class="badge-offer">عرض خاص</span>` : ""}
+          <div class="product-img-wrap">
+            <img src="${prod.image}" alt="${prod.name}" onerror="this.src='https://via.placeholder.com/400x300/130f0a/d4af37?text=نفحات+ملكية'">
+          </div>
+          <div class="product-body">
+            <span class="product-cat">${prod.category}</span>
+            <h3 class="product-title">${prod.name}</h3>
+            <p class="product-desc">${prod.desc}</p>
+            <div class="product-footer">
+              <div class="price-box">
+                <span class="price-current">${Number(prod.price).toLocaleString()} ريال</span>
+                ${prod.oldPrice ? `<span class="price-old">${Number(prod.oldPrice).toLocaleString()} ريال</span>` : ""}
+              </div>
+              <button class="btn-add" onclick="addToCart(${prod.id})">+ أضف للسلة</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function filterProducts(cat, btn) {
+      currentFilter = cat;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProducts();
+    }
+
+    function addToCart(id) {
+      const prod = products.find(p => p.id === id);
+      if (!prod) return;
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...prod, qty: 1 });
+      }
+      updateCartUI();
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== id);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cartCount").textContent = count;
+
+      const list = document.getElementById("cartItemsList");
+      if (cart.length === 0) {
+        list.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:20px 0;">السلة فارغة حالياً.. اختر عطرك المفضل!</p>`;
+        document.getElementById("cartTotal").textContent = "0 ريال";
+        updateWhatsAppHref();
+        return;
+      }
+
+      let total = 0;
+      list.innerHTML = cart.map(item => {
+        const sub = item.price * item.qty;
+        total += sub;
+        return `
+          <div class="cart-item">
+            <div>
+              <strong style="color:var(--gold-light); display:block;">${item.name}</strong>
+              <small style="color:var(--text-muted);">${Number(item.price).toLocaleString()} ريال × ${item.qty}</small>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+              <span>${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("cartTotal").textContent = `${total.toLocaleString()} ريال`;
+      updateWhatsAppHref();
+    }
+
+    function buildOrderMessage() {
+      const name = document.getElementById("custName").value.trim() || "غير محدد";
+      const phone = document.getElementById("custPhone").value.trim() || "غير محدد";
+      const address = document.getElementById("custAddress").value.trim() || "غير محدد";
+      let total = 0;
+      let itemsLines = cart.map((item, idx) => {
+        const sub = item.price * item.qty;
+        total += sub;
+        return `${idx + 1}. ${item.name} (الكمية: ${item.qty}) = ${sub.toLocaleString()} ريال`;
+      }).join("\n");
+
+      return `👑 *طلب جديد من متجر نفحات ملكية* 👑\n\n` +
+             `👤 *الاسم:* ${name}\n` +
+             `📱 *الجوال:* ${phone}\n` +
+             `📍 *العنوان:* ${address}\n\n` +
+             `🛍️ *تفاصيل الطلب:*\n${itemsLines}\n\n` +
+             `💰 *الإجمالي الكلي:* ${total.toLocaleString()} ريال`;
+    }
+
+    function updateWhatsAppHref() {
+      const link = document.getElementById("whatsappCheckoutLink");
+      const cleanPhone = storeWhatsapp.replace(/\D/g, "");
+      const msg = encodeURIComponent(buildOrderMessage());
+      link.href = `https://api.whatsapp.com/send?phone=${cleanPhone}&text=${msg}`;
+    }
+
+    function validateAndSendWhatsApp(e) {
+      if (cart.length === 0) {
+        e.preventDefault();
+        alert("يرجى إضافة منتج واحد على الأقل إلى السلة أولاً.");
+        return false;
+      }
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+      if (!name || !phone || !address) {
+        e.preventDefault();
+        alert("يرجى إدخال الاسم ورقم الجوال والعنوان لإرسال الطلب عبر واتساب.");
+        return false;
+      }
+      updateWhatsAppHref();
+      return true;
+    }
+
+    function copyOrderText() {
+      if (cart.length === 0) {
+        alert("السلة فارغة!");
+        return;
+      }
+      navigator.clipboard.writeText(buildOrderMessage()).then(() => {
+        alert("تم نسخ تفاصيل الطلب بنجاح! يمكنك لصقها وإرسالها عبر واتساب.");
+      });
+    }
+
+    function openCartModal() {
+      updateCartUI();
+      document.getElementById("cartModal").classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    /* لوحة التحكم */
+    function openAdminAuth() {
+      document.getElementById("adminPassInput").value = "";
+      document.getElementById("adminAuthModal").classList.add("open");
+    }
+
+    function verifyAdmin() {
+      const entered = document.getElementById("adminPassInput").value.trim();
+      if (entered === ADMIN_PIN) {
+        closeModal("adminAuthModal");
+        document.getElementById("adminWhatsappInput").value = storeWhatsapp;
+        document.getElementById("adminPromoInput").value = promoText;
+        renderAdminProducts();
+        document.getElementById("adminPanelModal").classList.add("open");
+      } else {
+        alert("الرمز السري غير صحيح!");
+      }
+    }
+
+    function saveStoreSettings() {
+      const newWa = document.getElementById("adminWhatsappInput").value.trim();
+      const newPromo = document.getElementById("adminPromoInput").value.trim();
+      if (newWa) {
+        storeWhatsapp = newWa;
+        localStorage.setItem("nafhat_wa", storeWhatsapp);
+      }
+      if (newPromo) {
+        promoText = newPromo;
+        localStorage.setItem("nafhat_promo", promoText);
+        document.getElementById("promoBarText").textContent = promoText;
+      }
+      updateWhatsAppHref();
+      alert("تم حفظ إعدادات المتجر بنجاح!");
+    }
+
+    function addNewProduct() {
+      const name = document.getElementById("prodName").value.trim();
+      const category = document.getElementById("prodCat").value;
+      const price = Number(document.getElementById("prodPrice").value);
+      const oldPrice = Number(document.getElementById("prodOldPrice").value) || null;
+      const desc = document.getElementById("prodDesc").value.trim() || "منتج فاخر من تشكيلة نفحات ملكية.";
+      const fileInput = document.getElementById("prodImageFile");
+      const urlInput = document.getElementById("prodImageUrl").value.trim();
+
+      if (!name || !price) {
+        alert("يرجى كتابة اسم المنتج والسعر.");
+        return;
+      }
+
+      const saveProd = (imgData) => {
+        products.unshift({
+          id: Date.now(),
+          name,
+          category,
+          price,
+          oldPrice,
+          desc,
+          image: imgData || "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80"
+        });
+        localStorage.setItem("nafhat_products", JSON.stringify(products));
+        renderProducts();
+        renderAdminProducts();
+        document.getElementById("prodName").value = "";
+        document.getElementById("prodPrice").value = "";
+        document.getElementById("prodOldPrice").value = "";
+        document.getElementById("prodDesc").value = "";
+        document.getElementById("prodImageUrl").value = "";
+        fileInput.value = "";
+        alert("تمت إضافة المنتج إلى المتجر بنجاح!");
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (e) => saveProd(e.target.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        saveProd(urlInput);
+      }
+    }
+
+    function deleteProduct(id) {
+      if (!confirm("هل تريد حذف هذا المنتج؟")) return;
+      products = products.filter(p => p.id !== id);
+      localStorage.setItem("nafhat_products", JSON.stringify(products));
+      renderProducts();
+      renderAdminProducts();
+    }
+
+    function renderAdminProducts() {
+      const list = document.getElementById("adminProductsList");
+      list.innerHTML = products.map(p => `
+        <div class="cart-item">
+          <div>
+            <strong style="color:var(--gold-light);">${p.name}</strong>
+            <small style="display:block; color:var(--text-muted);">${p.category} • ${p.price} ريال</small>
+          </div>
+          <button class="qty-btn" style="border-color:#e74c3c; color:#e74c3c; width:auto; padding:0 10px;" onclick="deleteProduct(${p.id})">حذف</button>
+        </div>
+      `).join("");
+    }
+
+    /* المعرض ثلاثي الأبعاد 3D باستخدام Three.js */
+    let scene, camera, renderer, currentGroup, smokeParticles = [];
+    let is3DInitialized = false;
+    let isDragging = false, prevX = 0, prevY = 0;
+
+    function open3DShowcase() {
+      document.getElementById("modal3D").classList.add("open");
+      if (!is3DInitialized) {
+        init3DScene();
+        is3DInitialized = true;
+      }
+    }
+
+    function init3DScene() {
+      const container = document.getElementById("canvas3dContainer");
+      scene = new THREE.Scene();
+
+      camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+      camera.position.set(0, 1.2, 6);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(window.devicePixelRatio);
+      container.innerHTML = "";
+      container.appendChild(renderer.domElement);
+
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+      scene.add(ambientLight);
+
+      const goldLight = new THREE.PointLight(0xffd700, 1.8, 20);
+      goldLight.position.set(3, 4, 4);
+      scene.add(goldLight);
+
+      const rimLight = new THREE.PointLight(0x4488ff, 0.9, 20);
+      rimLight.position.set(-4, 2, -3);
+      scene.add(rimLight);
+
+      build3DModel("atheer");
+
+      // التحكم بالماوس واللمس
+      const dom = renderer.domElement;
+      dom.addEventListener("pointerdown", e => {
+        isDragging = true;
+        prevX = e.clientX;
+        prevY = e.clientY;
+      });
+      window.addEventListener("pointerup", () => isDragging = false);
+      dom.addEventListener("pointermove", e => {
+        if (!isDragging || !currentGroup) return;
+        const dx = e.clientX - prevX;
+        const dy = e.clientY - prevY;
+        currentGroup.rotation.y += dx * 0.012;
+        currentGroup.rotation.x = Math.max(-0.5, Math.min(0.6, currentGroup.rotation.x + dy * 0.008));
+        prevX = e.clientX;
+        prevY = e.clientY;
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        if (currentGroup && !isDragging) {
+          currentGroup.rotation.y += 0.006;
+        }
+        smokeParticles.forEach(p => {
+          p.position.y += 0.012;
+          p.material.opacity -= 0.004;
+          if (p.material.opacity <= 0) {
+            p.position.y = 0.8;
+            p.position.x = (Math.random() - 0.5) * 0.25;
+            p.material.opacity = 0.55;
+          }
+        });
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    function switch3DModel(type, btn) {
+      document.querySelectorAll(".item-3d-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      build3DModel(type);
+    }
+
+    function build3DModel(type) {
+      if (currentGroup) scene.remove(currentGroup);
+      smokeParticles = [];
+      currentGroup = new THREE.Group();
+
+      const goldMat = new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.85, roughness: 0.2 });
+
+      if (type === "atheer" || type === "mirzam") {
+        const isAtheer = type === "atheer";
+        const liquidColor = isAtheer ? 0xe6b83a : 0xc97b18;
+        const capColor = isAtheer ? 0x0b3d91 : 0x111111;
+
+        // جسم الزجاجة
+        const glassGeo = new THREE.CylinderGeometry(0.72, 0.72, 2.3, 32);
+        const glassMat = new THREE.MeshPhysicalMaterial({
+          color: liquidColor,
+          metalness: 0.1,
+          roughness: 0.1,
+          transmission: 0.55,
+          transparent: true,
+          opacity: 0.92
+        });
+        const bottle = new THREE.Mesh(glassGeo, glassMat);
+        bottle.position.y = -0.2;
+        currentGroup.add(bottle);
+
+        // ملصق ذهبي فاخر على الزجاجة
+        const labelGeo = new THREE.CylinderGeometry(0.735, 0.735, 1.1, 32, 1, true, -0.7, 1.4);
+        const labelMat = new THREE.MeshStandardMaterial({ color: 0x120d08, metalness: 0.4, roughness: 0.5 });
+        const label = new THREE.Mesh(labelGeo, labelMat);
+        label.position.y = -0.2;
+        currentGroup.add(label);
+
+        // طوق ذهبي
+        const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, 0.22, 32), goldMat);
+        collar.position.y = 1.05;
+        currentGroup.add(collar);
+
+        // الغطاء الملكي
+        const capMat = new THREE.MeshStandardMaterial({ color: capColor, metalness: 0.6, roughness: 0.25 });
+        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.75, 32), capMat);
+        cap.position.y = 1.52;
+        currentGroup.add(cap);
+      } else {
+        // مبخرة سنا العنبر الذهبية
+        const base = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.85, 0.45, 32), goldMat);
+        base.position.y = -1.1;
+        currentGroup.add(base);
+
+        const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.35, 0.7, 32), goldMat);
+        stem.position.y = -0.55;
+        currentGroup.add(stem);
+
+        const bowl = new THREE.Mesh(new THREE.SphereGeometry(0.85, 32, 20, 0, Math.PI * 2, 0.3, 2.2), goldMat);
+        bowl.position.y = 0.25;
+        currentGroup.add(bowl);
+
+        const crownTop = new THREE.Mesh(new THREE.ConeGeometry(0.65, 0.75, 16, 1, true), goldMat);
+        crownTop.position.y = 1.05;
+        currentGroup.add(crownTop);
+
+        // جزيئات دخان البخور المتصاعد
+        for (let i = 0; i < 14; i++) {
+          const sGeo = new THREE.SphereGeometry(0.14 + Math.random() * 0.1, 12, 12);
+          const sMat = new THREE.MeshBasicMaterial({ color: 0xf5efe0, transparent: true, opacity: Math.random() * 0.5 });
+          const smoke = new THREE.Mesh(sGeo, sMat);
+          smoke.position.set((Math.random() - 0.5) * 0.25, 0.9 + i * 0.18, (Math.random() - 0.5) * 0.25);
+          currentGroup.add(smoke);
+          smokeParticles.push(smoke);
+        }
+      }
+
+      // قاعدة عرض دائرية ذهبية
+      const pedestal = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.45, 1.55, 0.16, 48),
+        new THREE.MeshStandardMaterial({ color: 0x1a130b, metalness: 0.5, roughness: 0.4 })
+      );
+      pedestal.position.y = -1.42;
+      currentGroup.add(pedestal);
+
+      scene.add(currentGroup);
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>
