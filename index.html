@@ -32,7 +32,7 @@
 
     html, body {
       width: 100%;
-      max-width: 100%;
+      max-width: 100vw;
       overflow-x: hidden;
       background-color: var(--bg-dark);
       color: var(--text-main);
@@ -47,24 +47,28 @@
       flex-direction: column;
     }
 
-    /* إشعار داخلي أنيق بديل alert */
+    header, section, main, footer, .promo-bar, .search-filter-area, .container, .reviews-section {
+      width: 100%;
+      max-width: 100%;
+    }
+
     .toast-notification {
       position: fixed;
       top: 16px;
       left: 50%;
-      transform: translateX(-50%) translateY(-120px);
+      transform: translateX(-50%) translateY(-130px);
       background: linear-gradient(135deg, #241b0e, #120d06);
       border: 1.5px solid var(--gold-primary);
       color: var(--gold-light);
-      padding: 11px 20px;
+      padding: 10px 18px;
       border-radius: 30px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 700;
       z-index: 9999;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85);
       transition: transform 0.35s ease;
       text-align: center;
-      max-width: 92%;
+      max-width: 90%;
     }
 
     .toast-notification.show {
@@ -72,56 +76,58 @@
     }
 
     .promo-bar {
-      width: 100%;
       background: linear-gradient(90deg, #1b1408, #4d3810, #1b1408);
       border-bottom: 1px solid var(--border-gold);
       color: var(--gold-light);
-      padding: 8px 12px;
+      padding: 7px 12px;
       text-align: center;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 500;
       line-height: 1.4;
     }
 
     header {
-      width: 100%;
       position: sticky;
       top: 0;
       z-index: 90;
       background: rgba(9, 7, 5, 0.96);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-gold);
-      padding: 10px 14px;
+      padding: 10px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       min-width: 0;
+      flex: 1;
     }
 
     .crown-icon {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: radial-gradient(circle, rgba(212, 175, 55, 0.25), rgba(212, 175, 55, 0.05));
       border: 1px solid var(--gold-primary);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       flex-shrink: 0;
-      box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
+    }
+
+    .brand-title {
+      min-width: 0;
     }
 
     .brand-title h1 {
       font-family: 'Amiri', serif;
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       background: linear-gradient(135deg, var(--gold-light), var(--gold-primary), var(--gold-dark));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -130,7 +136,7 @@
     }
 
     .brand-title span {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       color: var(--text-muted);
       display: block;
       white-space: nowrap;
@@ -141,7 +147,7 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
@@ -149,42 +155,38 @@
       background: var(--bg-elevated);
       border: 1px solid var(--border-gold);
       color: var(--gold-light);
-      padding: 7px 9px;
-      border-radius: 10px;
+      padding: 6px 8px;
+      border-radius: 9px;
       cursor: pointer;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      white-space: nowrap;
     }
 
     .btn-outline {
       background: transparent;
       border: 1px solid var(--border-gold);
       color: var(--gold-light);
-      padding: 7px 10px;
-      border-radius: 10px;
+      padding: 6px 9px;
+      border-radius: 9px;
       cursor: pointer;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      white-space: nowrap;
     }
 
     .btn-cart {
       background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
       color: #0b0804;
       border: none;
-      padding: 7px 11px;
-      border-radius: 10px;
+      padding: 6px 10px;
+      border-radius: 9px;
       font-weight: 800;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
-      white-space: nowrap;
+      gap: 4px;
     }
 
     .cart-badge {
@@ -192,90 +194,91 @@
       color: var(--gold-light);
       padding: 1px 6px;
       border-radius: 20px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
     }
 
     /* القسم الترحيبي والأيقونات المرتبة */
     .hero {
-      width: 100%;
       text-align: center;
-      padding: 26px 16px 16px;
-      max-width: 900px;
+      padding: 22px 14px 12px;
+      max-width: 720px;
       margin: 0 auto;
     }
 
     .hero-crown {
-      font-size: 2rem;
+      font-size: 1.9rem;
       margin-bottom: 4px;
-      filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.5));
+      filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.5));
     }
 
     .hero h2 {
       font-family: 'Amiri', serif;
-      font-size: clamp(1.75rem, 5.5vw, 2.9rem);
+      font-size: clamp(1.65rem, 5.5vw, 2.7rem);
       background: linear-gradient(135deg, #fff3c4, var(--gold-primary), #b6891e);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       line-height: 1.25;
     }
 
     .hero p {
       color: var(--text-muted);
-      font-size: 0.92rem;
-      max-width: 600px;
-      margin: 0 auto 18px;
-      line-height: 1.6;
+      font-size: 0.88rem;
+      margin: 0 auto 14px;
+      line-height: 1.55;
     }
 
-    /* شبكة الأزرار التفاعلية المرتبة */
-    .hero-interactive-grid {
+    /* أزرار التفاعل الرئيسية المرتبة */
+    .hero-actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
       width: 100%;
-      max-width: 680px;
-      margin: 0 auto 12px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
     }
 
     .btn-action-card {
       background: linear-gradient(145deg, #1b140b, #0e0a06);
       border: 1.5px solid var(--border-gold);
-      border-radius: 16px;
-      padding: 12px 12px;
+      border-radius: 15px;
+      padding: 11px 12px;
       color: var(--gold-light);
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 10px;
       text-align: right;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
-      transition: transform 0.25s ease, border-color 0.25s ease;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.45);
       width: 100%;
     }
 
-    .btn-action-card:active {
-      transform: scale(0.98);
+    .btn-action-card.ai-featured {
+      background: linear-gradient(135deg, #281c0c 0%, #140e07 100%);
+      border: 1.5px solid var(--gold-primary);
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.22);
     }
 
-    .btn-action-card.ai-featured {
-      grid-column: 1 / -1;
-      background: linear-gradient(135deg, #271c0c 0%, #140e07 100%);
-      border: 1.5px solid var(--gold-primary);
-      box-shadow: 0 0 25px rgba(212, 175, 55, 0.22);
-      padding: 14px 16px;
+    .hero-two-cols {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .hero-two-cols .btn-action-card {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 9px;
     }
 
     .icon-3d-orb {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
       color: #090705;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.35rem;
+      font-size: 1.25rem;
       flex-shrink: 0;
     }
 
@@ -286,80 +289,62 @@
 
     .text-3d-box strong {
       display: block;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       color: var(--gold-light);
-      margin-bottom: 2px;
+      margin-bottom: 1px;
     }
 
     .text-3d-box small {
       display: block;
       color: var(--text-muted);
-      font-size: 0.75rem;
-      line-height: 1.35;
+      font-size: 0.72rem;
+      line-height: 1.3;
     }
 
-    /* شريط المميزات 2x2 على الجوال و 4 أعمدة على الشاشات الكبيرة */
-    .trust-strip {
-      width: 100%;
-      max-width: 1100px;
-      margin: 0 auto 20px;
-      padding: 0 14px;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
-    @media (min-width: 768px) {
-      .trust-strip {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 12px;
-      }
-    }
-
-    .trust-item {
-      background: rgba(19, 15, 10, 0.9);
-      border: 1px solid rgba(212, 175, 55, 0.22);
-      border-radius: 12px;
-      padding: 10px 10px;
+    /* شريط الأيقونتين الصغيرتين (اكتشف الخصومات + دفع آمن) */
+    .mini-badges-row {
       display: flex;
+      justify-content: center;
       align-items: center;
       gap: 8px;
-      font-size: 0.78rem;
-      color: var(--text-main);
-      min-width: 0;
+      margin-top: 2px;
+      width: 100%;
     }
 
-    .trust-item span {
-      font-size: 1.2rem;
-      flex-shrink: 0;
-    }
-
-    .trust-item strong {
-      display: block;
+    .mini-pill-btn {
+      flex: 1;
+      background: rgba(24, 18, 11, 0.95);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 25px;
+      padding: 7px 10px;
       color: var(--gold-light);
-      font-size: 0.8rem;
-      margin-bottom: 1px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
     }
 
-    .trust-item small {
-      color: var(--text-muted);
-      font-size: 0.7rem;
-      display: block;
-      line-height: 1.3;
+    .mini-pill-btn.discounts-pill {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(153, 115, 24, 0.1));
+      border-color: var(--gold-primary);
     }
 
     /* شريط البحث والتصفية */
     .search-filter-area {
-      width: 100%;
-      max-width: 1220px;
-      margin: 0 auto 20px;
+      max-width: 1200px;
+      margin: 6px auto 16px;
       padding: 0 14px;
     }
 
     .search-box-wrap {
       width: 100%;
       max-width: 480px;
-      margin: 0 auto 12px;
+      margin: 0 auto 10px;
       position: relative;
     }
 
@@ -368,9 +353,9 @@
       background: var(--bg-card);
       border: 1px solid var(--border-gold);
       color: var(--text-main);
-      padding: 11px 38px 11px 14px;
+      padding: 10px 36px 10px 14px;
       border-radius: 30px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     .search-input:focus {
@@ -380,16 +365,17 @@
 
     .search-icon {
       position: absolute;
-      right: 14px;
+      right: 13px;
       top: 50%;
       transform: translateY(-50%);
       color: var(--gold-primary);
+      font-size: 0.9rem;
     }
 
     .filters {
       display: flex;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
@@ -397,11 +383,10 @@
       background: var(--bg-card);
       border: 1px solid var(--border-gold);
       color: var(--text-muted);
-      padding: 7px 14px;
+      padding: 6px 13px;
       border-radius: 30px;
       cursor: pointer;
-      font-size: 0.83rem;
-      transition: all 0.2s;
+      font-size: 0.8rem;
     }
 
     .filter-btn.active, .filter-btn:hover {
@@ -412,17 +397,16 @@
     }
 
     .container {
-      width: 100%;
-      max-width: 1220px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 0 14px 36px;
+      padding: 0 14px 30px;
       flex: 1;
     }
 
     .products-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 16px;
       width: 100%;
     }
 
@@ -451,8 +435,8 @@
       background: linear-gradient(135deg, #d4af37, #8e6812);
       color: #090705;
       font-weight: 800;
-      font-size: 0.72rem;
-      padding: 3px 10px;
+      font-size: 0.7rem;
+      padding: 3px 9px;
       border-radius: 20px;
     }
 
@@ -460,18 +444,17 @@
       background: rgba(180, 35, 24, 0.92);
       color: #fff;
       font-weight: 700;
-      font-size: 0.7rem;
-      padding: 3px 10px;
+      font-size: 0.68rem;
+      padding: 3px 9px;
       border-radius: 20px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
     }
 
     .fav-btn {
       position: absolute;
       top: 10px;
       left: 10px;
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       background: rgba(9, 7, 5, 0.8);
       border: 1px solid var(--border-gold);
@@ -481,7 +464,7 @@
       justify-content: center;
       cursor: pointer;
       z-index: 2;
-      font-size: 1rem;
+      font-size: 0.95rem;
     }
 
     .fav-btn.active {
@@ -491,7 +474,7 @@
 
     .product-img-wrap {
       width: 100%;
-      height: 225px;
+      height: 215px;
       background: #0d0a07;
       overflow: hidden;
       cursor: pointer;
@@ -511,7 +494,7 @@
       transform: translateX(-50%);
       background: rgba(9, 7, 5, 0.86);
       color: var(--gold-light);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       padding: 3px 10px;
       border-radius: 12px;
       border: 1px solid var(--border-gold);
@@ -519,7 +502,7 @@
     }
 
     .product-body {
-      padding: 15px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       flex: 1;
@@ -532,40 +515,40 @@
       margin-bottom: 4px;
     }
 
-    .product-cat { font-size: 0.75rem; color: var(--gold-primary); }
-    .product-rating { font-size: 0.75rem; color: #f6e08b; }
+    .product-cat { font-size: 0.74rem; color: var(--gold-primary); }
+    .product-rating { font-size: 0.74rem; color: #f6e08b; }
 
     .product-title {
       font-family: 'Amiri', serif;
-      font-size: 1.38rem;
+      font-size: 1.35rem;
       color: var(--text-main);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
       cursor: pointer;
     }
 
     .product-desc {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
-      line-height: 1.5;
+      line-height: 1.48;
       margin-bottom: 12px;
       flex: 1;
     }
 
     .product-footer {
       border-top: 1px solid rgba(212, 175, 55, 0.14);
-      padding-top: 11px;
+      padding-top: 10px;
     }
 
     .price-row {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
 
-    .price-current { font-size: 1.15rem; font-weight: 800; color: var(--gold-light); }
-    .price-old { font-size: 0.78rem; color: #887c68; text-decoration: line-through; margin-right: 6px; }
-    .product-size { font-size: 0.74rem; color: var(--text-muted); background: var(--bg-elevated); padding: 2px 8px; border-radius: 8px; }
+    .price-current { font-size: 1.12rem; font-weight: 800; color: var(--gold-light); }
+    .price-old { font-size: 0.76rem; color: #887c68; text-decoration: line-through; margin-right: 5px; }
+    .product-size { font-size: 0.72rem; color: var(--text-muted); background: var(--bg-elevated); padding: 2px 8px; border-radius: 8px; }
 
     .card-btns-row {
       display: grid;
@@ -581,7 +564,7 @@
       border-radius: 10px;
       font-weight: 700;
       cursor: pointer;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
     }
 
     .btn-express {
@@ -592,51 +575,50 @@
       border-radius: 10px;
       font-weight: 700;
       cursor: pointer;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
     }
 
     /* آراء العملاء */
     .reviews-section {
-      width: 100%;
-      max-width: 1220px;
-      margin: 6px auto 40px;
+      max-width: 1200px;
+      margin: 6px auto 36px;
       padding: 0 14px;
     }
 
     .section-heading {
       text-align: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .section-heading h3 {
       font-family: 'Amiri', serif;
-      font-size: 1.65rem;
+      font-size: 1.55rem;
       color: var(--gold-light);
     }
 
     .section-heading p {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
     }
 
     .reviews-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
     }
 
     .review-card {
       background: var(--bg-card);
       border: 1px solid var(--border-gold);
-      border-radius: 16px;
-      padding: 15px;
+      border-radius: 15px;
+      padding: 14px;
     }
 
-    .review-stars { color: var(--gold-primary); font-size: 0.88rem; margin-bottom: 5px; }
-    .review-text { font-size: 0.86rem; color: var(--text-main); line-height: 1.55; margin-bottom: 8px; }
-    .review-author { font-size: 0.78rem; color: var(--gold-light); font-weight: 700; }
+    .review-stars { color: var(--gold-primary); font-size: 0.85rem; margin-bottom: 4px; }
+    .review-text { font-size: 0.84rem; color: var(--text-main); line-height: 1.5; margin-bottom: 7px; }
+    .review-author { font-size: 0.76rem; color: var(--gold-light); font-weight: 700; }
 
-    /* النوافذ المنبثقة (متوافقة مع جميع متصفحات وتطبيقات Android WebView) */
+    /* النوافذ المنبثقة */
     .modal-backdrop {
       position: fixed;
       top: 0;
@@ -650,7 +632,7 @@
       align-items: center;
       justify-content: center;
       z-index: 500;
-      padding: 14px;
+      padding: 12px;
     }
 
     .modal-backdrop.open {
@@ -662,10 +644,10 @@
       border: 1.5px solid var(--gold-primary);
       border-radius: 20px;
       width: 100%;
-      max-width: 540px;
+      max-width: 520px;
       max-height: 88vh;
       overflow-y: auto;
-      padding: 18px;
+      padding: 16px;
       position: relative;
       box-shadow: 0 15px 45px rgba(0, 0, 0, 0.9);
     }
@@ -676,13 +658,13 @@
       align-items: center;
       border-bottom: 1px solid var(--border-gold);
       padding-bottom: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       gap: 8px;
     }
 
     .modal-header h3 {
       font-family: 'Amiri', serif;
-      font-size: 1.32rem;
+      font-size: 1.28rem;
       color: var(--gold-light);
     }
 
@@ -690,12 +672,42 @@
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid var(--border-gold);
       color: var(--text-main);
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       cursor: pointer;
       flex-shrink: 0;
-      font-size: 1rem;
+      font-size: 0.95rem;
+    }
+
+    /* بطاقات نافذة الخصومات والدفع الآمن */
+    .offer-item-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-gold);
+      border-radius: 13px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .offer-item-box span.emoji {
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+
+    .offer-item-box strong {
+      display: block;
+      color: var(--gold-light);
+      font-size: 0.9rem;
+      margin-bottom: 2px;
+    }
+
+    .offer-item-box p {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      line-height: 1.45;
     }
 
     /* واجهة مستشار الذكاء الاصطناعي */
@@ -704,12 +716,12 @@
       background: #0b0805;
       border: 1.5px solid var(--gold-primary);
       color: var(--text-main);
-      padding: 11px 13px;
-      border-radius: 14px;
-      font-size: 0.92rem;
-      line-height: 1.55;
+      padding: 10px 12px;
+      border-radius: 13px;
+      font-size: 0.9rem;
+      line-height: 1.5;
       resize: none;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
 
     .ai-prompt-textarea:focus {
@@ -721,48 +733,48 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
 
     .ai-chip {
       background: var(--bg-elevated);
       border: 1px solid var(--border-gold);
       color: var(--gold-light);
-      padding: 6px 10px;
+      padding: 5px 9px;
       border-radius: 20px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       cursor: pointer;
     }
 
     .ai-result-card {
-      margin-top: 14px;
+      margin-top: 13px;
       background: linear-gradient(160deg, #1b140b, #0d0905);
       border: 1.5px solid var(--gold-primary);
-      border-radius: 16px;
-      padding: 14px;
+      border-radius: 15px;
+      padding: 13px;
     }
 
     .ai-analysis-bubble {
       background: rgba(212, 175, 55, 0.12);
       border-right: 3px solid var(--gold-primary);
-      padding: 9px 11px;
+      padding: 8px 10px;
       border-radius: 8px;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       color: var(--text-main);
-      line-height: 1.55;
-      margin-bottom: 12px;
+      line-height: 1.5;
+      margin-bottom: 11px;
     }
 
     .ai-match-flex {
       display: flex;
-      gap: 12px;
+      gap: 11px;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
 
     .ai-match-flex img {
-      width: 85px;
-      height: 85px;
+      width: 80px;
+      height: 80px;
       object-fit: cover;
       border-radius: 12px;
       border: 1.5px solid var(--gold-primary);
@@ -770,53 +782,53 @@
     }
 
     .ai-pairing-box {
-      margin-top: 12px;
-      padding-top: 10px;
+      margin-top: 11px;
+      padding-top: 9px;
       border-top: 1px dashed rgba(212, 175, 55, 0.25);
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
     }
 
     .chests-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin: 16px 0;
+      gap: 9px;
+      margin: 14px 0;
     }
 
     .chest-card {
       background: linear-gradient(145deg, #21180d, #110c07);
       border: 1.5px solid var(--gold-primary);
       border-radius: 14px;
-      padding: 18px 8px;
+      padding: 16px 6px;
       text-align: center;
       cursor: pointer;
     }
 
-    .chest-card span { font-size: 2.2rem; display: block; margin-bottom: 5px; }
-    .chest-card small { color: var(--gold-light); font-weight: 700; font-size: 0.78rem; }
+    .chest-card span { font-size: 2.1rem; display: block; margin-bottom: 4px; }
+    .chest-card small { color: var(--gold-light); font-weight: 700; font-size: 0.75rem; }
 
     .detail-img {
       width: 100%;
-      height: 210px;
+      height: 200px;
       object-fit: cover;
-      border-radius: 14px;
+      border-radius: 13px;
       border: 1px solid var(--border-gold);
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
 
     .notes-box {
       background: var(--bg-elevated);
       border: 1px solid var(--border-gold);
       border-radius: 12px;
-      padding: 11px;
+      padding: 10px;
       margin: 10px 0;
     }
 
-    .notes-box h4 { color: var(--gold-light); font-size: 0.9rem; margin-bottom: 5px; }
+    .notes-box h4 { color: var(--gold-light); font-size: 0.88rem; margin-bottom: 4px; }
 
     .perfume-stats {
       display: grid;
@@ -828,20 +840,20 @@
     .stat-pill {
       background: #0d0a07;
       border: 1px solid rgba(212, 175, 55, 0.2);
-      padding: 8px 10px;
+      padding: 7px 9px;
       border-radius: 10px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
     }
 
-    .stat-pill strong { color: var(--gold-light); display: block; font-size: 0.88rem; }
+    .stat-pill strong { color: var(--gold-light); display: block; font-size: 0.86rem; }
 
     .bundle-banner {
       background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(153, 115, 24, 0.08));
       border: 1px solid var(--gold-primary);
       border-radius: 10px;
       padding: 8px 10px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--gold-light);
       text-align: center;
       margin-bottom: 10px;
@@ -851,12 +863,12 @@
       background: #0e0b07;
       border: 1px dashed var(--gold-primary);
       border-radius: 12px;
-      padding: 9px 11px;
+      padding: 8px 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
 
     .cart-item {
@@ -864,18 +876,18 @@
       justify-content: space-between;
       align-items: center;
       background: var(--bg-elevated);
-      padding: 9px 12px;
-      border-radius: 12px;
+      padding: 8px 11px;
+      border-radius: 11px;
       margin-bottom: 8px;
       border: 1px solid rgba(212, 175, 55, 0.15);
       gap: 8px;
     }
 
-    .qty-controls { display: flex; align-items: center; gap: 7px; }
+    .qty-controls { display: flex; align-items: center; gap: 6px; }
     .qty-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
       border: 1px solid var(--gold-primary);
       background: transparent;
       color: var(--gold-light);
@@ -885,41 +897,41 @@
 
     .coupon-row {
       display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
+      gap: 7px;
+      margin-bottom: 9px;
     }
 
     .payment-methods-box {
       background: var(--bg-elevated);
       border: 1px solid var(--border-gold);
-      border-radius: 14px;
-      padding: 11px;
-      margin-bottom: 12px;
+      border-radius: 13px;
+      padding: 10px;
+      margin-bottom: 11px;
     }
 
     .payment-methods-title {
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       color: var(--gold-light);
       font-weight: 700;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       display: block;
     }
 
     .payment-options-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 7px;
     }
 
     .pay-option-card {
       background: #0b0805;
       border: 1.5px solid rgba(212, 175, 55, 0.25);
-      border-radius: 11px;
-      padding: 9px 6px;
+      border-radius: 10px;
+      padding: 8px 6px;
       text-align: center;
       cursor: pointer;
       color: var(--text-muted);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
     }
 
@@ -931,17 +943,17 @@
 
     .pay-option-card span {
       display: block;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       margin-bottom: 2px;
     }
 
     .bank-details-panel {
       display: none;
-      margin-top: 10px;
+      margin-top: 9px;
       background: #0a0704;
       border: 1px dashed var(--gold-primary);
-      border-radius: 12px;
-      padding: 11px;
+      border-radius: 11px;
+      padding: 10px;
     }
 
     .bank-details-panel.open {
@@ -949,10 +961,10 @@
     }
 
     .bank-info-row {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--text-main);
-      line-height: 1.6;
-      margin-bottom: 8px;
+      line-height: 1.55;
+      margin-bottom: 7px;
       white-space: pre-line;
     }
 
@@ -960,50 +972,51 @@
       background: rgba(212, 175, 55, 0.15);
       border: 1px solid var(--gold-primary);
       color: var(--gold-light);
-      padding: 6px 11px;
+      padding: 5px 10px;
       border-radius: 8px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
 
     .gift-toggle-box {
       background: var(--bg-elevated);
       border: 1px dashed var(--gold-primary);
-      border-radius: 12px;
-      padding: 11px;
-      margin-bottom: 12px;
+      border-radius: 11px;
+      padding: 10px;
+      margin-bottom: 11px;
     }
 
-    .form-group { margin-bottom: 11px; }
-    .form-group label { display: block; font-size: 0.83rem; color: var(--gold-light); margin-bottom: 4px; }
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 0.8rem; color: var(--gold-light); margin-bottom: 4px; }
     .form-control {
       width: 100%;
       background: #0b0805;
       border: 1px solid var(--border-gold);
       color: var(--text-main);
-      padding: 9px 11px;
-      border-radius: 10px;
-      font-size: 0.9rem;
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 0.88rem;
     }
 
     .btn-whatsapp-link {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       width: 100%;
       background: linear-gradient(135deg, #25d366, #128c7e);
       color: #fff;
       text-decoration: none;
-      padding: 12px;
-      border-radius: 12px;
+      padding: 11px;
+      border-radius: 11px;
       font-weight: 700;
-      margin-top: 10px;
+      font-size: 0.9rem;
+      margin-top: 9px;
     }
 
     .btn-copy-order {
@@ -1011,36 +1024,37 @@
       background: transparent;
       border: 1px solid var(--border-gold);
       color: var(--gold-light);
-      padding: 9px;
-      border-radius: 10px;
-      margin-top: 8px;
+      padding: 8px;
+      border-radius: 9px;
+      margin-top: 7px;
       cursor: pointer;
+      font-size: 0.84rem;
     }
 
     .floating-wa-btn {
       position: fixed;
-      bottom: 68px;
-      left: 14px;
+      bottom: 66px;
+      left: 12px;
       background: linear-gradient(135deg, #25d366, #128c7e);
       color: #fff;
-      padding: 9px 14px;
+      padding: 8px 13px;
       border-radius: 30px;
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       display: flex;
       align-items: center;
       gap: 5px;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
       z-index: 95;
     }
 
-    .modal-3d-box { max-width: 720px; padding: 16px; }
+    .modal-3d-box { max-width: 700px; padding: 15px; }
     #canvas3dContainer {
       width: 100%;
-      height: 340px;
+      height: 320px;
       background: radial-gradient(circle at center, #261b0e 0%, #070503 100%);
-      border-radius: 16px;
+      border-radius: 15px;
       border: 1px solid var(--border-gold);
       position: relative;
       overflow: hidden;
@@ -1051,19 +1065,19 @@
     .controls-3d-bar {
       display: flex;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       flex-wrap: wrap;
-      margin-top: 12px;
+      margin-top: 10px;
     }
 
     .item-3d-btn {
       background: var(--bg-elevated);
       border: 1px solid var(--border-gold);
       color: var(--text-main);
-      padding: 7px 12px;
-      border-radius: 10px;
+      padding: 6px 11px;
+      border-radius: 9px;
       cursor: pointer;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
 
     .item-3d-btn.active {
@@ -1072,18 +1086,18 @@
       font-weight: 700;
     }
 
-    .admin-tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+    .admin-tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
     .admin-tab-btn {
       flex: 1;
-      min-width: 95px;
-      padding: 8px 8px;
-      border-radius: 10px;
+      min-width: 90px;
+      padding: 8px 6px;
+      border-radius: 9px;
       border: 1px solid var(--border-gold);
       background: var(--bg-elevated);
       color: var(--text-muted);
       cursor: pointer;
       font-weight: 600;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
 
     .admin-tab-btn.active {
@@ -1100,44 +1114,43 @@
       justify-content: center;
       background-color: #120e09;
       border: 1px dashed var(--gold-primary);
-      border-radius: 12px;
+      border-radius: 11px;
       padding: 10px;
-      min-height: 130px;
+      min-height: 120px;
       margin-bottom: 10px;
     }
 
-    .cutout-preview-box img { max-height: 120px; max-width: 100%; object-fit: contain; }
+    .cutout-preview-box img { max-height: 110px; max-width: 100%; object-fit: contain; }
 
     .sync-status {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: #7bed9f;
       text-align: center;
       padding: 6px;
       background: rgba(46, 213, 115, 0.1);
       border: 1px solid rgba(46, 213, 115, 0.3);
       border-radius: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     footer {
-      width: 100%;
       background: #060403;
       border-top: 1px solid var(--border-gold);
-      padding: 22px 16px 110px;
+      padding: 20px 14px 105px;
       text-align: center;
       margin-top: auto;
     }
 
-    .footer-brand { font-family: 'Amiri', serif; font-size: 1.35rem; color: var(--gold-primary); margin-bottom: 4px; }
-    .footer-sub { color: var(--text-muted); font-size: 0.82rem; margin-bottom: 12px; }
+    .footer-brand { font-family: 'Amiri', serif; font-size: 1.3rem; color: var(--gold-primary); margin-bottom: 4px; }
+    .footer-sub { color: var(--text-muted); font-size: 0.8rem; margin-bottom: 10px; }
     .footer-credits {
       border-top: 1px solid rgba(212, 175, 55, 0.14);
       padding-top: 10px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: #9e917a;
       display: flex;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
     }
     .footer-credits span { color: var(--gold-light); }
@@ -1149,7 +1162,7 @@
   <div id="toastBox" class="toast-notification"></div>
 
   <div class="promo-bar" id="promoBarText">
-    ✨ نفحات ملكية — توصيل سريع لجميع المحافظات • خصم تلقائي عند طلب عبوتين فأكثر + كود الخصم: ROYAL10 ✨
+    ✨ نفحات ملكية — توصيل سريع لجميع المحافظات • كود الخصم الملكي: ROYAL10 ✨
   </div>
 
   <header>
@@ -1173,65 +1186,48 @@
   <section class="hero">
     <div class="hero-crown">👑</div>
     <h2>فخامة العطور الملكية وعبق البخور الأصيل</h2>
-    <p>تشكيلة منتقاة بعناية من أرقى العطور الشرقية والعود المخلوط والبخور العدني واليمني الفاخر لتمنحك حضوراً لا يُنسى.</p>
+    <p>تشكيلة منتقاة بعناية من أرقى العطور الشرقية والعود المخلوط والبخور العدني واليمني الفاخر.</p>
 
-    <div class="hero-interactive-grid">
+    <div class="hero-actions-stack">
+      <!-- أيقونة الذكاء الاصطناعي الرئيسية -->
       <button type="button" class="btn-action-card ai-featured" onclick="openAISommelier()">
         <div class="icon-3d-orb">🤖</div>
         <div class="text-3d-box">
           <strong>مستشار العطور الذكي (AI)</strong>
-          <small>اكتب نوع الرائحة أو الجو الذي تريده وسيرشح لك الذكاء الاصطناعي الأنسب فوراً</small>
+          <small>اكتب نوع الرائحة أو الجو الذي تريده وسيرشح لك الأنسب فوراً</small>
         </div>
       </button>
 
-      <button type="button" class="btn-action-card" onclick="open3DShowcase()">
-        <div class="icon-3d-orb">🔮</div>
-        <div class="text-3d-box">
-          <strong>المعرض ثلاثي الأبعاد</strong>
-          <small>دوّر العطر بيدك 360°</small>
-        </div>
-      </button>
+      <!-- صف المعرض 3D وصندوق الهدية -->
+      <div class="hero-two-cols">
+        <button type="button" class="btn-action-card" onclick="open3DShowcase()">
+          <div class="icon-3d-orb">🔮</div>
+          <div class="text-3d-box">
+            <strong>المعرض 3D</strong>
+            <small>دوّر العطر 360°</small>
+          </div>
+        </button>
 
-      <button type="button" class="btn-action-card" onclick="openGiftChestModal()">
-        <div class="icon-3d-orb">🎁</div>
-        <div class="text-3d-box">
-          <strong>صندوق هديتك</strong>
-          <small>اربح خصماً أو عينة</small>
-        </div>
-      </button>
+        <button type="button" class="btn-action-card" onclick="openGiftChestModal()">
+          <div class="icon-3d-orb">🎁</div>
+          <div class="text-3d-box">
+            <strong>صندوق هديتك</strong>
+            <small>اربح خصماً فورياً</small>
+          </div>
+        </button>
+      </div>
+
+      <!-- أيقونتان صغيرتان مدمجتان: اكتشف الخصومات + دفع آمن -->
+      <div class="mini-badges-row">
+        <button type="button" class="mini-pill-btn discounts-pill" onclick="openModalById('discountsModal')">
+          🏷️ اكتشف الخصومات
+        </button>
+        <button type="button" class="mini-pill-btn" onclick="openModalById('safePaymentModal')">
+          🛡️ دفع آمن
+        </button>
+      </div>
     </div>
   </section>
-
-  <div class="trust-strip">
-    <div class="trust-item">
-      <span>🤖</span>
-      <div>
-        <strong>مستشار ذكاء اصطناعي</strong>
-        <small>يرشح لك العطر الأنسب لذوقك</small>
-      </div>
-    </div>
-    <div class="trust-item">
-      <span>🏦</span>
-      <div>
-        <strong>دفع مرن وآمن</strong>
-        <small>عند الاستلام أو تحويل / حوالة</small>
-      </div>
-    </div>
-    <div class="trust-item">
-      <span>🎁</span>
-      <div>
-        <strong>تغليف هدايا ملكي</strong>
-        <small>مع بطاقة إهداء مجانية</small>
-      </div>
-    </div>
-    <div class="trust-item">
-      <span>🔥</span>
-      <div>
-        <strong>خصومات الباقات</strong>
-        <small>وفر حتى 10% عند طلب عبوتين+</small>
-      </div>
-    </div>
-  </div>
 
   <div class="search-filter-area">
     <div class="search-box-wrap">
@@ -1277,31 +1273,104 @@
   </section>
 
   <a id="floatingWaHelp" href="https://api.whatsapp.com/send?phone=967773329391&text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%81%D9%8A%20%D8%A7%D8%AE%D8%AA%D9%8A%D8%A7%D8%B1%20%D8%B9%D8%B7%D8%B1%20%D9%85%D9%86%20%D9%86%D9%81%D8%AD%D8%A7%D8%AA%20%D9%85%D9%84%D9%83%D9%8A%D8%A9" target="_blank" rel="noopener" class="floating-wa-btn">
-    💬 استشر خبير العطور
+    💬 استشر الخبير
   </a>
+
+  <!-- نافذة اكتشف الخصومات المجمعة -->
+  <div class="modal-backdrop" id="discountsModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>🏷️ العروض والخصومات الملكية</h3>
+        <button type="button" class="close-btn" onclick="closeModal('discountsModal')">✕</button>
+      </div>
+
+      <div class="offer-item-box">
+        <span class="emoji">🔥</span>
+        <div>
+          <strong>خصومات الباقات التلقائية (حتى 10%)</strong>
+          <p>اطلب عبوتين واحصل على خصم <strong>5%</strong> تلقائياً، أو 3 عبوات فأكثر لتحصل على خصم <strong>10% + عينة عطر مجانية</strong>.</p>
+        </div>
+      </div>
+
+      <div class="offer-item-box">
+        <span class="emoji">🎟️</span>
+        <div style="flex:1;">
+          <strong>كود الخصم الفوري: <span id="modalCouponName" style="color:#7bed9f;">ROYAL10</span></strong>
+          <p>يمنحك خصماً مباشراً بنسبة <span id="modalCouponPct">10</span>% عند تطبيقه في سلة المشتريات.</p>
+          <button type="button" class="btn-add" style="margin-top:7px; padding:6px 12px; font-size:0.78rem;" onclick="activateDiscountFromModal()">⚡ تفعيل الكود الآن في السلة</button>
+        </div>
+      </div>
+
+      <div class="offer-item-box">
+        <span class="emoji">🎁</span>
+        <div>
+          <strong>تغليف هدايا ملكي + بطاقة إهداء مجانية</strong>
+          <p>يمكنك تفعيل خيار الإهداء داخل السلة وكتابة عبارة الإهداء التي ستُطبع مع طلبك مجاناً.</p>
+        </div>
+      </div>
+
+      <button type="button" class="btn-express" style="width:100%; padding:10px;" onclick="closeModal('discountsModal'); openGiftChestModal();">
+        🎁 جرّب حظك الآن في صندوق الهدايا الملكي
+      </button>
+    </div>
+  </div>
+
+  <!-- نافذة الدفع الآمن -->
+  <div class="modal-backdrop" id="safePaymentModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>🛡️ طرق الدفع الآمنة والمرنة</h3>
+        <button type="button" class="close-btn" onclick="closeModal('safePaymentModal')">✕</button>
+      </div>
+
+      <div class="offer-item-box">
+        <span class="emoji">💵</span>
+        <div>
+          <strong>الدفع نقداً عند الاستلام</strong>
+          <p>اطلب عطرك الآن وادفع قيمته نقداً بكل أمان عند وصول المندوب إليك.</p>
+        </div>
+      </div>
+
+      <div class="offer-item-box">
+        <span class="emoji">🏦</span>
+        <div>
+          <strong>التحويل البنكي أو الحوالات المالية</strong>
+          <p>متاح التحويل عبر بنك الكريمي، شبكات الصرافة (النجم / الامتياز)، أو المحافظ الإلكترونية داخل السلة مع إرفاق الإشعار.</p>
+        </div>
+      </div>
+
+      <div class="offer-item-box">
+        <span class="emoji">💎</span>
+        <div>
+          <strong>ضمان الجودة والثبات</strong>
+          <p>جميع عطورنا وبخورنا مختارة بعناية فائقة وبتركيز عالٍ يضمن لك الثبات والفوحان.</p>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- نافذة مستشار العطور بالذكاء الاصطناعي (AI) -->
   <div class="modal-backdrop" id="aiSommelierModal">
     <div class="modal-box">
       <div class="modal-header">
-        <h3>🤖 مستشار العطور والبخور الذكي (AI)</h3>
+        <h3>🤖 مستشار العطور الذكي (AI)</h3>
         <button type="button" class="close-btn" onclick="closeModal('aiSommelierModal')">✕</button>
       </div>
 
-      <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:10px; line-height:1.55;">
-        اكتب <strong style="color:var(--gold-light);">نوع الرائحة</strong> أو <strong style="color:var(--gold-light);">الجو والمناسبة</strong> التي تبحث عنها، وسيحلل الذكاء الاصطناعي طلبك ويرشح لك الأنسب من متجرنا:
+      <p style="color:var(--text-muted); font-size:0.84rem; margin-bottom:9px; line-height:1.5;">
+        اكتب <strong style="color:var(--gold-light);">نوع الرائحة</strong> أو <strong style="color:var(--gold-light);">الجو والمناسبة</strong> التي تبحث عنها، وسيحلل الذكاء الاصطناعي طلبك ويرشح لك الأنسب فوراً:
       </p>
 
       <textarea id="aiUserPrompt" class="ai-prompt-textarea" rows="3" placeholder="مثال: أريد عطر عود ثقيل وفخم للمجالس، أو بخور يثبت في البيت..."></textarea>
 
       <div class="ai-chips-wrap">
-        <button type="button" class="ai-chip" onclick="runQuickAIPrompt('أريد عطر عود فخم وثقيل للمجالس والمناسبات الرسمية')">👑 عود فخم للمجالس</button>
-        <button type="button" class="ai-chip" onclick="runQuickAIPrompt('أبحث عن رائحة هادئة ومنعشة للصباح والدوام اليومي')">☀️ هادئ ومنعش للدوام</button>
-        <button type="button" class="ai-chip" onclick="runQuickAIPrompt('أريد بخور يمني أصيل يطيب البيت والمجلس ويثبت')">🔥 بخور أصيل للبيت</button>
-        <button type="button" class="ai-chip" onclick="runQuickAIPrompt('أبحث عن هدية فاخرة ومميزة لشخص غالٍ أو عريس')">🎁 هدية فخمة لشخص غالٍ</button>
+        <button type="button" class="ai-chip" onclick="runQuickAIPrompt('أريد عطر عود فخم وثقيل للمجالس والمناسبات الرسمية')">👑 عود للمجالس</button>
+        <button type="button" class="ai-chip" onclick="runQuickAIPrompt('أبحث عن رائحة هادئة ومنعشة للصباح والدوام اليومي')">☀️ هادئ للدوام</button>
+        <button type="button" class="ai-chip" onclick="runQuickAIPrompt('أريد بخور يمني أصيل يطيب البيت والمجلس ويثبت')">🔥 بخور للبيت</button>
+        <button type="button" class="ai-chip" onclick="runQuickAIPrompt('أبحث عن هدية فاخرة ومميزة لشخص غالٍ أو عريس')">🎁 هدية فخمة</button>
       </div>
 
-      <button type="button" class="btn-add" style="width:100%; padding:12px; font-size:0.94rem;" onclick="analyzeAIScentRequest()">
+      <button type="button" class="btn-add" style="width:100%; padding:11px; font-size:0.92rem;" onclick="analyzeAIScentRequest()">
         ✨ تحليل الذوق وترشيح العطر المناسب
       </button>
 
@@ -1332,14 +1401,14 @@
         <div class="stat-pill"><span>الحجم / الوزن:</span><strong id="detailSize">100 مل</strong></div>
         <div class="stat-pill"><span>الثبات والفوحان:</span><strong>ثبات عالي +24 ساعة</strong></div>
       </div>
-      <p id="detailDesc" style="color:var(--text-main); font-size:0.92rem; line-height:1.55;"></p>
+      <p id="detailDesc" style="color:var(--text-main); font-size:0.9rem; line-height:1.55;"></p>
       <div class="notes-box">
         <h4>🌿 المكونات والنوتات العطرية:</h4>
-        <p id="detailNotes" style="color:var(--text-muted); font-size:0.85rem; line-height:1.55;"></p>
+        <p id="detailNotes" style="color:var(--text-muted); font-size:0.84rem; line-height:1.55;"></p>
       </div>
       <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; gap:10px;">
-        <strong id="detailPrice" style="font-size:1.25rem; color:var(--gold-light);"></strong>
-        <button type="button" id="detailAddBtn" class="btn-add" style="padding:10px 18px; font-size:0.9rem;">+ أضف للسلة الآن</button>
+        <strong id="detailPrice" style="font-size:1.22rem; color:var(--gold-light);"></strong>
+        <button type="button" id="detailAddBtn" class="btn-add" style="padding:10px 18px; font-size:0.88rem;">+ أضف للسلة الآن</button>
       </div>
     </div>
   </div>
@@ -1348,7 +1417,7 @@
   <div class="modal-backdrop" id="modal3D">
     <div class="modal-box modal-3d-box">
       <div class="modal-header">
-        <h3>✨ المعاينة التفاعلية ثلاثية الأبعاد (3D)</h3>
+        <h3>✨ المعاينة ثلاثية الأبعاد (3D)</h3>
         <button type="button" class="close-btn" onclick="closeModal('modal3D')">✕</button>
       </div>
       <div id="canvas3dContainer"></div>
@@ -1369,23 +1438,23 @@
       <div id="upsellSlot"></div>
 
       <div class="coupon-row">
-        <input type="text" id="couponInput" class="form-control" placeholder="لديك كود خصم؟ (مثال: ROYAL10)">
+        <input type="text" id="couponInput" class="form-control" placeholder="كود الخصم (مثال: ROYAL10)">
         <button type="button" class="btn-add" style="white-space:nowrap;" onclick="applyCouponCode()">تطبيق</button>
       </div>
-      <div id="couponFeedback" style="font-size:0.8rem; color:#7bed9f; margin-bottom:10px;"></div>
+      <div id="couponFeedback" style="font-size:0.78rem; color:#7bed9f; margin-bottom:9px;"></div>
 
-      <div style="background:#0d0a07; padding:11px; border-radius:12px; border:1px solid var(--border-gold); margin-bottom:12px;">
-        <div style="display:flex; justify-content:space-between; font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">
+      <div style="background:#0d0a07; padding:10px; border-radius:11px; border:1px solid var(--border-gold); margin-bottom:11px;">
+        <div style="display:flex; justify-content:space-between; font-size:0.84rem; color:var(--text-muted); margin-bottom:4px;">
           <span>المجموع قبل الخصم:</span>
           <span id="cartSubtotal">0 ريال</span>
         </div>
-        <div id="discountRow" style="display:none; justify-content:space-between; font-size:0.85rem; color:#7bed9f; margin-bottom:4px;">
+        <div id="discountRow" style="display:none; justify-content:space-between; font-size:0.84rem; color:#7bed9f; margin-bottom:4px;">
           <span id="discountLabel">الخصم:</span>
           <span id="cartDiscountVal">- 0 ريال</span>
         </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; padding-top:6px; border-top:1px solid rgba(212,175,55,0.18);">
+        <div style="display:flex; justify-content:space-between; align-items:center; padding-top:5px; border-top:1px solid rgba(212,175,55,0.18);">
           <span style="color:var(--gold-light); font-weight:700;">الإجمالي الصافي:</span>
-          <strong style="font-size:1.2rem; color:var(--gold-light);" id="cartTotal">0 ريال</strong>
+          <strong style="font-size:1.18rem; color:var(--gold-light);" id="cartTotal">0 ريال</strong>
         </div>
       </div>
 
@@ -1403,21 +1472,21 @@
         </div>
 
         <div class="bank-details-panel" id="bankDetailsPanel">
-          <div style="font-size:0.82rem; color:var(--gold-primary); font-weight:700; margin-bottom:6px;">
+          <div style="font-size:0.8rem; color:var(--gold-primary); font-weight:700; margin-bottom:5px;">
             بيانات التحويل البنكي / الحوالات والمحافظ:
           </div>
           <div class="bank-info-row" id="bankInfoDisplay"></div>
           <button type="button" class="btn-copy-bank" onclick="copyBankDetails()">📋 نسخ بيانات التحويل</button>
 
-          <div class="form-group" style="margin-bottom:8px;">
+          <div class="form-group" style="margin-bottom:7px;">
             <label>البنك / شبكة الصرافة واسم المحوِّل *</label>
             <input type="text" id="transferSenderInfo" class="form-control" placeholder="مثال: بنك الكريمي / شبكة النجم - باسم محمد..." oninput="updateWhatsAppHref()">
           </div>
-          <div class="form-group" style="margin-bottom:4px;">
+          <div class="form-group" style="margin-bottom:3px;">
             <label>رقم الحوالة / رقم الإشعار (إن وُجد)</label>
             <input type="text" id="transferRefNumber" class="form-control" placeholder="اكتب رقم الحوالة أو رقم العملية..." oninput="updateWhatsAppHref()">
           </div>
-          <small style="color:var(--text-muted); font-size:0.75rem; display:block; margin-top:4px;">
+          <small style="color:var(--text-muted); font-size:0.74rem; display:block; margin-top:4px;">
             * بعد الضغط على زر الإرسال، يمكنك إرفاق صورة إشعار التحويل مباشرة في محادثة واتساب.
           </small>
         </div>
@@ -1425,11 +1494,11 @@
 
       <div id="checkoutForm">
         <div class="gift-toggle-box">
-          <label style="display:flex; align-items:center; gap:8px; cursor:pointer; color:var(--gold-light); font-weight:700; font-size:0.85rem;">
+          <label style="display:flex; align-items:center; gap:7px; cursor:pointer; color:var(--gold-light); font-weight:700; font-size:0.82rem;">
             <input type="checkbox" id="isGiftCheck" onchange="toggleGiftBox()"> 🎁 إرسال الطلب كهدية (تغليف فاخر + بطاقة إهداء)
           </label>
-          <div id="giftInputs" style="display:none; margin-top:9px;">
-            <input type="text" id="giftToName" class="form-control" placeholder="اسم المُهدى إليه..." style="margin-bottom:8px;" oninput="updateWhatsAppHref()">
+          <div id="giftInputs" style="display:none; margin-top:8px;">
+            <input type="text" id="giftToName" class="form-control" placeholder="اسم المُهدى إليه..." style="margin-bottom:7px;" oninput="updateWhatsAppHref()">
             <input type="text" id="giftCardMsg" class="form-control" placeholder="عبارة الإهداء على البطاقة..." oninput="updateWhatsAppHref()">
           </div>
         </div>
@@ -1456,7 +1525,7 @@
 
   <!-- نافذة دخول الإدارة -->
   <div class="modal-backdrop" id="adminAuthModal">
-    <div class="modal-box" style="max-width: 360px; text-align:center;">
+    <div class="modal-box" style="max-width: 350px; text-align:center;">
       <div class="modal-header">
         <h3>🔐 دخول الإدارة</h3>
         <button type="button" class="close-btn" onclick="closeModal('adminAuthModal')">✕</button>
@@ -1465,13 +1534,13 @@
         <label>أدخل الرمز السري للوحة التحكم</label>
         <input type="password" id="adminPassInput" class="form-control" style="text-align:center; letter-spacing:4px;" placeholder="••••••">
       </div>
-      <button type="button" class="btn-add" style="width:100%; padding:11px;" onclick="verifyAdmin()">دخول</button>
+      <button type="button" class="btn-add" style="width:100%; padding:10px;" onclick="verifyAdmin()">دخول</button>
     </div>
   </div>
 
   <!-- نافذة لوحة التحكم السحابية -->
   <div class="modal-backdrop" id="adminPanelModal">
-    <div class="modal-box" style="max-width: 650px;">
+    <div class="modal-box" style="max-width: 640px;">
       <div class="modal-header">
         <h3>⚙️ لوحة إدارة متجر نفحات ملكية</h3>
         <button type="button" class="close-btn" onclick="closeModal('adminPanelModal')">✕</button>
@@ -1486,8 +1555,8 @@
       </div>
 
       <div id="tabProducts" class="admin-section active">
-        <div style="background:var(--bg-elevated); padding:13px; border-radius:12px; margin-bottom:14px; border:1px solid var(--border-gold);">
-          <h4 style="color:var(--gold-light); margin-bottom:10px;">➕ إضافة عطر أو بخور جديد للجميع</h4>
+        <div style="background:var(--bg-elevated); padding:12px; border-radius:11px; margin-bottom:13px; border:1px solid var(--border-gold);">
+          <h4 style="color:var(--gold-light); margin-bottom:9px; font-size:0.95rem;">➕ إضافة عطر أو بخور جديد للجميع</h4>
           <div class="form-group">
             <label>اسم المنتج</label>
             <input type="text" id="prodName" class="form-control" placeholder="مثال: عطر أثير الملكي">
@@ -1526,62 +1595,21 @@
           </div>
           <div class="form-group">
             <label>صورة المنتج (من جهازك أو رابط)</label>
-            <input type="file" id="prodImageFile" accept="image/*" class="form-control" style="margin-bottom:8px;">
+            <input type="file" id="prodImageFile" accept="image/*" class="form-control" style="margin-bottom:7px;">
             <input type="text" id="prodImageUrl" class="form-control" placeholder="أو الصق رابط الصورة المباشر هنا...">
           </div>
-          <button type="button" class="btn-add" id="btnPublishProd" style="width:100%; padding:11px;" onclick="addNewProduct()">☁️ نشر المنتج لجميع الزبائن</button>
+          <button type="button" class="btn-add" id="btnPublishProd" style="width:100%; padding:10px;" onclick="addNewProduct()">☁️ نشر المنتج لجميع الزبائن</button>
         </div>
 
-        <h4 style="color:var(--gold-light); margin-bottom:10px;">المنتجات المعروضة حالياً</h4>
+        <h4 style="color:var(--gold-light); margin-bottom:9px; font-size:0.95rem;">المنتجات المعروضة حالياً</h4>
         <div id="adminProductsList"></div>
       </div>
 
       <div id="tab3D" class="admin-section">
-        <div style="background:var(--bg-elevated); padding:13px; border-radius:12px; margin-bottom:14px; border:1px solid var(--border-gold);">
-          <h4 style="color:var(--gold-light); margin-bottom:6px;">✂️ إضافة عطر للمعرض ثلاثي الأبعاد (قص تلقائي)</h4>
+        <div style="background:var(--bg-elevated); padding:12px; border-radius:11px; margin-bottom:13px; border:1px solid var(--border-gold);">
+          <h4 style="color:var(--gold-light); margin-bottom:6px; font-size:0.95rem;">✂️ إضافة عطر للمعرض ثلاثي الأبعاد (قص تلقائي)</h4>
           <div class="form-group">
             <label>اسم العطر في المعرض 3D</label>
             <input type="text" id="item3DName" class="form-control" placeholder="مثال: عطر الفلامينغو الملكي">
           </div>
-          <div class="form-group">
-            <label>اختر صورة العطر</label>
-            <input type="file" id="item3DFile" accept="image/*" class="form-control" onchange="handle3DImageUpload(event)">
-          </div>
-          <div class="form-group">
-            <label style="display:flex; justify-content:space-between;">
-              <span>حساسية قص الخلفية التلقائي:</span>
-              <span id="toleranceVal" style="color:var(--gold-primary);">42</span>
-            </label>
-            <input type="range" id="cutoutTolerance" min="10" max="110" value="42" style="width:100%; accent-color:var(--gold-primary);" oninput="document.getElementById('toleranceVal').textContent=this.value; reprocess3DCutout();">
-          </div>
-          <div class="cutout-preview-box" id="cutoutPreviewBox">
-            <span style="color:var(--text-muted); font-size:0.82rem;">معاينة العطر بعد قص الخلفية ستظهر هنا</span>
-          </div>
-          <button type="button" class="btn-add" id="btnSave3D" style="width:100%; padding:11px;" onclick="saveCustom3DItem()">☁️ نشر العطر في المعرض 3D للجميع</button>
-        </div>
-        <h4 style="color:var(--gold-light); margin-bottom:10px;">العطور المضافة في المعرض 3D</h4>
-        <div id="admin3DList"></div>
-      </div>
-
-      <div id="tabGeneral" class="admin-section">
-        <div style="background:var(--bg-elevated); padding:13px; border-radius:12px; border:1px solid var(--border-gold); margin-bottom:12px;">
-          <h4 style="color:var(--gold-light); margin-bottom:10px;">🏦 إعدادات الحسابات البنكية والحوالات</h4>
-          <div class="form-group">
-            <label>اسم مستلم الحوالات (الرباعي)</label>
-            <input type="text" id="adminRecipientNameInput" class="form-control" value="هاني إبراهيم أحمد صالح">
-          </div>
-          <div class="form-group">
-            <label>رقم المحفظة الإلكترونية / الجوال للتحويل (جيب / ون كاش / فلوسك)</label>
-            <input type="text" id="adminWalletNumInput" class="form-control" value="773329391">
-          </div>
-          <div class="form-group">
-            <label>أرقام الحسابات البنكية وشبكات الصرافة (الكريمي / النجم / الامتياز...)</label>
-            <textarea id="adminBankInfoInput" class="form-control" rows="3" placeholder="اكتب هنا رقم حسابك في بنك الكريمي (يمني وسعودي) وشبكات الصرافة المعتمدة..."></textarea>
-          </div>
-        </div>
-
-        <div style="background:var(--bg-elevated); padding:13px; border-radius:12px; border:1px solid var(--border-gold);">
-          <h4 style="color:var(--gold-light); margin-bottom:10px;">إعدادات التواصل والكوبونات والعملة</h4>
-          <div class="form-group">
-            <label>رقم واتساب استقبال الطلبات (يبدأ بـ 967)</label>
-            <input type="text" id="adminW
+          <div class="form-gr
