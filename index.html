@@ -1602,4 +1602,1387 @@
           </div>
           <button type="button" class="btn-add" id="btnSave3D" style="width:100%; padding:10px;" onclick="saveCustom3DItem()">☁️ نشر العطر في المعرض 3D للجميع</button>
         </div>
-        <h4 style="color:var(--gold-light); margin-bo
+        <h4 style="color:var(--gold-light); margin-bottom:9px; font-size:0.95rem;">العطور المضافة في المعرض 3D</h4>
+        <div id="admin3DList"></div>
+      </div>
+
+      <div id="tabGeneral" class="admin-section">
+        <div style="background:var(--bg-elevated); padding:12px; border-radius:11px; border:1px solid var(--border-gold); margin-bottom:11px;">
+          <h4 style="color:var(--gold-light); margin-bottom:9px; font-size:0.95rem;">🏦 إعدادات الحسابات البنكية والحوالات</h4>
+          <div class="form-group">
+            <label>اسم مستلم الحوالات (الرباعي)</label>
+            <input type="text" id="adminRecipientNameInput" class="form-control" value="هاني إبراهيم أحمد صالح">
+          </div>
+          <div class="form-group">
+            <label>رقم المحفظة الإلكترونية / الجوال للتحويل (جيب / ون كاش / فلوسك)</label>
+            <input type="text" id="adminWalletNumInput" class="form-control" value="773329391">
+          </div>
+          <div class="form-group">
+            <label>أرقام الحسابات البنكية وشبكات الصرافة (الكريمي / النجم / الامتياز...)</label>
+            <textarea id="adminBankInfoInput" class="form-control" rows="3" placeholder="اكتب هنا رقم حسابك في بنك الكريمي (يمني وسعودي) وشبكات الصرافة المعتمدة..."></textarea>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-elevated); padding:12px; border-radius:11px; border:1px solid var(--border-gold);">
+          <h4 style="color:var(--gold-light); margin-bottom:9px; font-size:0.95rem;">إعدادات التواصل والكوبونات والعملة</h4>
+          <div class="form-group">
+            <label>رقم واتساب استقبال الطلبات (يبدأ بـ 967)</label>
+            <input type="text" id="adminWhatsappInput" class="form-control" value="967773329391">
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div class="form-group">
+              <label>كود الخصم الترويجي</label>
+              <input type="text" id="adminCouponCodeInput" class="form-control" value="ROYAL10">
+            </div>
+            <div class="form-group">
+              <label>نسبة خصم الكود (%)</label>
+              <input type="number" id="adminCouponPercentInput" class="form-control" value="10">
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div class="form-group">
+              <label>سعر صرف الريال السعودي (باليمني)</label>
+              <input type="number" id="adminSarRateInput" class="form-control" value="140">
+            </div>
+            <div class="form-group">
+              <label>حد التوصيل المجاني (ريال يمني)</label>
+              <input type="number" id="adminFreeShipInput" class="form-control" value="15000">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>نص شريط العروض العلوي</label>
+            <input type="text" id="adminPromoInput" class="form-control">
+          </div>
+          <button type="button" class="btn-add" style="width:100%; padding:10px;" onclick="saveStoreSettings()">☁️ حفظ جميع الإعدادات للجميع</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-brand">👑 نفحات ملكية</div>
+    <div class="footer-sub">لأن الذوق الرفيع يستحق العطر الأجمل • عطور ملكية وبخور يمني فاخر</div>
+    <div class="footer-credits">
+      من إعداد وتقديم / <span>هاني جعره</span>
+      <span>•</span>
+      للتواصل: <a href="https://api.whatsapp.com/send?phone=967773329391" target="_blank" rel="noopener">773329391</a>
+    </div>
+  </footer>
+
+  <script>
+    var FIREBASE_DB_URL = "https://nafhat-malakiya-default-rtdb.firebaseio.com";
+    var ADMIN_PIN = "555083";
+    var storeWhatsapp = "967773329391";
+    var sarExchangeRate = 140;
+    var freeShippingThreshold = 15000;
+    var couponCode = "ROYAL10";
+    var couponPercent = 10;
+    var activeCouponDiscount = 0;
+    var wonGiftText = "";
+    try { wonGiftText = localStorage.getItem("nafhat_won_gift") || ""; } catch (e) {}
+    var currentCurrency = "YER";
+    var selectedPaymentMethod = "cod";
+
+    var paymentRecipientName = "هاني إبراهيم أحمد صالح";
+    var paymentWalletNumber = "773329391";
+    var paymentBankInfo = "التحويل عبر بنك الكريمي أو شبكات الصرافة (النجم / الامتياز / داديه) باسم المستلم أعلاه، أو عبر المحافظ الإلكترونية للرقم 773329391.";
+
+    var promoText = "✨ نفحات ملكية — توصيل سريع لجميع المحافظات • كود الخصم الملكي: ROYAL10 ✨";
+
+    var defaultProducts = [
+      {
+        id: 1,
+        name: "عطر أثير (ATHEER)",
+        category: "عطور ملكية",
+        size: "100 مل",
+        price: 4500,
+        oldPrice: 5500,
+        desc: "عطر فواح هادئ بلمسة من الأناقة الملكية وثبات يدوم طويلاً.",
+        notes: "الافتتاحية: البرغموت والهيل • القلب: الياسمين وخشب الصندل • القاعدة: المسك الأبيض والعنبر الدافئ.",
+        image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 2,
+        name: "عطر مرزام (MIRZAM)",
+        category: "عطور ملكية",
+        size: "100 مل",
+        price: 5000,
+        oldPrice: 6000,
+        desc: "عطر العود المخلوط بهيبة لا تُقاوم، مصمم لعشاق الفخامة والأصالة.",
+        notes: "الافتتاحية: الزعفران وجوزة الطيب • القلب: دهن العود المعتق والورد الطائفي • القاعدة: البخور الملكي والجلود الفاخرة.",
+        image: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 3,
+        name: "بخور سنا العنبر الفاخر",
+        category: "بخور فاخر",
+        size: "علبة ملكية",
+        price: 3500,
+        oldPrice: 4500,
+        desc: "بخور يمني فاخر بعبق العود والعنبر الأصيل يملأ المجالس بالدفء والمهابة.",
+        notes: "دقة العود الطبيعي المشبعة بالعنبر الخام، الظفر العدني، المسك، ودهن الورد المركز.",
+        image: "https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 4,
+        name: "باقة التميز الملكية (أثير + مرزام)",
+        category: "عروض خاصة",
+        size: "عبوتان 100 مل",
+        price: 8500,
+        oldPrice: 11500,
+        desc: "احصل على عطر أثير الهادئ وعطر مرزام بالعود معاً بسعر العرض الملكي الخاص.",
+        notes: "تجمع بين انتعاش أثير الصباحي وفخامة مرزام للمناسبات والمجالس.",
+        image: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    var products = defaultProducts.slice();
+    var custom3DItems = [];
+    var favorites = [];
+    try { favorites = JSON.parse(localStorage.getItem("nafhat_favs")) || []; } catch (e) {}
+    var cart = [];
+    var currentFilter = "all";
+
+    var toastTimer = null;
+    function showToast(msg) {
+      var el = document.getElementById("toastBox");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() {
+        el.classList.remove("show");
+      }, 3000);
+    }
+
+    function normalizeList(raw) {
+      if (!raw) return [];
+      if (Array.isArray(raw)) return raw.filter(Boolean);
+      if (typeof raw === "object") {
+        return Object.keys(raw).map(function(k) { return raw[k]; }).filter(Boolean);
+      }
+      return [];
+    }
+
+    function openModalById(id) {
+      var el = document.getElementById(id);
+      if (el) {
+        el.style.display = "block";
+        el.classList.add("open");
+      }
+    }
+
+    function closeModal(id) {
+      var el = document.getElementById(id);
+      if (el) {
+        el.style.display = "none";
+        el.classList.remove("open");
+      }
+    }
+
+    function activateDiscountFromModal() {
+      activeCouponDiscount = couponPercent;
+      var inp = document.getElementById("couponInput");
+      if (inp) inp.value = couponCode;
+      closeModal("discountsModal");
+      showToast("✅ تم تفعيل كود الخصم (" + couponCode + ") بنسبة " + couponPercent + "%!");
+      if (cart.length > 0) openCartModal();
+    }
+
+    /* محرك الذكاء الاصطناعي لتحليل وصف الرائحة والجو */
+    function normalizeArabic(str) {
+      return (str || "")
+        .toLowerCase()
+        .replace(/[\u064B-\u065F]/g, "")
+        .replace(/[أإآ]/g, "ا")
+        .replace(/ة/g, "ه")
+        .replace(/ى/g, "ي");
+    }
+
+    function openAISommelier() {
+      openModalById("aiSommelierModal");
+    }
+
+    function runQuickAIPrompt(text) {
+      var input = document.getElementById("aiUserPrompt");
+      if (input) input.value = text;
+      analyzeAIScentRequest();
+    }
+
+    function analyzeAIScentRequest() {
+      var inputEl = document.getElementById("aiUserPrompt");
+      var container = document.getElementById("aiResultContainer");
+      if (!inputEl || !container) return;
+
+      var rawInput = inputEl.value.trim();
+      if (!rawInput) {
+        showToast("✍️ اكتب نوع الرائحة أو الجو الذي تفضله أولاً");
+        return;
+      }
+
+      var activeCatalog = products.length > 0 ? products : defaultProducts;
+      var q = normalizeArabic(rawInput);
+
+      var clusters = [
+        {
+          key: "oud",
+          label: "الأجواء الرسمية والفخمة ونفحات العود الثقيلة",
+          words: ["عود", "مرزام", "ثقيل", "فخم", "ملكي", "مجلس", "مجالس", "مناسبه", "مناسبات", "عرس", "اعراس", "زواج", "سهره", "ليل", "شتاء", "شتوي", "دافي", "هيبه", "رسمي", "شرقي", "عنبر", "زعفران", "جلود", "معتق", "رجالي"],
+          weight: 7
+        },
+        {
+          key: "fresh",
+          label: "الأجواء الهادئة والمنعشة للاستخدام اليومي والصباحي",
+          words: ["هادي", "بارد", "منعش", "صباح", "صباحي", "دوام", "عمل", "يومي", "خفيف", "صيف", "صيفي", "ناعم", "اثير", "ياسمين", "مسك", "برغموت", "نظافه", "راقي", "نسائي", "بناتي", "حلو"],
+          weight: 7
+        },
+        {
+          key: "incense",
+          label: "تطييب المنازل والمجالس بعبق البخور الأصيل",
+          words: ["بخور", "مبخره", "دخان", "بيت", "منزل", "غرفه", "صاله", "تطييب", "عدني", "يمني", "سنا", "ظفر", "دقه", "جمر", "ريحه البيت"],
+          weight: 10
+        },
+        {
+          key: "gift",
+          label: "الإهداءات الفاخرة والباقات المتكاملة",
+          words: ["هديه", "هدايا", "اهدا", "تغليف", "باقه", "مجموعه", "عرض", "عريس", "عروس", "اخوي", "ابوي", "صديق", "غال", "زوجي", "زوجتي"],
+          weight: 8
+        },
+        {
+          key: "floral",
+          label: "النوتات الزهرية والعنبرية الدافئة",
+          words: ["ورد", "زهر", "زهور", "سويت", "فانيليا", "طائفي", "صندل", "فواح", "ثابت"],
+          weight: 5
+        }
+      ];
+
+      var matchedLabels = [];
+      var tokens = q.split(/\s+/).filter(function(t) { return t.length > 2; });
+
+      var scored = activeCatalog.map(function(prod) {
+        var score = 1;
+        var fullText = normalizeArabic(prod.name + " " + prod.category + " " + prod.desc + " " + (prod.notes || ""));
+
+        clusters.forEach(function(c) {
+          var hit = c.words.some(function(w) { return q.indexOf(w) !== -1; });
+          if (hit) {
+            if (matchedLabels.indexOf(c.label) === -1) matchedLabels.push(c.label);
+            c.words.forEach(function(w) {
+              if (fullText.indexOf(w) !== -1) score += c.weight;
+            });
+            if (c.key === "incense" && prod.category === "بخور فاخر") score += 15;
+            if (c.key === "gift" && prod.category === "عروض خاصة") score += 15;
+            if (c.key === "oud" && prod.name.indexOf("مرزام") !== -1) score += 10;
+            if (c.key === "fresh" && prod.name.indexOf("أثير") !== -1) score += 10;
+          }
+        });
+
+        tokens.forEach(function(tok) {
+          if (fullText.indexOf(tok) !== -1) score += 4;
+        });
+
+        if ((q.indexOf("رخيص") !== -1 || q.indexOf("اقتصادي") !== -1) && Number(prod.price) <= 4500) {
+          score += 6;
+        }
+
+        return { prod: prod, score: score };
+      });
+
+      scored.sort(function(a, b) { return b.score - a.score; });
+      var best = scored[0].prod;
+      var second = scored.length > 1 ? scored[1].prod : null;
+
+      var reasonSummary = matchedLabels.length > 0
+        ? "بناءً على وصفك الذي يميل إلى <strong>" + matchedLabels.join(" و") + "</strong>، يرشح لك مستشار الذكاء الاصطناعي هذا الاختيار لأنه يطابق ذوقك بدقة في الثبات والمكونات."
+        : "حلّل الذكاء الاصطناعي طلبك ووجد أن <strong>" + best.name + "</strong> هو الأقرب لما تبحث عنه من حيث التوازن بين الفوحان والأناقة.";
+
+      var secondHtml = "";
+      if (second) {
+        secondHtml =
+          '<div class="ai-pairing-box">' +
+            '<div>' +
+              '<span style="color:var(--gold-primary); display:block;">💡 ليكتمل الجو الملكي ادمجه مع:</span>' +
+              '<strong style="color:var(--text-main);">' + second.name + '</strong> (' + formatPrice(second.price) + ')' +
+            '</div>' +
+            '<button type="button" class="btn-outline" style="padding:5px 9px; font-size:0.74rem;" onclick="addToCart(' + second.id + '); showToast(\'✅ تمت الإضافة للسلة\');">+ أضف</button>' +
+          '</div>';
+      }
+
+      container.innerHTML =
+        '<div class="ai-result-card">' +
+          '<div class="ai-analysis-bubble">' +
+            '🤖 <strong>تحليل الذكاء الاصطناعي:</strong><br>' + reasonSummary +
+          '</div>' +
+          '<div class="ai-match-flex">' +
+            '<img src="' + best.image + '" alt="' + best.name + '" onerror="this.src=\'https://via.placeholder.com/150/130f0a/d4af37?text=نفحات+ملكية\'">' +
+            '<div>' +
+              '<span style="font-size:0.72rem; color:var(--gold-primary);">✨ الترشيح الأول الأنسب لك</span>' +
+              '<h4 style="font-family:\'Amiri\',serif; font-size:1.25rem; color:var(--gold-light); margin:2px 0;">' + best.name + '</h4>' +
+              '<p style="font-size:0.78rem; color:var(--text-muted); line-height:1.4; margin-bottom:4px;">' + (best.notes || best.desc) + '</p>' +
+              '<strong style="color:var(--gold-light); font-size:1.02rem;">' + formatPrice(best.price) + '</strong>' +
+            '</div>' +
+          '</div>' +
+          '<div class="card-btns-row">' +
+            '<button type="button" class="btn-add" onclick="closeModal(\'aiSommelierModal\'); expressBuy(' + best.id + ');">⚡ اطلبه الآن</button>' +
+            '<button type="button" class="btn-express" onclick="addToCart(' + best.id + '); showToast(\'✅ تمت الإضافة إلى السلة\');">+ أضف للسلة</button>' +
+          '</div>' +
+          secondHtml +
+        '</div>';
+    }
+
+    function updateBankDetailsDisplay() {
+      var box = document.getElementById("bankInfoDisplay");
+      if (!box) return;
+      box.innerHTML =
+        "👤 <strong>اسم المستلم:</strong> " + paymentRecipientName + "\n" +
+        "📱 <strong>رقم المحفظة / الجوال:</strong> <span dir=\"ltr\">" + paymentWalletNumber + "</span>\n" +
+        "🏦 <strong>الحسابات والشبكات:</strong> " + paymentBankInfo;
+    }
+
+    function selectPaymentMethod(method) {
+      selectedPaymentMethod = method;
+      var cod = document.getElementById("payOptCod");
+      var tr = document.getElementById("payOptTransfer");
+      var panel = document.getElementById("bankDetailsPanel");
+      if (method === "cod") {
+        cod.classList.add("active");
+        tr.classList.remove("active");
+        panel.classList.remove("open");
+      } else {
+        cod.classList.remove("active");
+        tr.classList.add("active");
+        panel.classList.add("open");
+      }
+      updateWhatsAppHref();
+    }
+
+    function copyBankDetails() {
+      var textToCopy =
+        "اسم المستلم: " + paymentRecipientName + "\n" +
+        "رقم المحفظة/الجوال: " + paymentWalletNumber + "\n" +
+        "بيانات التحويل: " + paymentBankInfo;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textToCopy).then(function() {
+          showToast("✅ تم نسخ بيانات التحويل البنكي والحوالات!");
+        }).catch(function() { showToast("📋 " + paymentWalletNumber); });
+      } else {
+        showToast("📋 رقم التحويل: " + paymentWalletNumber);
+      }
+    }
+
+    function formatPrice(yerAmount) {
+      if (currentCurrency === "SAR") {
+        var sar = (yerAmount / sarExchangeRate).toFixed(1).replace(/\.0$/, "");
+        return sar + " ر.س";
+      }
+      return Math.round(yerAmount).toLocaleString() + " ريال";
+    }
+
+    function toggleCurrency() {
+      currentCurrency = currentCurrency === "YER" ? "SAR" : "YER";
+      document.getElementById("currencyToggleBtn").textContent = currentCurrency === "YER" ? "💱 ر.ي" : "💱 ر.س";
+      showToast(currentCurrency === "YER" ? "💱 العملة: الريال اليمني" : "💱 العملة: الريال السعودي");
+      renderProducts();
+      updateCartUI();
+    }
+
+    function toggleFavorite(id, btn) {
+      if (favorites.indexOf(id) !== -1) {
+        favorites = favorites.filter(function(f) { return f !== id; });
+        btn.classList.remove("active");
+        showToast("تمت الإزالة من المفضلة");
+      } else {
+        favorites.push(id);
+        btn.classList.add("active");
+        showToast("❤️ تمت الإضافة إلى المفضلة");
+      }
+      try { localStorage.setItem("nafhat_favs", JSON.stringify(favorites)); } catch (e) {}
+      if (currentFilter === "favorites") renderProducts();
+    }
+
+    function loadCloudStoreData() {
+      renderProducts();
+      updateBankDetailsDisplay();
+      if (typeof fetch === "undefined") return;
+
+      fetch(FIREBASE_DB_URL + "/storeData.json")
+        .then(function(res) { return res.json(); })
+        .then(function(data) {
+          if (data) {
+            var cloudProducts = normalizeList(data.products);
+            if (cloudProducts.length > 0) products = cloudProducts;
+            var cloud3D = normalizeList(data.custom3DItems);
+            if (cloud3D.length > 0) custom3DItems = cloud3D;
+
+            if (data.storeWhatsapp) {
+              storeWhatsapp = data.storeWhatsapp;
+              var cleanWa = storeWhatsapp.replace(/\D/g, "");
+              document.getElementById("floatingWaHelp").href = "https://api.whatsapp.com/send?phone=" + cleanWa + "&text=" + encodeURIComponent("السلام عليكم، أحتاج مساعدة في اختيار عطر من نفحات ملكية");
+            }
+            if (data.sarExchangeRate) sarExchangeRate = Number(data.sarExchangeRate);
+            if (data.freeShippingThreshold) freeShippingThreshold = Number(data.freeShippingThreshold);
+            if (data.couponCode) {
+              couponCode = data.couponCode;
+              document.getElementById("modalCouponName").textContent = couponCode;
+            }
+            if (data.couponPercent) {
+              couponPercent = Number(data.couponPercent);
+              document.getElementById("modalCouponPct").textContent = couponPercent;
+            }
+            if (data.paymentRecipientName) paymentRecipientName = data.paymentRecipientName;
+            if (data.paymentWalletNumber) paymentWalletNumber = data.paymentWalletNumber;
+            if (data.paymentBankInfo) paymentBankInfo = data.paymentBankInfo;
+            if (data.promoText) {
+              promoText = data.promoText;
+              document.getElementById("promoBarText").textContent = promoText;
+            }
+            updateBankDetailsDisplay();
+            renderProducts();
+          } else {
+            syncToCloud();
+          }
+        })
+        .catch(function() {
+          try {
+            var saved = JSON.parse(localStorage.getItem("nafhat_products"));
+            if (Array.isArray(saved) && saved.length > 0) products = saved;
+            custom3DItems = JSON.parse(localStorage.getItem("nafhat_3d_items")) || [];
+          } catch (e) {}
+          renderProducts();
+        });
+    }
+
+    function syncToCloud() {
+      try {
+        localStorage.setItem("nafhat_products", JSON.stringify(products));
+        localStorage.setItem("nafhat_3d_items", JSON.stringify(custom3DItems));
+      } catch (e) {}
+      if (typeof fetch === "undefined") return Promise.resolve(true);
+
+      return fetch(FIREBASE_DB_URL + "/storeData.json", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          products: products,
+          custom3DItems: custom3DItems,
+          storeWhatsapp: storeWhatsapp,
+          sarExchangeRate: sarExchangeRate,
+          freeShippingThreshold: freeShippingThreshold,
+          couponCode: couponCode,
+          couponPercent: couponPercent,
+          paymentRecipientName: paymentRecipientName,
+          paymentWalletNumber: paymentWalletNumber,
+          paymentBankInfo: paymentBankInfo,
+          promoText: promoText
+        })
+      }).then(function(res) {
+        return res.ok;
+      }).catch(function() {
+        showToast("⚠️ تعذر الاتصال بالسحابة، تأكد من الإنترنت");
+        return false;
+      });
+    }
+
+    function compressImageFile(file, maxWidth, quality, callback) {
+      maxWidth = maxWidth || 460;
+      quality = quality || 0.72;
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        var img = new Image();
+        img.onload = function() {
+          var canvas = document.createElement("canvas");
+          var w = img.width;
+          var h = img.height;
+          if (w > maxWidth) {
+            h = Math.round((h * maxWidth) / w);
+            w = maxWidth;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderProducts() {
+      var grid = document.getElementById("productsGrid");
+      if (!grid) return;
+      var queryEl = document.getElementById("searchInput");
+      var query = queryEl ? queryEl.value.trim().toLowerCase() : "";
+      grid.innerHTML = "";
+
+      var filtered = products;
+      if (currentFilter === "favorites") {
+        filtered = products.filter(function(p) { return favorites.indexOf(p.id) !== -1; });
+      } else if (currentFilter !== "all") {
+        filtered = products.filter(function(p) { return p.category === currentFilter; });
+      }
+
+      if (query) {
+        filtered = filtered.filter(function(p) {
+          return p.name.toLowerCase().indexOf(query) !== -1 ||
+            (p.desc && p.desc.toLowerCase().indexOf(query) !== -1) ||
+            (p.notes && p.notes.toLowerCase().indexOf(query) !== -1);
+        });
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:24px;">لا توجد منتجات مطابقة لبحثك حالياً.</p>';
+        return;
+      }
+
+      filtered.forEach(function(prod, index) {
+        var isFav = favorites.indexOf(prod.id) !== -1;
+        var card = document.createElement("div");
+        card.className = "product-card";
+        card.innerHTML =
+          '<div class="badges-top-right">' +
+            (prod.oldPrice ? '<span class="badge-offer">عرض خاص</span>' : '') +
+            (index < 2 ? '<span class="badge-hot">🔥 الأكثر طلباً</span>' : '') +
+          '</div>' +
+          '<button type="button" class="fav-btn ' + (isFav ? 'active' : '') + '" onclick="toggleFavorite(' + prod.id + ', this)" title="إضافة للمفضلة">♥</button>' +
+          '<div class="product-img-wrap" onclick="openProductDetail(' + prod.id + ')">' +
+            '<img src="' + prod.image + '" alt="' + prod.name + '" onerror="this.src=\'https://via.placeholder.com/400x300/130f0a/d4af37?text=نفحات+ملكية\'">' +
+            '<span class="quick-view-hint">👁️ اضغط لعرض المكونات</span>' +
+          '</div>' +
+          '<div class="product-body">' +
+            '<div class="product-meta-top">' +
+              '<span class="product-cat">' + prod.category + '</span>' +
+              '<span class="product-rating">★ 4.9</span>' +
+            '</div>' +
+            '<h3 class="product-title" onclick="openProductDetail(' + prod.id + ')">' + prod.name + '</h3>' +
+            '<p class="product-desc">' + prod.desc + '</p>' +
+            '<div class="product-footer">' +
+              '<div class="price-row">' +
+                '<div>' +
+                  '<span class="price-current">' + formatPrice(prod.price) + '</span>' +
+                  (prod.oldPrice ? '<span class="price-old">' + formatPrice(prod.oldPrice) + '</span>' : '') +
+                '</div>' +
+                '<span class="product-size">' + (prod.size || "100 مل") + '</span>' +
+              '</div>' +
+              '<div class="card-btns-row">' +
+                '<button type="button" class="btn-add" onclick="addToCart(' + prod.id + '); showToast(\'✅ تمت الإضافة للسلة\');">+ أضف للسلة</button>' +
+                '<button type="button" class="btn-express" onclick="expressBuy(' + prod.id + ')">⚡ اطلب الآن</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        grid.appendChild(card);
+      });
+    }
+
+    function expressBuy(id) {
+      addToCart(id);
+      openCartModal();
+    }
+
+    function openGiftChestModal() {
+      var body = document.getElementById("giftChestBody");
+      if (wonGiftText) {
+        body.innerHTML =
+          '<div style="padding:10px;">' +
+            '<span style="font-size:2.6rem;">🎉</span>' +
+            '<h4 style="color:var(--gold-light); margin:7px 0; font-size:1.1rem;">هديتك الملكية جاهزة ومفعّلة!</h4>' +
+            '<p style="background:var(--bg-elevated); border:1px solid var(--gold-primary); padding:10px; border-radius:11px; color:#7bed9f; font-weight:700; margin-bottom:12px; font-size:0.84rem;">' + wonGiftText + '</p>' +
+            '<button type="button" class="btn-add" style="width:100%; padding:10px;" onclick="closeModal(\'giftChestModal\'); openCartModal();">🛒 اذهب للسلة لاستخدام هديتك</button>' +
+          '</div>';
+      } else {
+        body.innerHTML =
+          '<p style="color:var(--text-muted); font-size:0.85rem;">اختر أحد الصناديق الملكية الثلاثة واكشف عن هديتك الفورية:</p>' +
+          '<div class="chests-grid">' +
+            '<div class="chest-card" onclick="revealChestGift(0)"><span>🎁</span><small>الصندوق الأول</small></div>' +
+            '<div class="chest-card" onclick="revealChestGift(1)"><span>👑</span><small>الصندوق الملكي</small></div>' +
+            '<div class="chest-card" onclick="revealChestGift(2)"><span>💎</span><small>صندوق الجواهر</small></div>' +
+          '</div>';
+      }
+      openModalById("giftChestModal");
+    }
+
+    function revealChestGift(idx) {
+      var prizes = [
+        "🎁 ربحت كود خصم " + couponPercent + "% فوري (" + couponCode + ") على طلبك!",
+        "🎁 ربحت عينة مسك ملكي فاخر مجاناً تُرسل مع طلبك!",
+        "🎁 ربحت كود خصم " + couponPercent + "% فوري (" + couponCode + ") + تغليف هدايا مجاني!"
+      ];
+      wonGiftText = prizes[idx];
+      try { localStorage.setItem("nafhat_won_gift", wonGiftText); } catch (e) {}
+      if (idx === 0 || idx === 2) {
+        activeCouponDiscount = couponPercent;
+        document.getElementById("couponInput").value = couponCode;
+      }
+      openGiftChestModal();
+    }
+
+    function openProductDetail(id) {
+      var prod = products.filter(function(p) { return p.id === id; })[0];
+      if (!prod) return;
+      document.getElementById("detailTitle").textContent = prod.name;
+      document.getElementById("detailImage").src = prod.image;
+      document.getElementById("detailSize").textContent = prod.size || "100 مل";
+      document.getElementById("detailDesc").textContent = prod.desc;
+      document.getElementById("detailNotes").textContent = prod.notes || "تركيبة عطرية ملكية فاخرة من أجود الزيوت الشرقية والعود المعتق.";
+      document.getElementById("detailPrice").textContent = formatPrice(prod.price);
+      document.getElementById("detailAddBtn").onclick = function() {
+        addToCart(prod.id);
+        showToast("✅ تمت الإضافة للسلة");
+        closeModal("productDetailModal");
+      };
+      openModalById("productDetailModal");
+    }
+
+    function filterProducts(cat, btn) {
+      currentFilter = cat;
+      var btns = document.querySelectorAll(".filter-btn");
+      for (var i = 0; i < btns.length; i++) btns[i].classList.remove("active");
+      if (btn) btn.classList.add("active");
+      renderProducts();
+    }
+
+    function addToCart(id) {
+      var prod = products.filter(function(p) { return p.id === id; })[0];
+      if (!prod) return;
+      var existing = cart.filter(function(item) { return item.id === id; })[0];
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        var copy = Object.assign({}, prod, { qty: 1 });
+        cart.push(copy);
+      }
+      updateCartUI();
+    }
+
+    function changeQty(id, delta) {
+      var item = cart.filter(function(i) { return i.id === id; })[0];
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(function(i) { return i.id !== id; });
+      }
+      updateCartUI();
+    }
+
+    function applyCouponCode() {
+      var entered = document.getElementById("couponInput").value.trim().toUpperCase();
+      var fb = document.getElementById("couponFeedback");
+      if (!entered) return;
+      if (entered === couponCode.toUpperCase()) {
+        activeCouponDiscount = couponPercent;
+        fb.style.color = "#7bed9f";
+        fb.textContent = "✅ تم تفعيل كود الخصم (" + couponCode + ") بنسبة " + couponPercent + "%!";
+      } else {
+        activeCouponDiscount = 0;
+        fb.style.color = "#ff6b81";
+        fb.textContent = "❌ كود الخصم غير صالح. جرب الكود: " + couponCode;
+      }
+      updateCartUI();
+    }
+
+    function toggleGiftBox() {
+      var checked = document.getElementById("isGiftCheck").checked;
+      document.getElementById("giftInputs").style.display = checked ? "block" : "none";
+      updateWhatsAppHref();
+    }
+
+    function calculateCartTotals() {
+      var totalQty = 0;
+      var subtotalYer = 0;
+      for (var i = 0; i < cart.length; i++) {
+        totalQty += cart[i].qty;
+        subtotalYer += cart[i].price * cart[i].qty;
+      }
+
+      var bundlePercent = 0;
+      if (totalQty >= 3) bundlePercent = 10;
+      else if (totalQty === 2) bundlePercent = 5;
+
+      var totalDiscountPercent = Math.max(bundlePercent, activeCouponDiscount);
+      var discountAmountYer = Math.round((subtotalYer * totalDiscountPercent) / 100);
+      var finalTotalYer = Math.max(0, subtotalYer - discountAmountYer);
+
+      return {
+        totalQty: totalQty,
+        subtotalYer: subtotalYer,
+        totalDiscountPercent: totalDiscountPercent,
+        discountAmountYer: discountAmountYer,
+        finalTotalYer: finalTotalYer
+      };
+    }
+
+    function updateCartUI() {
+      var totals = calculateCartTotals();
+      document.getElementById("cartCount").textContent = totals.totalQty;
+
+      var list = document.getElementById("cartItemsList");
+      var progressBar = document.getElementById("bundleProgressBar");
+      var upsellSlot = document.getElementById("upsellSlot");
+
+      if (totals.totalQty === 0) {
+        progressBar.innerHTML = "🔥 اطلب عبوتين واحصل على <strong>خصم 5%</strong> • أو 3 عبوات لـ <strong>خصم 10% + عينة مجانية</strong>";
+        upsellSlot.innerHTML = "";
+        list.innerHTML = '<p style="text-align:center; color:var(--text-muted); padding:14px 0;">السلة فارغة حالياً.. اختر عطرك المفضل!</p>';
+        document.getElementById("cartSubtotal").textContent = formatPrice(0);
+        document.getElementById("discountRow").style.display = "none";
+        document.getElementById("cartTotal").textContent = formatPrice(0);
+        updateWhatsAppHref();
+        return;
+      }
+
+      if (totals.totalQty === 1) {
+        progressBar.innerHTML = "💡 أضف عبوة ثانية الآن لتحصل على <strong>خصم 5% تلقائي</strong> على كامل الطلب!";
+      } else if (totals.totalQty === 2) {
+        progressBar.innerHTML = "🎉 مبروك! حصلت على <strong>خصم 5%</strong> (أضف ثالثة ليرتفع الخصم إلى 10% + عينة مجانية)";
+      } else {
+        progressBar.innerHTML = "👑 مبروك! حصلت على <strong>خصم الباقة الملكية 10% + عينة عطر مجانية!</strong>";
+      }
+
+      var notInCart = products.filter(function(p) {
+        return !cart.some(function(c) { return c.id === p.id; });
+      })[0];
+
+      if (notInCart && totals.totalQty < 3) {
+        upsellSlot.innerHTML =
+          '<div class="upsell-card">' +
+            '<div>' +
+              '<small style="color:var(--gold-primary); display:block;">✨ أكمل باقتك ووفّر أكثر:</small>' +
+              '<strong style="font-size:0.82rem; color:var(--text-main);">' + notInCart.name + ' (' + formatPrice(notInCart.price) + ')</strong>' +
+            '</div>' +
+            '<button type="button" class="btn-add" style="padding:5px 10px; font-size:0.76rem;" onclick="addToCart(' + notInCart.id + ')">+ أضف</button>' +
+          '</div>';
+      } else {
+        upsellSlot.innerHTML = "";
+      }
+
+      list.innerHTML = cart.map(function(item) {
+        return (
+          '<div class="cart-item">' +
+            '<div>' +
+              '<strong style="color:var(--gold-light); display:block; font-size:0.88rem;">' + item.name + '</strong>' +
+              '<small style="color:var(--text-muted);">' + formatPrice(item.price) + ' × ' + item.qty + '</small>' +
+            '</div>' +
+            '<div class="qty-controls">' +
+              '<button type="button" class="qty-btn" onclick="changeQty(' + item.id + ', -1)">-</button>' +
+              '<span>' + item.qty + '</span>' +
+              '<button type="button" class="qty-btn" onclick="changeQty(' + item.id + ', 1)">+</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+
+      document.getElementById("cartSubtotal").textContent = formatPrice(totals.subtotalYer);
+      if (totals.totalDiscountPercent > 0) {
+        document.getElementById("discountRow").style.display = "flex";
+        document.getElementById("discountLabel").textContent = "الخصم المطبّق (" + totals.totalDiscountPercent + "%):";
+        document.getElementById("cartDiscountVal").textContent = "- " + formatPrice(totals.discountAmountYer);
+      } else {
+        document.getElementById("discountRow").style.display = "none";
+      }
+      document.getElementById("cartTotal").textContent = formatPrice(totals.finalTotalYer);
+      updateWhatsAppHref();
+    }
+
+    function buildOrderMessage() {
+      var name = document.getElementById("custName").value.trim() || "غير محدد";
+      var phone = document.getElementById("custPhone").value.trim() || "غير محدد";
+      var address = document.getElementById("custAddress").value.trim() || "غير محدد";
+      var isGift = document.getElementById("isGiftCheck").checked;
+      var giftTo = document.getElementById("giftToName").value.trim();
+      var giftMsg = document.getElementById("giftCardMsg").value.trim();
+
+      var totals = calculateCartTotals();
+
+      var itemsLines = cart.map(function(item, idx) {
+        var sub = item.price * item.qty;
+        return (idx + 1) + ". " + item.name + " (الكمية: " + item.qty + ") = " + formatPrice(sub);
+      }).join("\n");
+
+      var paymentSection = "";
+      if (selectedPaymentMethod === "transfer") {
+        var senderInfo = document.getElementById("transferSenderInfo").value.trim() || "سيتم الإرفاق بالصورة";
+        var refNum = document.getElementById("transferRefNumber").value.trim();
+        paymentSection =
+          "\n💳 *طريقة الدفع:* تحويل بنكي / حوالة مالية\n" +
+          "🏦 *جهة التحويل / المحوِّل:* " + senderInfo + "\n" +
+          (refNum ? "🔢 *رقم الحوالة / الإشعار:* " + refNum + "\n" : "") +
+          "📎 *(يرجى إرفاق صورة إشعار التحويل هنا في المحادثة)*\n";
+      } else {
+        paymentSection = "\n💳 *طريقة الدفع:* الدفع نقداً عند الاستلام\n";
+      }
+
+      var giftSection = "";
+      if (isGift) {
+        giftSection = "\n🎁 *طلب إهداء خاص (تغليف ملكي):*\n" +
+                      "• *المُهدى إليه:* " + (giftTo || "غير محدد") + "\n" +
+                      "• *عبارة البطاقة:* " + (giftMsg || "بدون عبارة") + "\n";
+      }
+
+      var bonusLines = "";
+      if (totals.totalQty >= 3) bonusLines += "\n✨ *مكافأة الباقة:* عينة عطر مجانية";
+      if (wonGiftText) bonusLines += "\n🎉 *هدية الصندوق:* " + wonGiftText;
+
+      return "👑 *طلب جديد من متجر نفحات ملكية* 👑\n\n" +
+             "👤 *الاسم:* " + name + "\n" +
+             "📱 *الجوال:* " + phone + "\n" +
+             "📍 *العنوان:* " + address + "\n" +
+             paymentSection +
+             giftSection + "\n" +
+             "🛍️ *تفاصيل الطلب:*\n" + itemsLines + "\n" +
+             bonusLines + "\n\n" +
+             "💵 *المجموع:* " + formatPrice(totals.subtotalYer) + "\n" +
+             (totals.totalDiscountPercent > 0 ? "🏷️ *الخصم (" + totals.totalDiscountPercent + "%):* - " + formatPrice(totals.discountAmountYer) + "\n" : "") +
+             "💰 *الإجمالي الصافي للدفع:* " + formatPrice(totals.finalTotalYer);
+    }
+
+    function updateWhatsAppHref() {
+      var link = document.getElementById("whatsappCheckoutLink");
+      var cleanPhone = storeWhatsapp.replace(/\D/g, "");
+      link.href = "https://api.whatsapp.com/send?phone=" + cleanPhone + "&text=" + encodeURIComponent(buildOrderMessage());
+    }
+
+    function validateAndSendWhatsApp(e) {
+      if (cart.length === 0) {
+        e.preventDefault();
+        showToast("⚠️ أضف منتجاً واحداً للسلة أولاً");
+        return false;
+      }
+      var name = document.getElementById("custName").value.trim();
+      var phone = document.getElementById("custPhone").value.trim();
+      var address = document.getElementById("custAddress").value.trim();
+      if (!name || !phone || !address) {
+        e.preventDefault();
+        showToast("⚠️ أدخل الاسم ورقم الجوال والعنوان أولاً");
+        return false;
+      }
+      if (selectedPaymentMethod === "transfer") {
+        var senderInfo = document.getElementById("transferSenderInfo").value.trim();
+        if (!senderInfo) {
+          e.preventDefault();
+          showToast("⚠️ اكتب اسم البنك أو الصراف واسم المحوِّل");
+          return false;
+        }
+      }
+      updateWhatsAppHref();
+      return true;
+    }
+
+    function copyOrderText() {
+      if (cart.length === 0) {
+        showToast("⚠️ السلة فارغة!");
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(buildOrderMessage()).then(function() {
+          showToast("✅ تم نسخ تفاصيل الطلب بنجاح!");
+        });
+      }
+    }
+
+    function openCartModal() {
+      updateBankDetailsDisplay();
+      updateCartUI();
+      openModalById("cartModal");
+    }
+
+    /* لوحة التحكم */
+    function openAdminAuth() {
+      document.getElementById("adminPassInput").value = "";
+      openModalById("adminAuthModal");
+    }
+
+    function verifyAdmin() {
+      if (document.getElementById("adminPassInput").value.trim() === ADMIN_PIN) {
+        closeModal("adminAuthModal");
+        document.getElementById("adminRecipientNameInput").value = paymentRecipientName;
+        document.getElementById("adminWalletNumInput").value = paymentWalletNumber;
+        document.getElementById("adminBankInfoInput").value = paymentBankInfo;
+        document.getElementById("adminWhatsappInput").value = storeWhatsapp;
+        document.getElementById("adminCouponCodeInput").value = couponCode;
+        document.getElementById("adminCouponPercentInput").value = couponPercent;
+        document.getElementById("adminSarRateInput").value = sarExchangeRate;
+        document.getElementById("adminFreeShipInput").value = freeShippingThreshold;
+        document.getElementById("adminPromoInput").value = promoText;
+        renderAdminProducts();
+        renderAdmin3DList();
+        openModalById("adminPanelModal");
+      } else {
+        showToast("❌ الرمز السري غير صحيح!");
+      }
+    }
+
+    function switchAdminTab(tabId, btn) {
+      var tabs = document.querySelectorAll(".admin-tab-btn");
+      var secs = document.querySelectorAll(".admin-section");
+      for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove("active");
+      for (var j = 0; j < secs.length; j++) secs[j].classList.remove("active");
+      if (btn) btn.classList.add("active");
+      document.getElementById(tabId).classList.add("active");
+    }
+
+    function saveStoreSettings() {
+      var newRecName = document.getElementById("adminRecipientNameInput").value.trim();
+      var newWallet = document.getElementById("adminWalletNumInput").value.trim();
+      var newBankInfo = document.getElementById("adminBankInfoInput").value.trim();
+      var newWa = document.getElementById("adminWhatsappInput").value.trim();
+      var newCode = document.getElementById("adminCouponCodeInput").value.trim().toUpperCase();
+      var newPercent = Number(document.getElementById("adminCouponPercentInput").value);
+      var newSar = Number(document.getElementById("adminSarRateInput").value);
+      var newFreeShip = Number(document.getElementById("adminFreeShipInput").value);
+      var newPromo = document.getElementById("adminPromoInput").value.trim();
+
+      if (newRecName) paymentRecipientName = newRecName;
+      if (newWallet) paymentWalletNumber = newWallet;
+      if (newBankInfo) paymentBankInfo = newBankInfo;
+      if (newWa) storeWhatsapp = newWa;
+      if (newCode) {
+        couponCode = newCode;
+        document.getElementById("modalCouponName").textContent = couponCode;
+      }
+      if (newPercent > 0) {
+        couponPercent = newPercent;
+        document.getElementById("modalCouponPct").textContent = couponPercent;
+      }
+      if (newSar > 0) sarExchangeRate = newSar;
+      if (newFreeShip >= 0) freeShippingThreshold = newFreeShip;
+      if (newPromo) {
+        promoText = newPromo;
+        document.getElementById("promoBarText").textContent = promoText;
+      }
+      updateBankDetailsDisplay();
+      renderProducts();
+      updateWhatsAppHref();
+      syncToCloud().then(function(ok) {
+        if (ok) showToast("✅ تم حفظ الإعدادات وحسابات الدفع للجميع!");
+      });
+    }
+
+    function addNewProduct() {
+      var name = document.getElementById("prodName").value.trim();
+      var category = document.getElementById("prodCat").value;
+      var size = document.getElementById("prodSize").value.trim() || "100 مل";
+      var price = Number(document.getElementById("prodPrice").value);
+      var oldPrice = Number(document.getElementById("prodOldPrice").value) || null;
+      var desc = document.getElementById("prodDesc").value.trim() || "منتج فاخر من تشكيلة نفحات ملكية.";
+      var notes = document.getElementById("prodNotes").value.trim() || "تركيبة عطرية ملكية فاخرة وثبات يدوم طويلاً.";
+      var fileInput = document.getElementById("prodImageFile");
+      var urlInput = document.getElementById("prodImageUrl").value.trim();
+
+      if (!name || !price) {
+        showToast("⚠️ اكتب اسم المنتج والسعر أولاً");
+        return;
+      }
+
+      var btn = document.getElementById("btnPublishProd");
+      btn.textContent = "⏳ جاري النشر للجميع...";
+      btn.disabled = true;
+
+      var finalizeAdd = function(imgData) {
+        products.unshift({
+          id: Date.now(),
+          name: name,
+          category: category,
+          size: size,
+          price: price,
+          oldPrice: oldPrice,
+          desc: desc,
+          notes: notes,
+          image: imgData
+        });
+        syncToCloud().then(function(ok) {
+          btn.textContent = "☁️ نشر المنتج لجميع الزبائن";
+          btn.disabled = false;
+          if (ok) {
+            renderProducts();
+            renderAdminProducts();
+            document.getElementById("prodName").value = "";
+            document.getElementById("prodSize").value = "";
+            document.getElementById("prodPrice").value = "";
+            document.getElementById("prodOldPrice").value = "";
+            document.getElementById("prodDesc").value = "";
+            document.getElementById("prodNotes").value = "";
+            document.getElementById("prodImageUrl").value = "";
+            fileInput.value = "";
+            showToast("✅ تم نشر المنتج وسيظهر فوراً للجميع!");
+          }
+        });
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        compressImageFile(fileInput.files[0], 460, 0.72, finalizeAdd);
+      } else {
+        finalizeAdd(urlInput || "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80");
+      }
+    }
+
+    function deleteProduct(id) {
+      products = products.filter(function(p) { return p.id !== id; });
+      syncToCloud().then(function() {
+        renderProducts();
+        renderAdminProducts();
+        showToast("🗑️ تم حذف المنتج");
+      });
+    }
+
+    function renderAdminProducts() {
+      document.getElementById("adminProductsList").innerHTML = products.map(function(p) {
+        return (
+          '<div class="cart-item">' +
+            '<div>' +
+              '<strong style="color:var(--gold-light); font-size:0.86rem;">' + p.name + '</strong>' +
+              '<small style="display:block; color:var(--text-muted);">' + p.category + ' • ' + p.price + ' ريال</small>' +
+            '</div>' +
+            '<button type="button" class="qty-btn" style="border-color:#e74c3c; color:#e74c3c; width:auto; padding:0 9px;" onclick="deleteProduct(' + p.id + ')">حذف</button>' +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    /* قص الخلفية التلقائي للمعرض 3D */
+    var rawUploaded3DImage = null;
+    var processedCutoutDataUrl = null;
+
+    function handle3DImageUpload(e) {
+      var file = e.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        var img = new Image();
+        img.onload = function() {
+          rawUploaded3DImage = img;
+          reprocess3DCutout();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function reprocess3DCutout() {
+      if (!rawUploaded3DImage) return;
+      var tolerance = Number(document.getElementById("cutoutTolerance").value);
+      var canvas = document.createElement("canvas");
+      var maxDim = 320;
+      var w = rawUploaded3DImage.width;
+      var h = rawUploaded3DImage.height;
+      if (w > maxDim || h > maxDim) {
+        if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+        else { w = Math.round((w * maxDim) / h); h = maxDim; }
+      }
+      canvas.width = w;
+      canvas.height = h;
+      var ctx = canvas.getContext("2d");
+      ctx.drawImage(rawUploaded3DImage, 0, 0, w, h);
+
+      var imgData = ctx.getImageData(0, 0, w, h);
+      var data = imgData.data;
+
+      var sampleCoords = [
+        [0, 0], [w - 1, 0], [0, h - 1], [w - 1, h - 1],
+        [Math.floor(w / 2), 0], [0, Math.floor(h / 2)], [w - 1, Math.floor(h / 2)]
+      ];
+      var bgColors = sampleCoords.map(function(c) {
+        var idx = (c[1] * w + c[0]) * 4;
+        return [data[idx], data[idx + 1], data[idx + 2]];
+      });
+
+      var visited = new Uint8Array(w * h);
+      var queue = [];
+
+      function colorMatch(r, g, b) {
+        for (var i = 0; i < bgColors.length; i++) {
+          var bc = bgColors[i];
+          var dist = Math.sqrt(Math.pow(r - bc[0], 2) + Math.pow(g - bc[1], 2) + Math.pow(b - bc[2], 2));
+          if (dist <= tolerance) return true;
+        }
+        return false;
+      }
+
+      for (var x = 0; x < w; x++) { queue.push(x); queue.push((h - 1) * w + x); }
+      for (var y = 0; y < h; y++) { queue.push(y * w); queue.push(y * w + (w - 1)); }
+
+      while (queue.length > 0) {
+        var pos = queue.pop();
+        if (visited[pos]) continue;
+        visited[pos] = 1;
+        var idx = pos * 4;
+        if (colorMatch(data[idx], data[idx + 1], data[idx + 2])) {
+          data[idx + 3] = 0;
+          var px = pos % w;
+          var py = (pos - px) / w;
+          if (px > 0 && !visited[pos - 1]) queue.push(pos - 1);
+          if (px < w - 1 && !visited[pos + 1]) queue.push(pos + 1);
+          if (py > 0 && !visited[pos - w]) queue.push(pos - w);
+          if (py < h - 1 && !visited[pos + w]) queue.push(pos + w);
+        }
+      }
+
+      var minX = w, minY = h, maxX = 0, maxY = 0;
+      for (var yy = 0; yy < h; yy++) {
+        for (var xx = 0; xx < w; xx++) {
+          if (data[(yy * w + xx) * 4 + 3] > 20) {
+            if (xx < minX) minX = xx;
+            if (xx > maxX) maxX = xx;
+            if (yy < minY) minY = yy;
+            if (yy > maxY) maxY = yy;
+          }
+        }
+      }
+
+      ctx.putImageData(imgData, 0, 0);
+
+      if (maxX > minX && maxY > minY) {
+        var cropW = maxX - minX + 1;
+        var cropH = maxY - minY + 1;
+        var croppedCanvas = document.createElement("canvas");
+        croppedCanvas.width = cropW;
+        croppedCanvas.height = cropH;
+        croppedCanvas.getContext("2d").drawImage(canvas, minX, minY, cropW, cropH, 0, 0, cropW, cropH);
+        processedCutoutDataUrl = croppedCanvas.toDataURL("image/png");
+      } else {
+        processedCutoutDataUrl = canvas.toDataURL("image/png");
+      }
+
+      document.getElementById("cutoutPreviewBox").innerHTML = '<img src="' + processedCutoutDataUrl + '" alt="معاينة العطر المقصوص">';
+    }
+
+    function saveCustom3DItem() {
+      var name = document.getElementById("item3DName").value.trim();
+      if (!name || !processedCutoutDataUrl) {
+        showToast("⚠️ أدخل اسم العطر واختر صورته أولاً");
+        return;
+      }
+
+      var btn = document.getElementById("btnSave3D");
+      btn.textContent = "⏳ جاري النشر في المعرض 3D...";
+      btn.disabled = true;
+
+      custom3DItems.push({ id: "custom_" + Date.now(), name: name, image: processedCutoutDataUrl });
+      syncToCloud().then(function(ok) {
+        btn.textContent = "☁️ نشر العطر في المعرض 3D للجميع";
+        btn.disabled = false;
+        if (ok) {
+          renderAdmin3DList();
+          render3DButtons();
+          document.getElementById("item3DName").value = "";
+          document.getElementById("item3DFile").value = "";
+          rawUploaded3DImage = null;
+          processedCutoutDataUrl = null;
+          document.getElementById("cutoutPreviewBox").innerHTML = '<span style="color:var(--gold-light); font-size:0.82rem;">✅ تم النشر بنجاح!</span>';
+          showToast("✅ تم نشر العطر في المعرض 3D للجميع!");
+        }
+      });
+    }
+
+    function deleteCustom3DItem(id) {
+      custom3DItems = custom3DItems.filter(function(i) { return i.id !== id; });
+      syncToCloud().then(function() {
+        renderAdmin3DList();
+        render3DButtons();
+        showToast("🗑️ تم الحذف من المعرض 3D");
+      });
+    }
+
+    function renderAdmin3DList() {
+      var list = document.getElementById("admin3DList");
+      if (custom3DItems.length === 0) {
+        list.innerHTML = '<p style="color:var(--text-muted); font-size:0.8rem;">لا توجد صور مخصصة مضافة بعد.</p>';
+        return;
+      }
+      list.innerHTML = custom3DItems.map(function(item) {
+        return (
+          '<div class="cart-item">' +
+            '<div style="display:flex; align-items:center; gap:8px;">' +
+              '<img src="' + item.image + '" style="width:36px; height:36px; object-fit:contain; background:#090705; border-radius:6px; padding:2px;">' +
+              '<strong style="color:var(--gold-light); font-size:0.84rem;">' + item.name + '</strong>' +
+            '</div>' +
+            '<button type="button" class="qty-btn" style="border-color:#e74c3c; color:#e74c3c; width:auto; padding:0 9px;" onclick="deleteCustom3DItem(\'' + item.id + '\')">حذف</button>' +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    /* المعرض ثلاثي الأبعاد (يُحمّل عند الطلب حتى لا يبطئ فتح التطبيق) */
+    var scene, camera, renderer, currentGroup, smokeParticles = [];
+    var is3DInitialized = false;
+    var isDragging = false, prevX = 0, prevY = 0;
+
+    function render3DButtons() {
+      var bar = document.getElementById("controls3dBar");
+      var html =
+        '<button type="button" class="item-3d-btn active" onclick="switch3DModel(\'atheer\', this)">عطر أثير الملكي</button>' +
+        '<button type="button" class="item-3d-btn" onclick="switch3DModel(\'mirzam\', this)">عطر مرزام بالعود</button>' +
+        '<button type="button" class="item-3d-btn" onclick="switch3DModel(\'incense\', this)">مبخرة سنا العنبر</button>';
+      custom3DItems.forEach(function(item) {
+        html += '<button type="button" class="item-3d-btn" onclick="switch3DModel(\'' + item.id + '\', this)">✨ ' + item.name + '</button>';
+      });
+      bar.innerHTML = html;
+    }
+
+    function open3DShowcase() {
+      render3DButtons();
+      openModalById("modal3D");
+      var start3D = function() {
+        if (!is3DInitialized && typeof THREE !== "undefined") {
+          init3DScene();
+          is3DInitialized = true;
+        }
+        if (custom3DItems.length > 0 && is3DInitialized) {
+          var lastBtn = document.getElementById("controls3dBar").lastElementChild;
+          switch3DModel(custom3DItems[custom3DItems.length - 1].id, lastBtn);
+        }
+      };
+
+      if (typeof THREE !== "undefined") {
+        start3D();
+      } else {
+        document.getElementById("canvas3dContainer").innerHTML = '<div style="color:var(--gold-light); text-align:center; padding-top:130px;">⏳ جاري تجهيز العرض ثلاثي الأبعاد...</div>';
+        var s = document.createElement("script");
+        s.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+        s.onload = start3D;
+        s.onerror = function() {
+          document.getElementById("canvas3dContainer").innerHTML = '<div style="color:var(--text-muted); text-align:center; padding-top:130px;">يرجى التحقق من اتصال الإنترنت لتشغيل العرض 3D</div>';
+        };
+        document.body.appendChild(s);
+      }
+    }
+
+    function init3DScene() {
+      var container = document.getElementById("canvas3dContainer");
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+      camera.position.set(0, 1.1, 5.8);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(window.devicePixelRatio || 1);
+      container.innerHTML = "";
+      container.appendChild(renderer.domElement);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+      var goldLight = new THREE.PointLight(0xffd700, 1.8, 20);
+      goldLight.position.set(3, 4, 4);
+      scene.add(goldLight);
+
+      build3DModel("atheer");
+
+      var dom = renderer.domElement;
+      dom.addEventListener("pointerdown", function(e) { isDragging = true; prevX = e.clientX; prevY = e.clientY; });
+      window.addEventListener("pointerup", function() { isDragging = false; });
+      dom.addEventListener("pointermove", function(e) {
+        if (!isDragging || !currentGroup) return;
+        currentGroup.rotation.y += (e.clientX - prevX) * 0.013;
+        currentGroup.rotation.x = Math.max(-0.5, Math.min(0.6, currentGroup.rotation.x + (e.clientY - prevY) * 0.008));
+        prevX = e.clientX;
+        prevY = e.clientY;
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        if (currentGroup && !isDragging) currentGroup.rotation.y += 0.007;
+        smokeParticles.forEach(function(p) {
+          p.position.y += 0.012;
+          p.material.opacity -= 0.004;
+          if (p.material.opacity <= 0) {
+            p.position.y = 0.8;
+            p.position.x = (Math.random() - 0.5) * 0.25;
+            p.material.opacity = 0.55;
+          }
+        });
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    function switch3DModel(type, btn) {
+      var btns = document.querySelectorAll(".item-3d-btn");
+      for (var i = 0; i < btns.length; i++) btns[i].classList.remove("active");
+      if (btn) btn.classList.add("active");
+      build3DModel(type);
+    }
+
+    function build3DModel(type) {
+      if (!scene) return;
+      if (currentGroup) scene.remove(currentGroup);
+      smokeParticles = [];
+      currentGroup = new THREE.Group();
+      var goldMat = new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.85, roughness: 0.2 });
+
+      if (type.indexOf("custom_") === 0) {
+        var customObj = custom3DItems.filter(function(i) { return i.id === type; })[0];
+        if (customObj) {
+          new THREE.TextureLoader().load(customObj.image, function(tex) {
+            var aspect = tex.image.width / tex.image.height;
+            var height = 2.7;
+            var width = Math.min(2.6, height * aspect);
+            var layers = 8;
+            var depth = 0.14;
+            for (var i = 0; i < layers; i++) {
+              var zPos = -depth / 2 + (i / (layers - 1)) * depth;
+              var isEdge = i > 0 && i < layers - 1;
+              var mat = new THREE.MeshStandardMaterial({
+                map: tex,
+                transparent: true,
+                alphaTest: 0.15,
+                color: isEdge ? 0xd4af37 : 0xffffff,
+                metalness: isEdge ? 0.75 : 0.1,
+                roughness: isEdge ? 0.25 : 0.4,
+                side: THREE.DoubleSide
+              });
+              var plane = new THREE.Mesh(new THREE.PlaneGeometry(width, height), mat);
+              plane.position.set(0, 0.05, zPos);
+              currentGroup.add(plane);
+            }
+          });
+        }
+      } else if (type === "atheer" || type === "mirzam") {
+        var isAtheer = type === "atheer";
+        var bottle = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.72, 0.72, 2.3, 32),
+          new THREE.MeshPhysicalMaterial({ color: isAtheer ? 0xe6b83a : 0xc97b18, metalness: 0.1, roughness: 0.1, transparent: true, opacity: 0.92 })
+        );
+        bottle.position.y = -0.2;
+        currentGroup.add(bottle);
+
+        var collar = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, 0.22, 32), goldMat);
+        collar.position.y = 1.05;
+        currentGroup.add(collar);
+
+        var cap = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.45, 0.45, 0.75, 32),
+          new THREE.MeshStandardMaterial({ color: isAtheer ? 0x0b3d91 : 0x111111, metalness: 0.6, roughness: 0.25 })
+        );
+        cap.position.y = 1.52;
+        currentGroup.add(cap);
+      } else {
+        var base = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.85, 0.45, 32), goldMat);
+        base.position.y = -1.1;
+        currentGroup.add(base);
+
+        var bowl = new THREE.Mesh(new THREE.SphereGeometry(0.85, 32, 20, 0, Math.PI * 2, 0.3, 2.2), goldMat);
+        bowl.position.y = 0.25;
+        currentGroup.add(bowl);
+
+        for (var i = 0; i < 14; i++) {
+          var smoke = new THREE.Mesh(
+            new THREE.SphereGeometry(0.14 + Math.random() * 0.1, 12, 12),
+            new THREE.MeshBasicMaterial({ color: 0xf5efe0, transparent: true, opacity: Math.random() * 0.5 })
+          );
+          smoke.position.set((Math.random() - 0.5) * 0.25, 0.9 + i * 0.18, (Math.random() - 0.5) * 0.25);
+          currentGroup.add(smoke);
+          smokeParticles.push(smoke);
+        }
+      }
+
+      var pedestal = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.45, 1.55, 0.16, 48),
+        new THREE.MeshStandardMaterial({ color: 0x1a130b, metalness: 0.5, roughness: 0.4 })
+      );
+      pedestal.position.y = -1.42;
+      currentGroup.add(pedestal);
+
+      scene.add(currentGroup);
+    }
+
+    loadCloudStoreData();
+  </script>
+</body>
+</html>
