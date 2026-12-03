@@ -46,7 +46,7 @@
       color: var(--gold-light);
       padding: 8px 15px;
       text-align: center;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 500;
     }
 
@@ -54,39 +54,39 @@
       position: sticky;
       top: 0;
       z-index: 90;
-      background: rgba(9, 7, 5, 0.92);
+      background: rgba(9, 7, 5, 0.95);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-gold);
-      padding: 14px 5%;
+      padding: 12px 4%;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .crown-icon {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       background: radial-gradient(circle, rgba(212, 175, 55, 0.25), rgba(212, 175, 55, 0.05));
       border: 1px solid var(--gold-primary);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
     }
 
     .brand-title h1 {
       font-family: 'Amiri', serif;
-      font-size: 1.75rem;
+      font-size: 1.65rem;
       background: linear-gradient(135deg, var(--gold-light), var(--gold-primary), var(--gold-dark));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -94,7 +94,7 @@
     }
 
     .brand-title span {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
       display: block;
     }
@@ -102,21 +102,33 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .currency-toggle {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      padding: 7px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 700;
     }
 
     .btn-outline {
       background: transparent;
       border: 1px solid var(--border-gold);
       color: var(--gold-light);
-      padding: 8px 14px;
+      padding: 7px 12px;
       border-radius: 10px;
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       transition: all 0.25s ease;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .btn-outline:hover {
@@ -128,151 +140,272 @@
       background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
       color: #0b0804;
       border: none;
-      padding: 9px 16px;
+      padding: 8px 14px;
       border-radius: 10px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
-      transition: transform 0.2s;
-    }
-
-    .btn-cart:hover {
-      transform: translateY(-2px);
     }
 
     .cart-badge {
       background: #090705;
       color: var(--gold-light);
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 20px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
     }
 
     .hero {
       text-align: center;
-      padding: 46px 20px 30px;
-      max-width: 900px;
+      padding: 34px 20px 18px;
+      max-width: 980px;
       margin: 0 auto;
     }
 
     .hero-crown {
-      font-size: 2.3rem;
-      margin-bottom: 8px;
+      font-size: 2.2rem;
+      margin-bottom: 6px;
       filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.5));
     }
 
     .hero h2 {
       font-family: 'Amiri', serif;
-      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-size: clamp(1.9rem, 5vw, 3.1rem);
       background: linear-gradient(135deg, #fff3c4, var(--gold-primary), #b6891e);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .hero p {
       color: var(--text-muted);
-      font-size: 1.05rem;
-      max-width: 620px;
-      margin: 0 auto 26px;
-      line-height: 1.7;
+      font-size: 1rem;
+      max-width: 640px;
+      margin: 0 auto 20px;
+      line-height: 1.65;
     }
 
-    .showcase-3d-trigger-wrap {
+    .hero-interactive-grid {
       display: flex;
       justify-content: center;
-      margin: 8px auto 22px;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 8px auto 18px;
     }
 
     .btn-3d-royal {
-      position: relative;
       background: linear-gradient(145deg, #1b140b, #0e0a06);
       border: 1.5px solid var(--gold-primary);
-      border-radius: 22px;
-      padding: 15px 26px;
+      border-radius: 18px;
+      padding: 12px 18px;
       color: var(--gold-light);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 15px;
-      box-shadow: 0 0 28px rgba(212, 175, 55, 0.25), inset 0 0 15px rgba(212, 175, 55, 0.1);
-      transition: all 0.35s ease;
-      overflow: hidden;
-    }
-
-    .btn-3d-royal::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: radial-gradient(circle, rgba(246, 224, 139, 0.18), transparent 60%);
-      animation: rotateGlow 6s linear infinite;
-      pointer-events: none;
-    }
-
-    @keyframes rotateGlow {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
+      gap: 12px;
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.22);
+      transition: all 0.3s ease;
     }
 
     .btn-3d-royal:hover {
-      transform: translateY(-4px) scale(1.02);
-      box-shadow: 0 12px 35px rgba(212, 175, 55, 0.42);
-      border-color: var(--gold-light);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.38);
+    }
+
+    .btn-ai-highlight {
+      background: linear-gradient(145deg, #261b0c, #120c06);
+      border: 1.5px solid #f6e08b;
+      box-shadow: 0 0 28px rgba(246, 224, 139, 0.28);
     }
 
     .icon-3d-orb {
-      width: 50px;
-      height: 50px;
-      border-radius: 15px;
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
       background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
       color: #090705;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.6rem;
-      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+      font-size: 1.4rem;
       flex-shrink: 0;
     }
 
-    .text-3d-box {
-      text-align: right;
+    .text-3d-box { text-align: right; }
+    .text-3d-box strong { display: block; font-size: 0.96rem; color: var(--gold-light); margin-bottom: 1px; }
+    .text-3d-box small { color: var(--text-muted); font-size: 0.78rem; }
+
+    /* واجهة مستشار الذكاء الاصطناعي */
+    .ai-prompt-textarea {
+      width: 100%;
+      background: #0b0805;
+      border: 1.5px solid var(--gold-primary);
+      color: var(--text-main);
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      resize: none;
+      margin-bottom: 10px;
     }
 
-    .text-3d-box strong {
-      display: block;
-      font-size: 1.06rem;
+    .ai-prompt-textarea:focus {
+      outline: none;
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.22);
+    }
+
+    .ai-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .ai-chip {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-gold);
       color: var(--gold-light);
-      margin-bottom: 2px;
+      padding: 6px 11px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
     }
 
-    .text-3d-box small {
-      color: var(--text-muted);
-      font-size: 0.82rem;
+    .ai-chip:hover {
+      background: rgba(212, 175, 55, 0.2);
+      border-color: var(--gold-primary);
+    }
+
+    .ai-result-card {
+      margin-top: 16px;
+      background: linear-gradient(160deg, #1b140b, #0d0905);
+      border: 1.5px solid var(--gold-primary);
+      border-radius: 16px;
+      padding: 16px;
+      animation: fadeInAI 0.35s ease;
+    }
+
+    @keyframes fadeInAI {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .ai-analysis-bubble {
+      background: rgba(212, 175, 55, 0.1);
+      border-right: 3px solid var(--gold-primary);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .ai-match-flex {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .ai-match-flex img {
+      width: 95px;
+      height: 95px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1.5px solid var(--gold-primary);
+      flex-shrink: 0;
+    }
+
+    .ai-pairing-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(212, 175, 55, 0.25);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.83rem;
+    }
+
+    .trust-strip {
+      max-width: 1100px;
+      margin: 0 auto 24px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .trust-item {
+      background: rgba(19, 15, 10, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--text-main);
+    }
+
+    .trust-item span { font-size: 1.25rem; }
+
+    .search-filter-area {
+      max-width: 1220px;
+      margin: 0 auto 24px;
+      padding: 0 20px;
+    }
+
+    .search-box-wrap {
+      max-width: 460px;
+      margin: 0 auto 14px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      color: var(--text-main);
+      padding: 11px 40px 11px 16px;
+      border-radius: 30px;
+      font-size: 0.92rem;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--gold-primary);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold-primary);
     }
 
     .filters {
       display: flex;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
-      padding: 0 20px 28px;
     }
 
     .filter-btn {
       background: var(--bg-card);
       border: 1px solid var(--border-gold);
       color: var(--text-muted);
-      padding: 9px 20px;
+      padding: 8px 18px;
       border-radius: 30px;
       cursor: pointer;
-      font-size: 0.92rem;
-      transition: all 0.25s;
+      font-size: 0.88rem;
+      transition: all 0.2s;
     }
 
     .filter-btn.active, .filter-btn:hover {
@@ -285,15 +418,15 @@
     .container {
       max-width: 1220px;
       margin: 0 auto;
-      padding: 0 20px 60px;
+      padding: 0 20px 40px;
       flex: 1;
       width: 100%;
     }
 
     .products-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 22px;
     }
 
     .product-card {
@@ -303,121 +436,227 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
       position: relative;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
     .product-card:hover {
-      transform: translateY(-6px);
+      transform: translateY(-5px);
       box-shadow: var(--shadow-gold);
       border-color: var(--gold-primary);
     }
 
-    .badge-offer {
+    .badges-top-right {
       position: absolute;
       top: 12px;
       right: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      z-index: 2;
+    }
+
+    .badge-offer {
       background: linear-gradient(135deg, #d4af37, #8e6812);
       color: #090705;
       font-weight: 800;
-      font-size: 0.78rem;
-      padding: 4px 12px;
+      font-size: 0.74rem;
+      padding: 3px 10px;
       border-radius: 20px;
+    }
+
+    .badge-hot {
+      background: rgba(180, 35, 24, 0.92);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.72rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .fav-btn {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(9, 7, 5, 0.78);
+      border: 1px solid var(--border-gold);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
       z-index: 2;
+      font-size: 1rem;
+    }
+
+    .fav-btn.active {
+      color: #ff4757;
+      border-color: #ff4757;
     }
 
     .product-img-wrap {
       width: 100%;
-      height: 250px;
+      height: 235px;
       background: #0d0a07;
-      position: relative;
       overflow: hidden;
+      cursor: pointer;
+      position: relative;
     }
 
     .product-img-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.4s ease;
+      transition: transform 0.35s ease;
     }
 
     .product-card:hover .product-img-wrap img {
-      transform: scale(1.06);
+      transform: scale(1.05);
+    }
+
+    .quick-view-hint {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(9, 7, 5, 0.85);
+      color: var(--gold-light);
+      font-size: 0.73rem;
+      padding: 3px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border-gold);
+      white-space: nowrap;
     }
 
     .product-body {
-      padding: 18px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       flex: 1;
     }
 
-    .product-cat {
-      font-size: 0.78rem;
-      color: var(--gold-primary);
+    .product-meta-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       margin-bottom: 4px;
     }
 
+    .product-cat { font-size: 0.76rem; color: var(--gold-primary); }
+    .product-rating { font-size: 0.76rem; color: #f6e08b; }
+
     .product-title {
       font-family: 'Amiri', serif;
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       color: var(--text-main);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
+      cursor: pointer;
     }
 
     .product-desc {
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
-      line-height: 1.55;
-      margin-bottom: 16px;
+      line-height: 1.5;
+      margin-bottom: 12px;
       flex: 1;
     }
 
     .product-footer {
+      border-top: 1px solid rgba(212, 175, 55, 0.14);
+      padding-top: 12px;
+    }
+
+    .price-row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      border-top: 1px solid rgba(212, 175, 55, 0.14);
-      padding-top: 14px;
-      gap: 10px;
+      align-items: baseline;
+      margin-bottom: 10px;
     }
 
-    .price-box {
-      display: flex;
-      flex-direction: column;
-    }
+    .price-current { font-size: 1.16rem; font-weight: 800; color: var(--gold-light); }
+    .price-old { font-size: 0.8rem; color: #887c68; text-decoration: line-through; margin-right: 6px; }
+    .product-size { font-size: 0.75rem; color: var(--text-muted); background: var(--bg-elevated); padding: 2px 8px; border-radius: 8px; }
 
-    .price-current {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--gold-light);
-    }
-
-    .price-old {
-      font-size: 0.82rem;
-      color: #887c68;
-      text-decoration: line-through;
+    .card-btns-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
     }
 
     .btn-add {
       background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
       color: #090705;
       border: none;
-      padding: 9px 16px;
+      padding: 9px 10px;
       border-radius: 10px;
       font-weight: 700;
       cursor: pointer;
-      transition: opacity 0.2s;
+      font-size: 0.84rem;
     }
 
-    .btn-add:hover {
-      opacity: 0.9;
+    .btn-express {
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--gold-primary);
+      color: var(--gold-light);
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.84rem;
+      transition: all 0.2s;
     }
+
+    .btn-express:hover {
+      background: rgba(212, 175, 55, 0.25);
+    }
+
+    .reviews-section {
+      max-width: 1220px;
+      margin: 10px auto 50px;
+      padding: 0 20px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .section-heading h3 {
+      font-family: 'Amiri', serif;
+      font-size: 1.8rem;
+      color: var(--gold-light);
+    }
+
+    .section-heading p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .review-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .review-stars { color: var(--gold-primary); font-size: 0.9rem; margin-bottom: 6px; }
+    .review-text { font-size: 0.88rem; color: var(--text-main); line-height: 1.6; margin-bottom: 10px; }
+    .review-author { font-size: 0.8rem; color: var(--gold-light); font-weight: 700; }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.84);
+      background: rgba(0, 0, 0, 0.85);
       backdrop-filter: blur(6px);
       display: none;
       align-items: center;
@@ -426,9 +665,7 @@
       padding: 16px;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-box {
       background: var(--bg-card);
@@ -438,9 +675,8 @@
       max-width: 560px;
       max-height: 90vh;
       overflow-y: auto;
-      padding: 22px;
+      padding: 20px;
       position: relative;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
     }
 
     .modal-header {
@@ -449,14 +685,10 @@
       align-items: center;
       border-bottom: 1px solid var(--border-gold);
       padding-bottom: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    .modal-header h3 {
-      font-family: 'Amiri', serif;
-      font-size: 1.45rem;
-      color: var(--gold-light);
-    }
+    .modal-header h3 { font-family: 'Amiri', serif; font-size: 1.4rem; color: var(--gold-light); }
 
     .close-btn {
       background: rgba(255, 255, 255, 0.06);
@@ -466,7 +698,87 @@
       height: 34px;
       border-radius: 50%;
       cursor: pointer;
-      font-size: 1.1rem;
+    }
+
+    .chests-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .chest-card {
+      background: linear-gradient(145deg, #21180d, #110c07);
+      border: 1.5px solid var(--gold-primary);
+      border-radius: 16px;
+      padding: 20px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.25s;
+    }
+
+    .chest-card:hover { transform: scale(1.05); }
+    .chest-card span { font-size: 2.5rem; display: block; margin-bottom: 6px; }
+    .chest-card small { color: var(--gold-light); font-weight: 700; }
+
+    .detail-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--border-gold);
+      margin-bottom: 14px;
+    }
+
+    .notes-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 12px 0;
+    }
+
+    .notes-box h4 { color: var(--gold-light); font-size: 0.92rem; margin-bottom: 6px; }
+
+    .perfume-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stat-pill {
+      background: #0d0a07;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .stat-pill strong { color: var(--gold-light); display: block; font-size: 0.9rem; }
+
+    .bundle-banner {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(153, 115, 24, 0.08));
+      border: 1px solid var(--gold-primary);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.83rem;
+      color: var(--gold-light);
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .upsell-card {
+      background: #0e0b07;
+      border: 1px dashed var(--gold-primary);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
     .cart-item {
@@ -481,12 +793,7 @@
       gap: 10px;
     }
 
-    .qty-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .qty-controls { display: flex; align-items: center; gap: 8px; }
     .qty-btn {
       width: 28px;
       height: 28px;
@@ -498,17 +805,106 @@
       font-weight: bold;
     }
 
-    .form-group {
+    .coupon-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .payment-methods-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 12px;
       margin-bottom: 13px;
     }
 
-    .form-group label {
-      display: block;
-      font-size: 0.86rem;
+    .payment-methods-title {
+      font-size: 0.88rem;
       color: var(--gold-light);
-      margin-bottom: 5px;
+      font-weight: 700;
+      margin-bottom: 9px;
+      display: block;
     }
 
+    .payment-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .pay-option-card {
+      background: #0b0805;
+      border: 1.5px solid rgba(212, 175, 55, 0.25);
+      border-radius: 11px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .pay-option-card.active {
+      border-color: var(--gold-primary);
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--gold-light);
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.18);
+    }
+
+    .pay-option-card span {
+      display: block;
+      font-size: 1.3rem;
+      margin-bottom: 3px;
+    }
+
+    .bank-details-panel {
+      display: none;
+      margin-top: 12px;
+      background: #0a0704;
+      border: 1px dashed var(--gold-primary);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .bank-details-panel.open {
+      display: block;
+    }
+
+    .bank-info-row {
+      font-size: 0.84rem;
+      color: var(--text-main);
+      line-height: 1.65;
+      margin-bottom: 8px;
+      white-space: pre-line;
+    }
+
+    .btn-copy-bank {
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid var(--gold-primary);
+      color: var(--gold-light);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .gift-toggle-box {
+      background: var(--bg-elevated);
+      border: 1px dashed var(--gold-primary);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 13px;
+    }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.85rem; color: var(--gold-light); margin-bottom: 5px; }
     .form-control {
       width: 100%;
       background: #0b0805;
@@ -516,12 +912,7 @@
       color: var(--text-main);
       padding: 10px 12px;
       border-radius: 10px;
-      font-size: 0.94rem;
-    }
-
-    .form-control:focus {
-      outline: none;
-      border-color: var(--gold-primary);
+      font-size: 0.92rem;
     }
 
     .btn-whatsapp-link {
@@ -536,10 +927,7 @@
       padding: 13px;
       border-radius: 12px;
       font-weight: 700;
-      font-size: 1rem;
       margin-top: 10px;
-      text-align: center;
-      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.25);
     }
 
     .btn-copy-order {
@@ -551,18 +939,30 @@
       border-radius: 10px;
       margin-top: 8px;
       cursor: pointer;
-      font-size: 0.88rem;
     }
 
-    /* نافذة العرض ثلاثي الأبعاد */
-    .modal-3d-box {
-      max-width: 760px;
-      padding: 18px;
+    .floating-wa-btn {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #fff;
+      padding: 10px 15px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.84rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.35);
+      z-index: 95;
     }
 
+    .modal-3d-box { max-width: 760px; padding: 18px; }
     #canvas3dContainer {
       width: 100%;
-      height: 390px;
+      height: 380px;
       background: radial-gradient(circle at center, #261b0e 0%, #070503 100%);
       border-radius: 16px;
       border: 1px solid var(--border-gold);
@@ -570,10 +970,6 @@
       overflow: hidden;
       cursor: grab;
       touch-action: none;
-    }
-
-    #canvas3dContainer:active {
-      cursor: grabbing;
     }
 
     .controls-3d-bar {
@@ -591,27 +987,19 @@
       padding: 8px 14px;
       border-radius: 10px;
       cursor: pointer;
-      font-size: 0.88rem;
-      transition: all 0.2s;
+      font-size: 0.86rem;
     }
 
-    .item-3d-btn.active, .item-3d-btn:hover {
+    .item-3d-btn.active {
       background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
       color: #090705;
       font-weight: 700;
     }
 
-    /* تبويبات لوحة التحكم */
-    .admin-tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-
+    .admin-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
     .admin-tab-btn {
       flex: 1;
-      min-width: 120px;
+      min-width: 110px;
       padding: 9px 10px;
       border-radius: 10px;
       border: 1px solid var(--border-gold);
@@ -619,98 +1007,70 @@
       color: var(--text-muted);
       cursor: pointer;
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
     }
 
     .admin-tab-btn.active {
       background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
       color: #090705;
-      border-color: transparent;
     }
 
-    .admin-section {
-      display: none;
-    }
-
-    .admin-section.active {
-      display: block;
-    }
+    .admin-section { display: none; }
+    .admin-section.active { display: block; }
 
     .cutout-preview-box {
       display: flex;
       align-items: center;
       justify-content: center;
-      background-image:
-        linear-gradient(45deg, #1e1912 25%, transparent 25%),
-        linear-gradient(-45deg, #1e1912 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #1e1912 75%),
-        linear-gradient(-45deg, transparent 75%, #1e1912 75%);
-      background-size: 20px 20px;
-      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
       background-color: #120e09;
       border: 1px dashed var(--gold-primary);
       border-radius: 12px;
       padding: 12px;
-      min-height: 160px;
+      min-height: 150px;
       margin-bottom: 12px;
     }
 
-    .cutout-preview-box img {
-      max-height: 150px;
-      max-width: 100%;
-      object-fit: contain;
+    .cutout-preview-box img { max-height: 140px; max-width: 100%; object-fit: contain; }
+
+    .sync-status {
+      font-size: 0.82rem;
+      color: #7bed9f;
+      text-align: center;
+      padding: 7px;
+      background: rgba(46, 213, 115, 0.1);
+      border: 1px solid rgba(46, 213, 115, 0.3);
+      border-radius: 8px;
+      margin-bottom: 12px;
     }
 
     footer {
       background: #060403;
       border-top: 1px solid var(--border-gold);
-      padding: 26px 20px 20px;
+      padding: 26px 20px 75px;
       text-align: center;
       margin-top: auto;
     }
 
-    .footer-brand {
-      font-family: 'Amiri', serif;
-      font-size: 1.4rem;
-      color: var(--gold-primary);
-      margin-bottom: 5px;
-    }
-
-    .footer-sub {
-      color: var(--text-muted);
-      font-size: 0.86rem;
-      margin-bottom: 14px;
-    }
-
+    .footer-brand { font-family: 'Amiri', serif; font-size: 1.4rem; color: var(--gold-primary); margin-bottom: 5px; }
+    .footer-sub { color: var(--text-muted); font-size: 0.86rem; margin-bottom: 14px; }
     .footer-credits {
       border-top: 1px solid rgba(212, 175, 55, 0.14);
       padding-top: 12px;
-      margin-top: 8px;
       font-size: 0.82rem;
       color: #9e917a;
       display: flex;
       justify-content: center;
-      align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
-
-    .footer-credits span {
-      color: var(--gold-light);
-      font-weight: 500;
-    }
-
-    .footer-credits a {
-      color: var(--gold-primary);
-      text-decoration: none;
-      direction: ltr;
-    }
+    .footer-credits span { color: var(--gold-light); }
+    .footer-credits a { color: var(--gold-primary); text-decoration: none; direction: ltr; }
   </style>
 </head>
 <body>
 
   <div class="promo-bar" id="promoBarText">
-    ✨ نفحات ملكية — توصيل سريع لجميع المحافظات • عروض حصرية على العطور الملكية والبخور اليمني الفاخر ✨
+    ✨ نفحات ملكية — توصيل سريع لجميع المحافظات • خصم تلقائي عند طلب عبوتين فأكثر + كود الخصم: ROYAL10 ✨
   </div>
 
   <header>
@@ -723,7 +1083,8 @@
     </div>
 
     <div class="header-actions">
-      <button class="btn-outline" onclick="openAdminAuth()">⚙️ لوحة التحكم</button>
+      <button class="currency-toggle" id="currencyToggleBtn" onclick="toggleCurrency()">💱 ريال يمني</button>
+      <button class="btn-outline" onclick="openAdminAuth()">⚙️ الإدارة</button>
       <button class="btn-cart" onclick="openCartModal()">
         🛒 السلة <span class="cart-badge" id="cartCount">0</span>
       </button>
@@ -735,59 +1096,241 @@
     <h2>فخامة العطور الملكية وعبق البخور الأصيل</h2>
     <p>تشكيلة منتقاة بعناية من أرقى العطور الشرقية والعود المخلوط والبخور العدني واليمني الفاخر لتمنحك حضوراً لا يُنسى.</p>
 
-    <div class="showcase-3d-trigger-wrap">
+    <div class="hero-interactive-grid">
+      <button class="btn-3d-royal btn-ai-highlight" onclick="openAISommelier()">
+        <div class="icon-3d-orb">🤖</div>
+        <div class="text-3d-box">
+          <strong>مستشار العطور الذكي (AI)</strong>
+          <small>اكتب الجو أو الرائحة التي تريدها</small>
+        </div>
+      </button>
+
       <button class="btn-3d-royal" onclick="open3DShowcase()">
         <div class="icon-3d-orb">🔮</div>
         <div class="text-3d-box">
-          <strong>المعرض الملكي ثلاثي الأبعاد (3D)</strong>
-          <small>اضغط هنا لتحريك وتدوير العطور والبخور بيدك 360°</small>
+          <strong>المعرض ثلاثي الأبعاد (3D)</strong>
+          <small>دوّر العطر بيدك 360°</small>
+        </div>
+      </button>
+
+      <button class="btn-3d-royal" onclick="openGiftChestModal()">
+        <div class="icon-3d-orb">🎁</div>
+        <div class="text-3d-box">
+          <strong>افتح صندوق هديتك</strong>
+          <small>اربح خصماً أو عينة مجانية</small>
         </div>
       </button>
     </div>
   </section>
 
-  <div class="filters">
-    <button class="filter-btn active" onclick="filterProducts('all', this)">الكل</button>
-    <button class="filter-btn" onclick="filterProducts('عطور ملكية', this)">عطور ملكية</button>
-    <button class="filter-btn" onclick="filterProducts('بخور فاخر', this)">بخور فاخر</button>
-    <button class="filter-btn" onclick="filterProducts('عروض خاصة', this)">عروض خاصة</button>
+  <div class="trust-strip">
+    <div class="trust-item"><span>🤖</span><div><strong>مستشار ذكاء اصطناعي</strong><br><small style="color:var(--text-muted)">يرشح لك العطر الأنسب لذوقك وجوّك</small></div></div>
+    <div class="trust-item"><span>🏦</span><div><strong>دفع مرن وآمن</strong><br><small style="color:var(--text-muted)">عند الاستلام أو تحويل بنكي / حوالة</small></div></div>
+    <div class="trust-item"><span>🎁</span><div><strong>تغليف هدايا ملكي</strong><br><small style="color:var(--text-muted)">مع بطاقة إهداء مجانية حسب طلبك</small></div></div>
+    <div class="trust-item"><span>🔥</span><div><strong>خصومات الباقات</strong><br><small style="color:var(--text-muted)">وفر حتى 10% عند طلب أكثر من عبوة</small></div></div>
+  </div>
+
+  <div class="search-filter-area">
+    <div class="search-box-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن اسم عطر، عود، أو بخور..." oninput="renderProducts()">
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterProducts('all', this)">الكل</button>
+      <button class="filter-btn" onclick="filterProducts('عطور ملكية', this)">عطور ملكية</button>
+      <button class="filter-btn" onclick="filterProducts('بخور فاخر', this)">بخور فاخر</button>
+      <button class="filter-btn" onclick="filterProducts('عروض خاصة', this)">عروض خاصة</button>
+      <button class="filter-btn" onclick="filterProducts('favorites', this)">❤️ المفضلة</button>
+    </div>
   </div>
 
   <main class="container">
     <div class="products-grid" id="productsGrid"></div>
   </main>
 
-  <!-- نافذة المعرض ثلاثي الأبعاد 3D -->
+  <section class="reviews-section">
+    <div class="section-heading">
+      <h3>⭐ تجارب عملاء نفحات ملكية</h3>
+      <p>ثقة عملائنا هي سر تميزنا في عالم العطور والبخور</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"عطر مرزام بالعود فخم جداً وثباته في الثوب يظل ليومين كاملين، والتعامل راقٍ وسريع في التوصيل."</p>
+        <div class="review-author">— أبو محمد اليافعي • صنعاء</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"طلبت باقة أثير ومرزام كهدية مع التغليف والبطاقة، وصلت بشكل يبيض الوجه والرائحة تفتح النفس."</p>
+        <div class="review-author">— سالم الحميقاني • مأرب</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"بخور سنا العنبر أصيل ورائحته تملى المجلس هيبة بدون أي دخان مزعج. أنصح فيه وبقوة."</p>
+        <div class="review-author">— عبدالله باوزير • حضرموت</div>
+      </div>
+    </div>
+  </section>
+
+  <a id="floatingWaHelp" href="https://api.whatsapp.com/send?phone=967773329391&text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%81%D9%8A%20%D8%A7%D8%AE%D8%AA%D9%8A%D8%A7%D8%B1%20%D8%B9%D8%B7%D8%B1%20%D9%85%D9%86%20%D9%86%D9%81%D8%AD%D8%A7%D8%AA%20%D9%85%D9%84%D9%83%D9%8A%D8%A9" target="_blank" rel="noopener" class="floating-wa-btn">
+    💬 استشر خبير العطور
+  </a>
+
+  <!-- نافذة مستشار العطور بالذكاء الاصطناعي (AI) -->
+  <div class="modal-backdrop" id="aiSommelierModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>🤖 مستشار العطور والبخور الذكي (AI)</h3>
+        <button class="close-btn" onclick="closeModal('aiSommelierModal')">✕</button>
+      </div>
+
+      <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:10px; line-height:1.6;">
+        اكتب لنا <strong style="color:var(--gold-light);">نوع الرائحة</strong> أو <strong style="color:var(--gold-light);">الجو والمناسبة</strong> التي تبحث عنها، وسيحلل الذكاء الاصطناعي طلبك ويرشح لك الأنسب من متجرنا فوراً:
+      </p>
+
+      <textarea id="aiUserPrompt" class="ai-prompt-textarea" rows="3" placeholder="مثال: أريد عطر عود ثقيل وفخم للمجالس والمناسبات، أو بخور يثبت في البيت..."></textarea>
+
+      <div class="ai-chips-wrap">
+        <span class="ai-chip" onclick="runQuickAIPrompt('أريد عطر عود فخم وثقيل للمجالس والمناسبات الرسمية')">👑 عود فخم للمجالس</span>
+        <span class="ai-chip" onclick="runQuickAIPrompt('أبحث عن رائحة هادئة ومنعشة للصباح والدوام اليومي')">☀️ هادئ ومنعش للدوام</span>
+        <span class="ai-chip" onclick="runQuickAIPrompt('أريد بخور يمني أصيل يطيب البيت والمجلس ويثبت')">🔥 بخور أصيل للبيت</span>
+        <span class="ai-chip" onclick="runQuickAIPrompt('أبحث عن هدية فاخرة ومميزة لشخص غالٍ أو عريس')">🎁 هدية فخمة لشخص غالٍ</span>
+      </div>
+
+      <button type="button" class="btn-add" style="width:100%; padding:12px; font-size:0.95rem;" onclick="analyzeAIScentRequest()">
+        ✨ تحليل الذوق وترشيح العطر المناسب
+      </button>
+
+      <div id="aiResultContainer"></div>
+    </div>
+  </div>
+
+  <!-- نافذة صندوق الهدايا -->
+  <div class="modal-backdrop" id="giftChestModal">
+    <div class="modal-box" style="text-align:center;">
+      <div class="modal-header">
+        <h3>🎁 صندوق الهدايا الملكي</h3>
+        <button class="close-btn" onclick="closeModal('giftChestModal')">✕</button>
+      </div>
+      <div id="giftChestBody"></div>
+    </div>
+  </div>
+
+  <!-- نافذة تفاصيل المنتج -->
+  <div class="modal-backdrop" id="productDetailModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="detailTitle">تفاصيل العطر</h3>
+        <button class="close-btn" onclick="closeModal('productDetailModal')">✕</button>
+      </div>
+      <img id="detailImage" src="" alt="" class="detail-img">
+      <div class="perfume-stats">
+        <div class="stat-pill"><span>الحجم / الوزن:</span><strong id="detailSize">100 مل</strong></div>
+        <div class="stat-pill"><span>الثبات والفوحان:</span><strong>ثبات عالي +24 ساعة</strong></div>
+      </div>
+      <p id="detailDesc" style="color:var(--text-main); font-size:0.94rem; line-height:1.6;"></p>
+      <div class="notes-box">
+        <h4>🌿 المكونات والنوتات العطرية:</h4>
+        <p id="detailNotes" style="color:var(--text-muted); font-size:0.88rem; line-height:1.6;"></p>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; gap:10px;">
+        <strong id="detailPrice" style="font-size:1.3rem; color:var(--gold-light);"></strong>
+        <button id="detailAddBtn" class="btn-add" style="padding:11px 22px; font-size:0.95rem;">+ أضف للسلة الآن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة المعرض ثلاثي الأبعاد -->
   <div class="modal-backdrop" id="modal3D">
     <div class="modal-box modal-3d-box">
       <div class="modal-header">
         <h3>✨ المعاينة التفاعلية ثلاثية الأبعاد (3D)</h3>
         <button class="close-btn" onclick="closeModal('modal3D')">✕</button>
       </div>
-      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px; text-align: center;">
-        اسحب بإصبعك أو بالماوس لتدوير العطر 360 درجة في يدك واستكشاف تفاصيله
-      </p>
       <div id="canvas3dContainer"></div>
       <div class="controls-3d-bar" id="controls3dBar"></div>
     </div>
   </div>
 
-  <!-- نافذة سلة التسوق -->
+  <!-- نافذة سلة التسوق والدفع -->
   <div class="modal-backdrop" id="cartModal">
     <div class="modal-box">
       <div class="modal-header">
-        <h3>🛒 سلة المشتريات</h3>
+        <h3>🛒 سلة المشتريات والدفع</h3>
         <button class="close-btn" onclick="closeModal('cartModal')">✕</button>
       </div>
 
+      <div class="bundle-banner" id="bundleProgressBar"></div>
       <div id="cartItemsList"></div>
+      <div id="upsellSlot"></div>
 
-      <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-top:1px solid var(--border-gold); margin-top:10px;">
-        <span style="color:var(--text-muted);">الإجمالي الكلي:</span>
-        <strong style="font-size:1.25rem; color:var(--gold-light);" id="cartTotal">0 ريال</strong>
+      <div class="coupon-row">
+        <input type="text" id="couponInput" class="form-control" placeholder="لديك كود خصم؟ (مثال: ROYAL10)">
+        <button type="button" class="btn-add" style="white-space:nowrap;" onclick="applyCouponCode()">تطبيق الكود</button>
+      </div>
+      <div id="couponFeedback" style="font-size:0.82rem; color:#7bed9f; margin-bottom:10px;"></div>
+
+      <div style="background:#0d0a07; padding:12px; border-radius:12px; border:1px solid var(--border-gold); margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; font-size:0.88rem; color:var(--text-muted); margin-bottom:5px;">
+          <span>المجموع قبل الخصم:</span>
+          <span id="cartSubtotal">0 ريال</span>
+        </div>
+        <div id="discountRow" style="display:none; justify-content:space-between; font-size:0.88rem; color:#7bed9f; margin-bottom:5px;">
+          <span id="discountLabel">الخصم:</span>
+          <span id="cartDiscountVal">- 0 ريال</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding-top:6px; border-top:1px solid rgba(212,175,55,0.18);">
+          <span style="color:var(--gold-light); font-weight:700;">الإجمالي الصافي:</span>
+          <strong style="font-size:1.25rem; color:var(--gold-light);" id="cartTotal">0 ريال</strong>
+        </div>
       </div>
 
-      <div id="checkoutForm" style="margin-top:12px;">
+      <div class="payment-methods-box">
+        <span class="payment-methods-title">💳 اختر طريقة الدفع المناسبة لك:</span>
+        <div class="payment-options-grid">
+          <div class="pay-option-card active" id="payOptCod" onclick="selectPaymentMethod('cod')">
+            <span>💵</span>
+            الدفع عند الاستلام
+          </div>
+          <div class="pay-option-card" id="payOptTransfer" onclick="selectPaymentMethod('transfer')">
+            <span>🏦</span>
+            بنك أو حوالة مالية
+          </div>
+        </div>
+
+        <div class="bank-details-panel" id="bankDetailsPanel">
+          <div style="font-size:0.84rem; color:var(--gold-primary); font-weight:700; margin-bottom:6px;">
+            بيانات التحويل البنكي / الحوالات والمحافظ:
+          </div>
+          <div class="bank-info-row" id="bankInfoDisplay"></div>
+          <button type="button" class="btn-copy-bank" onclick="copyBankDetails()">📋 نسخ بيانات التحويل</button>
+
+          <div class="form-group" style="margin-bottom:8px;">
+            <label>البنك / شبكة الصرافة واسم المحوِّل *</label>
+            <input type="text" id="transferSenderInfo" class="form-control" placeholder="مثال: بنك الكريمي / شبكة النجم - باسم محمد..." oninput="updateWhatsAppHref()">
+          </div>
+          <div class="form-group" style="margin-bottom:4px;">
+            <label>رقم الحوالة / رقم الإشعار (إن وُجد)</label>
+            <input type="text" id="transferRefNumber" class="form-control" placeholder="اكتب رقم الحوالة أو رقم العملية..." oninput="updateWhatsAppHref()">
+          </div>
+          <small style="color:var(--text-muted); font-size:0.78rem; display:block; margin-top:4px;">
+            * بعد الضغط على زر الإرسال، يمكنك إرفاق صورة إشعار التحويل مباشرة في محادثة واتساب.
+          </small>
+        </div>
+      </div>
+
+      <div id="checkoutForm">
+        <div class="gift-toggle-box">
+          <label style="display:flex; align-items:center; gap:8px; cursor:pointer; color:var(--gold-light); font-weight:700; font-size:0.88rem;">
+            <input type="checkbox" id="isGiftCheck" onchange="toggleGiftBox()"> 🎁 إرسال الطلب كهدية (تغليف فاخر + بطاقة إهداء)
+          </label>
+          <div id="giftInputs" style="display:none; margin-top:10px;">
+            <input type="text" id="giftToName" class="form-control" placeholder="اسم المُهدى إليه..." style="margin-bottom:8px;" oninput="updateWhatsAppHref()">
+            <input type="text" id="giftCardMsg" class="form-control" placeholder="عبارة الإهداء على البطاقة..." oninput="updateWhatsAppHref()">
+          </div>
+        </div>
+
         <div class="form-group">
           <label>الاسم الكامل *</label>
           <input type="text" id="custName" class="form-control" placeholder="اكتب اسمك الكريم" oninput="updateWhatsAppHref()">
@@ -800,16 +1343,15 @@
           <label>المدينة / العنوان *</label>
           <input type="text" id="custAddress" class="form-control" placeholder="مثال: مأرب - شارع الجامعة" oninput="updateWhatsAppHref()">
         </div>
-
         <a id="whatsappCheckoutLink" href="#" target="_blank" rel="noopener" class="btn-whatsapp-link" onclick="return validateAndSendWhatsApp(event)">
-          📲 إرسال الطلب مباشرة عبر واتساب
+          📲 تأكيد وإرسال الطلب عبر واتساب
         </a>
         <button type="button" class="btn-copy-order" onclick="copyOrderText()">📋 نسخ تفاصيل الطلب يدوياً</button>
       </div>
     </div>
   </div>
 
-  <!-- نافذة تسجيل دخول لوحة التحكم -->
+  <!-- نافذة دخول الإدارة -->
   <div class="modal-backdrop" id="adminAuthModal">
     <div class="modal-box" style="max-width: 380px; text-align:center;">
       <div class="modal-header">
@@ -824,7 +1366,7 @@
     </div>
   </div>
 
-  <!-- نافذة لوحة التحكم -->
+  <!-- نافذة لوحة التحكم السحابية -->
   <div class="modal-backdrop" id="adminPanelModal">
     <div class="modal-box" style="max-width: 670px;">
       <div class="modal-header">
@@ -832,31 +1374,38 @@
         <button class="close-btn" onclick="closeModal('adminPanelModal')">✕</button>
       </div>
 
+      <div class="sync-status">☁️ متصل بالسحابة: أي تعديل يظهر فوراً عند جميع الزبائن</div>
+
       <div class="admin-tabs">
         <button class="admin-tab-btn active" onclick="switchAdminTab('tabProducts', this)">🛍️ المنتجات</button>
-        <button class="admin-tab-btn" onclick="switchAdminTab('tab3D', this)">🔮 إعدادات ثلاثي الأبعاد (3D)</button>
+        <button class="admin-tab-btn" onclick="switchAdminTab('tab3D', this)">🔮 إعدادات 3D</button>
         <button class="admin-tab-btn" onclick="switchAdminTab('tabGeneral', this)">⚙️ إعدادات عامة</button>
       </div>
 
-      <!-- تبويب المنتجات -->
       <div id="tabProducts" class="admin-section active">
         <div style="background:var(--bg-elevated); padding:14px; border-radius:12px; margin-bottom:16px; border:1px solid var(--border-gold);">
-          <h4 style="color:var(--gold-light); margin-bottom:10px;">➕ إضافة عطر أو بخور جديد</h4>
+          <h4 style="color:var(--gold-light); margin-bottom:10px;">➕ إضافة عطر أو بخور جديد للجميع</h4>
           <div class="form-group">
             <label>اسم المنتج</label>
             <input type="text" id="prodName" class="form-control" placeholder="مثال: عطر أثير الملكي">
           </div>
-          <div class="form-group">
-            <label>التصنيف</label>
-            <select id="prodCat" class="form-control">
-              <option value="عطور ملكية">عطور ملكية</option>
-              <option value="بخور فاخر">بخور فاخر</option>
-              <option value="عروض خاصة">عروض خاصة</option>
-            </select>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div class="form-group">
+              <label>التصنيف</label>
+              <select id="prodCat" class="form-control">
+                <option value="عطور ملكية">عطور ملكية</option>
+                <option value="بخور فاخر">بخور فاخر</option>
+                <option value="عروض خاصة">عروض خاصة</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>الحجم / الوزن</label>
+              <input type="text" id="prodSize" class="form-control" placeholder="مثال: 100 مل">
+            </div>
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
             <div class="form-group">
-              <label>السعر الحالي (ريال)</label>
+              <label>السعر الحالي (ريال يمني)</label>
               <input type="number" id="prodPrice" class="form-control" placeholder="5000">
             </div>
             <div class="form-group">
@@ -869,35 +1418,32 @@
             <input type="text" id="prodDesc" class="form-control" placeholder="عطر فواح هادئ بلمسة من الأناقة...">
           </div>
           <div class="form-group">
+            <label>المكونات والنوتات العطرية (يستخدمها الذكاء الاصطناعي لترشيح العطر)</label>
+            <input type="text" id="prodNotes" class="form-control" placeholder="العود الكمبودي، العنبر، المسك الأبيض...">
+          </div>
+          <div class="form-group">
             <label>صورة المنتج (من جهازك أو رابط)</label>
             <input type="file" id="prodImageFile" accept="image/*" class="form-control" style="margin-bottom:8px;">
             <input type="text" id="prodImageUrl" class="form-control" placeholder="أو الصق رابط الصورة المباشر هنا...">
           </div>
-          <button class="btn-add" style="width:100%; padding:11px;" onclick="addNewProduct()">نشر المنتج في المتجر</button>
+          <button class="btn-add" id="btnPublishProd" style="width:100%; padding:11px;" onclick="addNewProduct()">☁️ نشر المنتج لجميع الزبائن</button>
         </div>
 
         <h4 style="color:var(--gold-light); margin-bottom:10px;">المنتجات المعروضة حالياً</h4>
         <div id="adminProductsList"></div>
       </div>
 
-      <!-- تبويب إعدادات الصورة ثلاثية الأبعاد والقص التلقائي -->
       <div id="tab3D" class="admin-section">
         <div style="background:var(--bg-elevated); padding:14px; border-radius:12px; margin-bottom:16px; border:1px solid var(--border-gold);">
-          <h4 style="color:var(--gold-light); margin-bottom:6px;">✂️ إضافة صورة عطر للمعرض ثلاثي الأبعاد (قص تلقائي)</h4>
-          <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">
-            اختر صورة العطر من جهازك، وسيقوم النظام بالتعرف على الخلفية وقص زجاجة العطر تلقائياً لعرضها كمجسم ثلاثي الأبعاد.
-          </p>
-
+          <h4 style="color:var(--gold-light); margin-bottom:6px;">✂️ إضافة عطر للمعرض ثلاثي الأبعاد (قص تلقائي)</h4>
           <div class="form-group">
             <label>اسم العطر في المعرض 3D</label>
-            <input type="text" id="item3DName" class="form-control" placeholder="مثال: عطر أثير الملكي">
+            <input type="text" id="item3DName" class="form-control" placeholder="مثال: عطر الفلامينغو الملكي">
           </div>
-
           <div class="form-group">
             <label>اختر صورة العطر</label>
             <input type="file" id="item3DFile" accept="image/*" class="form-control" onchange="handle3DImageUpload(event)">
           </div>
-
           <div class="form-group">
             <label style="display:flex; justify-content:space-between;">
               <span>حساسية قص الخلفية التلقائي:</span>
@@ -905,31 +1451,63 @@
             </label>
             <input type="range" id="cutoutTolerance" min="10" max="110" value="42" style="width:100%; accent-color:var(--gold-primary);" oninput="document.getElementById('toleranceVal').textContent=this.value; reprocess3DCutout();">
           </div>
-
           <div class="cutout-preview-box" id="cutoutPreviewBox">
             <span style="color:var(--text-muted); font-size:0.85rem;">معاينة العطر بعد قص الخلفية ستظهر هنا</span>
           </div>
-
-          <button class="btn-add" style="width:100%; padding:11px;" onclick="saveCustom3DItem()">✨ إضافة العطر للمعرض ثلاثي الأبعاد</button>
+          <button class="btn-add" id="btnSave3D" style="width:100%; padding:11px;" onclick="saveCustom3DItem()">☁️ نشر العطر في المعرض 3D للجميع</button>
         </div>
-
         <h4 style="color:var(--gold-light); margin-bottom:10px;">العطور المضافة في المعرض 3D</h4>
         <div id="admin3DList"></div>
       </div>
 
-      <!-- تبويب الإعدادات العامة -->
       <div id="tabGeneral" class="admin-section">
+        <div style="background:var(--bg-elevated); padding:14px; border-radius:12px; border:1px solid var(--border-gold); margin-bottom:14px;">
+          <h4 style="color:var(--gold-light); margin-bottom:10px;">🏦 إعدادات الحسابات البنكية والحوالات</h4>
+          <div class="form-group">
+            <label>اسم مستلم الحوالات (الرباعي)</label>
+            <input type="text" id="adminRecipientNameInput" class="form-control" value="هاني إبراهيم أحمد صالح">
+          </div>
+          <div class="form-group">
+            <label>رقم المحفظة الإلكترونية / الجوال للتحويل (جيب / ون كاش / فلوسك)</label>
+            <input type="text" id="adminWalletNumInput" class="form-control" value="773329391">
+          </div>
+          <div class="form-group">
+            <label>أرقام الحسابات البنكية وشبكات الصرافة (الكريمي / النجم / الامتياز...)</label>
+            <textarea id="adminBankInfoInput" class="form-control" rows="3" placeholder="اكتب هنا رقم حسابك في بنك الكريمي (يمني وسعودي) وشبكات الصرافة المعتمدة..."></textarea>
+          </div>
+        </div>
+
         <div style="background:var(--bg-elevated); padding:14px; border-radius:12px; border:1px solid var(--border-gold);">
-          <h4 style="color:var(--gold-light); margin-bottom:10px;">إعدادات التواصل والشريط المتحرك</h4>
+          <h4 style="color:var(--gold-light); margin-bottom:10px;">إعدادات التواصل والكوبونات والعملة</h4>
           <div class="form-group">
             <label>رقم واتساب استقبال الطلبات (يبدأ بـ 967)</label>
             <input type="text" id="adminWhatsappInput" class="form-control" value="967773329391">
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div class="form-group">
+              <label>كود الخصم الترويجي</label>
+              <input type="text" id="adminCouponCodeInput" class="form-control" value="ROYAL10">
+            </div>
+            <div class="form-group">
+              <label>نسبة خصم الكود (%)</label>
+              <input type="number" id="adminCouponPercentInput" class="form-control" value="10">
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div class="form-group">
+              <label>سعر صرف الريال السعودي (باليمني)</label>
+              <input type="number" id="adminSarRateInput" class="form-control" value="140">
+            </div>
+            <div class="form-group">
+              <label>حد التوصيل المجاني (ريال يمني)</label>
+              <input type="number" id="adminFreeShipInput" class="form-control" value="15000">
+            </div>
           </div>
           <div class="form-group">
             <label>نص شريط العروض العلوي</label>
             <input type="text" id="adminPromoInput" class="form-control">
           </div>
-          <button class="btn-add" style="width:100%; padding:11px;" onclick="saveStoreSettings()">حفظ الإعدادات</button>
+          <button class="btn-add" style="width:100%; padding:11px;" onclick="saveStoreSettings()">☁️ حفظ جميع الإعدادات للجميع</button>
         </div>
       </div>
     </div>
@@ -946,689 +1524,4 @@
   </footer>
 
   <script>
-    const ADMIN_PIN = "555083";
-    let storeWhatsapp = localStorage.getItem("nafhat_wa") || "967773329391";
-    let promoText = localStorage.getItem("nafhat_promo") || "✨ نفحات ملكية — توصيل سريع لجميع المحافظات • عروض حصرية على العطور الملكية والبخور اليمني الفاخر ✨";
-
-    const defaultProducts = [
-      {
-        id: 1,
-        name: "عطر أثير (ATHEER)",
-        category: "عطور ملكية",
-        price: 4500,
-        oldPrice: 5500,
-        desc: "عطر فواح هادئ بلمسة من الأناقة الملكية وثبات يدوم طويلاً.",
-        image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80"
-      },
-      {
-        id: 2,
-        name: "عطر مرزام (MIRZAM)",
-        category: "عطور ملكية",
-        price: 5000,
-        oldPrice: 6000,
-        desc: "عطر العود المخلوط بهيبة لا تُقاوم، مصمم لعشاق الفخامة والأصالة.",
-        image: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=600&q=80"
-      },
-      {
-        id: 3,
-        name: "بخور سنا العنبر الفاخر",
-        category: "بخور فاخر",
-        price: 3500,
-        oldPrice: 4500,
-        desc: "بخور يمني فاخر بعبق العود والعنبر الأصيل يملأ المجالس بالدفء والمهابة.",
-        image: "https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=600&q=80"
-      },
-      {
-        id: 4,
-        name: "باقة التميز الملكية (أثير + مرزام)",
-        category: "عروض خاصة",
-        price: 8500,
-        oldPrice: 11500,
-        desc: "احصل على عطر أثير الهادئ وعطر مرزام بالعود معاً بسعر العرض الملكي الخاص.",
-        image: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=600&q=80"
-      }
-    ];
-
-    let products = JSON.parse(localStorage.getItem("nafhat_products")) || defaultProducts;
-    let custom3DItems = JSON.parse(localStorage.getItem("nafhat_3d_items")) || [];
-    let cart = [];
-    let currentFilter = "all";
-
-    document.getElementById("promoBarText").textContent = promoText;
-
-    function renderProducts() {
-      const grid = document.getElementById("productsGrid");
-      grid.innerHTML = "";
-      const filtered = currentFilter === "all" ? products : products.filter(p => p.category === currentFilter);
-
-      filtered.forEach(prod => {
-        const card = document.createElement("div");
-        card.className = "product-card";
-        card.innerHTML = `
-          ${prod.oldPrice ? `<span class="badge-offer">عرض خاص</span>` : ""}
-          <div class="product-img-wrap">
-            <img src="${prod.image}" alt="${prod.name}" onerror="this.src='https://via.placeholder.com/400x300/130f0a/d4af37?text=نفحات+ملكية'">
-          </div>
-          <div class="product-body">
-            <span class="product-cat">${prod.category}</span>
-            <h3 class="product-title">${prod.name}</h3>
-            <p class="product-desc">${prod.desc}</p>
-            <div class="product-footer">
-              <div class="price-box">
-                <span class="price-current">${Number(prod.price).toLocaleString()} ريال</span>
-                ${prod.oldPrice ? `<span class="price-old">${Number(prod.oldPrice).toLocaleString()} ريال</span>` : ""}
-              </div>
-              <button class="btn-add" onclick="addToCart(${prod.id})">+ أضف للسلة</button>
-            </div>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function filterProducts(cat, btn) {
-      currentFilter = cat;
-      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderProducts();
-    }
-
-    function addToCart(id) {
-      const prod = products.find(p => p.id === id);
-      if (!prod) return;
-      const existing = cart.find(item => item.id === id);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ ...prod, qty: 1 });
-      }
-      updateCartUI();
-    }
-
-    function changeQty(id, delta) {
-      const item = cart.find(i => i.id === id);
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) {
-        cart = cart.filter(i => i.id !== id);
-      }
-      updateCartUI();
-    }
-
-    function updateCartUI() {
-      const count = cart.reduce((sum, item) => sum + item.qty, 0);
-      document.getElementById("cartCount").textContent = count;
-
-      const list = document.getElementById("cartItemsList");
-      if (cart.length === 0) {
-        list.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:20px 0;">السلة فارغة حالياً.. اختر عطرك المفضل!</p>`;
-        document.getElementById("cartTotal").textContent = "0 ريال";
-        updateWhatsAppHref();
-        return;
-      }
-
-      let total = 0;
-      list.innerHTML = cart.map(item => {
-        const sub = item.price * item.qty;
-        total += sub;
-        return `
-          <div class="cart-item">
-            <div>
-              <strong style="color:var(--gold-light); display:block;">${item.name}</strong>
-              <small style="color:var(--text-muted);">${Number(item.price).toLocaleString()} ريال × ${item.qty}</small>
-            </div>
-            <div class="qty-controls">
-              <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
-              <span>${item.qty}</span>
-              <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      document.getElementById("cartTotal").textContent = `${total.toLocaleString()} ريال`;
-      updateWhatsAppHref();
-    }
-
-    function buildOrderMessage() {
-      const name = document.getElementById("custName").value.trim() || "غير محدد";
-      const phone = document.getElementById("custPhone").value.trim() || "غير محدد";
-      const address = document.getElementById("custAddress").value.trim() || "غير محدد";
-      let total = 0;
-      let itemsLines = cart.map((item, idx) => {
-        const sub = item.price * item.qty;
-        total += sub;
-        return `${idx + 1}. ${item.name} (الكمية: ${item.qty}) = ${sub.toLocaleString()} ريال`;
-      }).join("\n");
-
-      return `👑 *طلب جديد من متجر نفحات ملكية* 👑\n\n` +
-             `👤 *الاسم:* ${name}\n` +
-             `📱 *الجوال:* ${phone}\n` +
-             `📍 *العنوان:* ${address}\n\n` +
-             `🛍️ *تفاصيل الطلب:*\n${itemsLines}\n\n` +
-             `💰 *الإجمالي الكلي:* ${total.toLocaleString()} ريال`;
-    }
-
-    function updateWhatsAppHref() {
-      const link = document.getElementById("whatsappCheckoutLink");
-      const cleanPhone = storeWhatsapp.replace(/\D/g, "");
-      const msg = encodeURIComponent(buildOrderMessage());
-      link.href = `https://api.whatsapp.com/send?phone=${cleanPhone}&text=${msg}`;
-    }
-
-    function validateAndSendWhatsApp(e) {
-      if (cart.length === 0) {
-        e.preventDefault();
-        alert("يرجى إضافة منتج واحد على الأقل إلى السلة أولاً.");
-        return false;
-      }
-      const name = document.getElementById("custName").value.trim();
-      const phone = document.getElementById("custPhone").value.trim();
-      const address = document.getElementById("custAddress").value.trim();
-      if (!name || !phone || !address) {
-        e.preventDefault();
-        alert("يرجى إدخال الاسم ورقم الجوال والعنوان لإرسال الطلب عبر واتساب.");
-        return false;
-      }
-      updateWhatsAppHref();
-      return true;
-    }
-
-    function copyOrderText() {
-      if (cart.length === 0) {
-        alert("السلة فارغة!");
-        return;
-      }
-      navigator.clipboard.writeText(buildOrderMessage()).then(() => {
-        alert("تم نسخ تفاصيل الطلب بنجاح!");
-      });
-    }
-
-    function openCartModal() {
-      updateCartUI();
-      document.getElementById("cartModal").classList.add("open");
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("open");
-    }
-
-    /* لوحة التحكم */
-    function openAdminAuth() {
-      document.getElementById("adminPassInput").value = "";
-      document.getElementById("adminAuthModal").classList.add("open");
-    }
-
-    function verifyAdmin() {
-      const entered = document.getElementById("adminPassInput").value.trim();
-      if (entered === ADMIN_PIN) {
-        closeModal("adminAuthModal");
-        document.getElementById("adminWhatsappInput").value = storeWhatsapp;
-        document.getElementById("adminPromoInput").value = promoText;
-        renderAdminProducts();
-        renderAdmin3DList();
-        document.getElementById("adminPanelModal").classList.add("open");
-      } else {
-        alert("الرمز السري غير صحيح!");
-      }
-    }
-
-    function switchAdminTab(tabId, btn) {
-      document.querySelectorAll(".admin-tab-btn").forEach(b => b.classList.remove("active"));
-      document.querySelectorAll(".admin-section").forEach(s => s.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById(tabId).classList.add("active");
-    }
-
-    function saveStoreSettings() {
-      const newWa = document.getElementById("adminWhatsappInput").value.trim();
-      const newPromo = document.getElementById("adminPromoInput").value.trim();
-      if (newWa) {
-        storeWhatsapp = newWa;
-        localStorage.setItem("nafhat_wa", storeWhatsapp);
-      }
-      if (newPromo) {
-        promoText = newPromo;
-        localStorage.setItem("nafhat_promo", promoText);
-        document.getElementById("promoBarText").textContent = promoText;
-      }
-      updateWhatsAppHref();
-      alert("تم حفظ إعدادات المتجر بنجاح!");
-    }
-
-    function addNewProduct() {
-      const name = document.getElementById("prodName").value.trim();
-      const category = document.getElementById("prodCat").value;
-      const price = Number(document.getElementById("prodPrice").value);
-      const oldPrice = Number(document.getElementById("prodOldPrice").value) || null;
-      const desc = document.getElementById("prodDesc").value.trim() || "منتج فاخر من تشكيلة نفحات ملكية.";
-      const fileInput = document.getElementById("prodImageFile");
-      const urlInput = document.getElementById("prodImageUrl").value.trim();
-
-      if (!name || !price) {
-        alert("يرجى كتابة اسم المنتج والسعر.");
-        return;
-      }
-
-      const saveProd = (imgData) => {
-        products.unshift({
-          id: Date.now(),
-          name,
-          category,
-          price,
-          oldPrice,
-          desc,
-          image: imgData || "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80"
-        });
-        localStorage.setItem("nafhat_products", JSON.stringify(products));
-        renderProducts();
-        renderAdminProducts();
-        document.getElementById("prodName").value = "";
-        document.getElementById("prodPrice").value = "";
-        document.getElementById("prodOldPrice").value = "";
-        document.getElementById("prodDesc").value = "";
-        document.getElementById("prodImageUrl").value = "";
-        fileInput.value = "";
-        alert("تمت إضافة المنتج إلى المتجر بنجاح!");
-      };
-
-      if (fileInput.files && fileInput.files[0]) {
-        const reader = new FileReader();
-        reader.onload = (e) => saveProd(e.target.result);
-        reader.readAsDataURL(fileInput.files[0]);
-      } else {
-        saveProd(urlInput);
-      }
-    }
-
-    function deleteProduct(id) {
-      if (!confirm("هل تريد حذف هذا المنتج؟")) return;
-      products = products.filter(p => p.id !== id);
-      localStorage.setItem("nafhat_products", JSON.stringify(products));
-      renderProducts();
-      renderAdminProducts();
-    }
-
-    function renderAdminProducts() {
-      const list = document.getElementById("adminProductsList");
-      list.innerHTML = products.map(p => `
-        <div class="cart-item">
-          <div>
-            <strong style="color:var(--gold-light);">${p.name}</strong>
-            <small style="display:block; color:var(--text-muted);">${p.category} • ${p.price} ريال</small>
-          </div>
-          <button class="qty-btn" style="border-color:#e74c3c; color:#e74c3c; width:auto; padding:0 10px;" onclick="deleteProduct(${p.id})">حذف</button>
-        </div>
-      `).join("");
-    }
-
-    /* خوارزمية القص التلقائي لخلفية العطر + حفظه في المعرض ثلاثي الأبعاد */
-    let rawUploaded3DImage = null;
-    let processedCutoutDataUrl = null;
-
-    function handle3DImageUpload(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          rawUploaded3DImage = img;
-          reprocess3DCutout();
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function reprocess3DCutout() {
-      if (!rawUploaded3DImage) return;
-      const tolerance = Number(document.getElementById("cutoutTolerance").value);
-      const canvas = document.createElement("canvas");
-      const maxDim = 480;
-      let w = rawUploaded3DImage.width;
-      let h = rawUploaded3DImage.height;
-      if (w > maxDim || h > maxDim) {
-        if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
-        else { w = Math.round((w * maxDim) / h); h = maxDim; }
-      }
-      canvas.width = w;
-      canvas.height = h;
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(rawUploaded3DImage, 0, 0, w, h);
-
-      const imgData = ctx.getImageData(0, 0, w, h);
-      const data = imgData.data;
-
-      // أخذ عينات من زوايا وحواف الصورة للتعرف على لون الخلفية تلقائياً
-      const sampleCoords = [
-        [0, 0], [w - 1, 0], [0, h - 1], [w - 1, h - 1],
-        [Math.floor(w / 2), 0], [0, Math.floor(h / 2)], [w - 1, Math.floor(h / 2)]
-      ];
-      const bgColors = sampleCoords.map(([x, y]) => {
-        const idx = (y * w + x) * 4;
-        return [data[idx], data[idx + 1], data[idx + 2]];
-      });
-
-      // تتبع الاتصال من الحواف (Flood Fill) لقص الخلفية المحيطة بالعطر فقط دون المساس بتفاصيل الزجاجة الداخلية
-      const visited = new Uint8Array(w * h);
-      const queue = [];
-
-      const colorMatch = (r, g, b) => {
-        for (let i = 0; i < bgColors.length; i++) {
-          const [br, bg, bb] = bgColors[i];
-          const dist = Math.sqrt((r - br) ** 2 + (g - bg) ** 2 + (b - bb) ** 2);
-          if (dist <= tolerance) return dist;
-        }
-        return -1;
-      };
-
-      for (let x = 0; x < w; x++) {
-        queue.push(x, (h - 1) * w + x);
-      }
-      for (let y = 0; y < h; y++) {
-        queue.push(y * w, y * w + (w - 1));
-      }
-
-      while (queue.length > 0) {
-        const pos = queue.pop();
-        if (visited[pos]) continue;
-        visited[pos] = 1;
-
-        const idx = pos * 4;
-        const dist = colorMatch(data[idx], data[idx + 1], data[idx + 2]);
-        if (dist !== -1) {
-          data[idx + 3] = 0; // جعل البكسل شفافاً
-          const x = pos % w;
-          const y = (pos - x) / w;
-          if (x > 0 && !visited[pos - 1]) queue.push(pos - 1);
-          if (x < w - 1 && !visited[pos + 1]) queue.push(pos + 1);
-          if (y > 0 && !visited[pos - w]) queue.push(pos - w);
-          if (y < h - 1 && !visited[pos + w]) queue.push(pos + w);
-        }
-      }
-
-      // قص الفراغات الشفافة الزائدة حول العطر ليظهر بحجم مثالي
-      let minX = w, minY = h, maxX = 0, maxY = 0;
-      for (let y = 0; y < h; y++) {
-        for (let x = 0; x < w; x++) {
-          if (data[(y * w + x) * 4 + 3] > 20) {
-            if (x < minX) minX = x;
-            if (x > maxX) maxX = x;
-            if (y < minY) minY = y;
-            if (y > maxY) maxY = y;
-          }
-        }
-      }
-
-      ctx.putImageData(imgData, 0, 0);
-
-      if (maxX > minX && maxY > minY) {
-        const cropW = maxX - minX + 1;
-        const cropH = maxY - minY + 1;
-        const croppedCanvas = document.createElement("canvas");
-        croppedCanvas.width = cropW;
-        croppedCanvas.height = cropH;
-        croppedCanvas.getContext("2d").drawImage(canvas, minX, minY, cropW, cropH, 0, 0, cropW, cropH);
-        processedCutoutDataUrl = croppedCanvas.toDataURL("image/png");
-      } else {
-        processedCutoutDataUrl = canvas.toDataURL("image/png");
-      }
-
-      document.getElementById("cutoutPreviewBox").innerHTML = `<img src="${processedCutoutDataUrl}" alt="معاينة العطر المقصوص">`;
-    }
-
-    function saveCustom3DItem() {
-      const name = document.getElementById("item3DName").value.trim();
-      if (!name || !processedCutoutDataUrl) {
-        alert("يرجى إدخال اسم العطر واختيار صورته أولاً.");
-        return;
-      }
-      custom3DItems.push({
-        id: "custom_" + Date.now(),
-        name,
-        image: processedCutoutDataUrl
-      });
-      localStorage.setItem("nafhat_3d_items", JSON.stringify(custom3DItems));
-      renderAdmin3DList();
-      render3DButtons();
-      document.getElementById("item3DName").value = "";
-      document.getElementById("item3DFile").value = "";
-      rawUploaded3DImage = null;
-      processedCutoutDataUrl = null;
-      document.getElementById("cutoutPreviewBox").innerHTML = `<span style="color:var(--gold-light); font-size:0.88rem;">✅ تمت الإضافة بنجاح إلى المعرض 3D!</span>`;
-    }
-
-    function deleteCustom3DItem(id) {
-      custom3DItems = custom3DItems.filter(i => i.id !== id);
-      localStorage.setItem("nafhat_3d_items", JSON.stringify(custom3DItems));
-      renderAdmin3DList();
-      render3DButtons();
-    }
-
-    function renderAdmin3DList() {
-      const list = document.getElementById("admin3DList");
-      if (custom3DItems.length === 0) {
-        list.innerHTML = `<p style="color:var(--text-muted); font-size:0.85rem;">لا توجد صور مخصصة مضافة بعد (تظهر المجسمات الافتراضية حالياً).</p>`;
-        return;
-      }
-      list.innerHTML = custom3DItems.map(item => `
-        <div class="cart-item">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <img src="${item.image}" style="width:40px; height:40px; object-fit:contain; background:#090705; border-radius:6px; padding:2px;">
-            <strong style="color:var(--gold-light);">${item.name}</strong>
-          </div>
-          <button class="qty-btn" style="border-color:#e74c3c; color:#e74c3c; width:auto; padding:0 10px;" onclick="deleteCustom3DItem('${item.id}')">حذف</button>
-        </div>
-      `).join("");
-    }
-
-    /* المعرض ثلاثي الأبعاد 3D باستخدام Three.js */
-    let scene, camera, renderer, currentGroup, smokeParticles = [];
-    let is3DInitialized = false;
-    let isDragging = false, prevX = 0, prevY = 0;
-
-    function render3DButtons() {
-      const bar = document.getElementById("controls3dBar");
-      let html = `
-        <button class="item-3d-btn active" onclick="switch3DModel('atheer', this)">عطر أثير الملكي</button>
-        <button class="item-3d-btn" onclick="switch3DModel('mirzam', this)">عطر مرزام بالعود</button>
-        <button class="item-3d-btn" onclick="switch3DModel('incense', this)">مبخرة سنا العنبر</button>
-      `;
-      custom3DItems.forEach(item => {
-        html += `<button class="item-3d-btn" onclick="switch3DModel('${item.id}', this)">✨ ${item.name}</button>`;
-      });
-      bar.innerHTML = html;
-    }
-
-    function open3DShowcase() {
-      render3DButtons();
-      document.getElementById("modal3D").classList.add("open");
-      if (!is3DInitialized) {
-        init3DScene();
-        is3DInitialized = true;
-      }
-      if (custom3DItems.length > 0) {
-        const lastBtn = document.getElementById("controls3dBar").lastElementChild;
-        switch3DModel(custom3DItems[custom3DItems.length - 1].id, lastBtn);
-      }
-    }
-
-    function init3DScene() {
-      const container = document.getElementById("canvas3dContainer");
-      scene = new THREE.Scene();
-
-      camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
-      camera.position.set(0, 1.1, 5.8);
-
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      renderer.setSize(container.clientWidth, container.clientHeight);
-      renderer.setPixelRatio(window.devicePixelRatio);
-      container.innerHTML = "";
-      container.appendChild(renderer.domElement);
-
-      const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
-      scene.add(ambientLight);
-
-      const goldLight = new THREE.PointLight(0xffd700, 1.8, 20);
-      goldLight.position.set(3, 4, 4);
-      scene.add(goldLight);
-
-      const rimLight = new THREE.PointLight(0x4488ff, 0.9, 20);
-      rimLight.position.set(-4, 2, -3);
-      scene.add(rimLight);
-
-      build3DModel("atheer");
-
-      const dom = renderer.domElement;
-      dom.addEventListener("pointerdown", e => {
-        isDragging = true;
-        prevX = e.clientX;
-        prevY = e.clientY;
-      });
-      window.addEventListener("pointerup", () => isDragging = false);
-      dom.addEventListener("pointermove", e => {
-        if (!isDragging || !currentGroup) return;
-        const dx = e.clientX - prevX;
-        const dy = e.clientY - prevY;
-        currentGroup.rotation.y += dx * 0.013;
-        currentGroup.rotation.x = Math.max(-0.5, Math.min(0.6, currentGroup.rotation.x + dy * 0.008));
-        prevX = e.clientX;
-        prevY = e.clientY;
-      });
-
-      function animate() {
-        requestAnimationFrame(animate);
-        if (currentGroup && !isDragging) {
-          currentGroup.rotation.y += 0.007;
-        }
-        smokeParticles.forEach(p => {
-          p.position.y += 0.012;
-          p.material.opacity -= 0.004;
-          if (p.material.opacity <= 0) {
-            p.position.y = 0.8;
-            p.position.x = (Math.random() - 0.5) * 0.25;
-            p.material.opacity = 0.55;
-          }
-        });
-        renderer.render(scene, camera);
-      }
-      animate();
-    }
-
-    function switch3DModel(type, btn) {
-      document.querySelectorAll(".item-3d-btn").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      build3DModel(type);
-    }
-
-    function build3DModel(type) {
-      if (currentGroup) scene.remove(currentGroup);
-      smokeParticles = [];
-      currentGroup = new THREE.Group();
-
-      const goldMat = new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.85, roughness: 0.2 });
-
-      if (type.startsWith("custom_")) {
-        const customObj = custom3DItems.find(i => i.id === type);
-        if (customObj) {
-          const loader = new THREE.TextureLoader();
-          loader.load(customObj.image, (tex) => {
-            const aspect = tex.image.width / tex.image.height;
-            const height = 2.7;
-            const width = Math.min(2.6, height * aspect);
-
-            // إنشاء مجسم ثلاثي الأبعاد متعدد الطبقات لإعطاء عمق وسُمك ذهبي للعطر المقصوص
-            const layers = 8;
-            const depth = 0.14;
-            for (let i = 0; i < layers; i++) {
-              const zPos = -depth / 2 + (i / (layers - 1)) * depth;
-              const isEdge = i > 0 && i < layers - 1;
-              const mat = new THREE.MeshStandardMaterial({
-                map: tex,
-                transparent: true,
-                alphaTest: 0.15,
-                color: isEdge ? 0xd4af37 : 0xffffff,
-                metalness: isEdge ? 0.75 : 0.1,
-                roughness: isEdge ? 0.25 : 0.4,
-                side: THREE.DoubleSide
-              });
-              const plane = new THREE.Mesh(new THREE.PlaneGeometry(width, height), mat);
-              plane.position.set(0, 0.05, zPos);
-              currentGroup.add(plane);
-            }
-          });
-        }
-      } else if (type === "atheer" || type === "mirzam") {
-        const isAtheer = type === "atheer";
-        const liquidColor = isAtheer ? 0xe6b83a : 0xc97b18;
-        const capColor = isAtheer ? 0x0b3d91 : 0x111111;
-
-        const glassGeo = new THREE.CylinderGeometry(0.72, 0.72, 2.3, 32);
-        const glassMat = new THREE.MeshPhysicalMaterial({
-          color: liquidColor,
-          metalness: 0.1,
-          roughness: 0.1,
-          transmission: 0.55,
-          transparent: true,
-          opacity: 0.92
-        });
-        const bottle = new THREE.Mesh(glassGeo, glassMat);
-        bottle.position.y = -0.2;
-        currentGroup.add(bottle);
-
-        const labelGeo = new THREE.CylinderGeometry(0.735, 0.735, 1.1, 32, 1, true, -0.7, 1.4);
-        const labelMat = new THREE.MeshStandardMaterial({ color: 0x120d08, metalness: 0.4, roughness: 0.5 });
-        const label = new THREE.Mesh(labelGeo, labelMat);
-        label.position.y = -0.2;
-        currentGroup.add(label);
-
-        const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, 0.22, 32), goldMat);
-        collar.position.y = 1.05;
-        currentGroup.add(collar);
-
-        const capMat = new THREE.MeshStandardMaterial({ color: capColor, metalness: 0.6, roughness: 0.25 });
-        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.75, 32), capMat);
-        cap.position.y = 1.52;
-        currentGroup.add(cap);
-      } else {
-        const base = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.85, 0.45, 32), goldMat);
-        base.position.y = -1.1;
-        currentGroup.add(base);
-
-        const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.35, 0.7, 32), goldMat);
-        stem.position.y = -0.55;
-        currentGroup.add(stem);
-
-        const bowl = new THREE.Mesh(new THREE.SphereGeometry(0.85, 32, 20, 0, Math.PI * 2, 0.3, 2.2), goldMat);
-        bowl.position.y = 0.25;
-        currentGroup.add(bowl);
-
-        const crownTop = new THREE.Mesh(new THREE.ConeGeometry(0.65, 0.75, 16, 1, true), goldMat);
-        crownTop.position.y = 1.05;
-        currentGroup.add(crownTop);
-
-        for (let i = 0; i < 14; i++) {
-          const sGeo = new THREE.SphereGeometry(0.14 + Math.random() * 0.1, 12, 12);
-          const sMat = new THREE.MeshBasicMaterial({ color: 0xf5efe0, transparent: true, opacity: Math.random() * 0.5 });
-          const smoke = new THREE.Mesh(sGeo, sMat);
-          smoke.position.set((Math.random() - 0.5) * 0.25, 0.9 + i * 0.18, (Math.random() - 0.5) * 0.25);
-          currentGroup.add(smoke);
-          smokeParticles.push(smoke);
-        }
-      }
-
-      const pedestal = new THREE.Mesh(
-        new THREE.CylinderGeometry(1.45, 1.55, 0.16, 48),
-        new THREE.MeshStandardMaterial({ color: 0x1a130b, metalness: 0.5, roughness: 0.4 })
-      );
-      pedestal.position.y = -1.42;
-      currentGroup.add(pedestal);
-
-      scene.add(currentGroup);
-    }
-
-    renderProducts();
-  </script>
-</body>
-  </html>
+    const FIREBASE_DB_UR
