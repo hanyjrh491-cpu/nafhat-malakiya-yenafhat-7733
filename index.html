@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     :root {
       --bg-dark: #090705;
@@ -18,6 +19,7 @@
       --text-main: #f8f4eb;
       --text-muted: #b8ab92;
       --border-gold: rgba(212, 175, 55, 0.28);
+      --shadow-gold: 0 10px 30px rgba(212, 175, 55, 0.14);
     }
 
     * {
@@ -54,7 +56,7 @@
       position: fixed;
       top: 16px;
       left: 50%;
-      transform: translateX(-50%) translateY(-140px);
+      transform: translateX(-50%) translateY(-130px);
       background: linear-gradient(135deg, #241b0e, #120d06);
       border: 1.5px solid var(--gold-primary);
       color: var(--gold-light);
@@ -64,7 +66,7 @@
       font-weight: 700;
       z-index: 9999;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85);
-      transition: transform 0.3s ease;
+      transition: transform 0.35s ease;
       text-align: center;
       max-width: 90%;
     }
@@ -77,9 +79,9 @@
       background: linear-gradient(90deg, #1b1408, #4d3810, #1b1408);
       border-bottom: 1px solid var(--border-gold);
       color: var(--gold-light);
-      padding: 6px 12px;
+      padding: 7px 12px;
       text-align: center;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 500;
       line-height: 1.4;
     }
@@ -88,9 +90,10 @@
       position: sticky;
       top: 0;
       z-index: 90;
-      background: rgba(9, 7, 5, 0.97);
+      background: rgba(9, 7, 5, 0.96);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-gold);
-      padding: 9px 12px;
+      padding: 10px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -106,15 +109,15 @@
     }
 
     .crown-icon {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: radial-gradient(circle, rgba(212, 175, 55, 0.25), rgba(212, 175, 55, 0.05));
       border: 1px solid var(--gold-primary);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       flex-shrink: 0;
     }
 
@@ -124,14 +127,16 @@
 
     .brand-title h1 {
       font-family: 'Amiri', serif;
-      font-size: 1.35rem;
-      color: var(--gold-light);
+      font-size: 1.4rem;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-primary), var(--gold-dark));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       line-height: 1.15;
       white-space: nowrap;
     }
 
     .brand-title span {
-      font-size: 0.66rem;
+      font-size: 0.68rem;
       color: var(--text-muted);
       display: block;
       white-space: nowrap;
@@ -195,52 +200,61 @@
     /* القسم الترحيبي والأيقونات المرتبة */
     .hero {
       text-align: center;
-      padding: 16px 14px 10px;
+      padding: 22px 14px 12px;
       max-width: 720px;
       margin: 0 auto;
     }
 
+    .hero-crown {
+      font-size: 1.9rem;
+      margin-bottom: 4px;
+      filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.5));
+    }
+
     .hero h2 {
       font-family: 'Amiri', serif;
-      font-size: clamp(1.55rem, 5vw, 2.5rem);
-      color: var(--gold-light);
-      margin-bottom: 5px;
+      font-size: clamp(1.65rem, 5.5vw, 2.7rem);
+      background: linear-gradient(135deg, #fff3c4, var(--gold-primary), #b6891e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
       line-height: 1.25;
     }
 
     .hero p {
       color: var(--text-muted);
-      font-size: 0.84rem;
-      margin: 0 auto 12px;
-      line-height: 1.5;
+      font-size: 0.88rem;
+      margin: 0 auto 14px;
+      line-height: 1.55;
     }
 
+    /* أزرار التفاعل الرئيسية المرتبة */
     .hero-actions-stack {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
       width: 100%;
     }
 
     .btn-action-card {
       background: linear-gradient(145deg, #1b140b, #0e0a06);
       border: 1.5px solid var(--border-gold);
-      border-radius: 14px;
-      padding: 10px 11px;
+      border-radius: 15px;
+      padding: 11px 12px;
       color: var(--gold-light);
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 10px;
       text-align: right;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.45);
       width: 100%;
     }
 
     .btn-action-card.ai-featured {
       background: linear-gradient(135deg, #281c0c 0%, #140e07 100%);
       border: 1.5px solid var(--gold-primary);
-      box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.22);
     }
 
     .hero-two-cols {
@@ -252,19 +266,19 @@
     .hero-two-cols .btn-action-card {
       flex: 1;
       min-width: 0;
-      padding: 9px 8px;
+      padding: 10px 9px;
     }
 
     .icon-3d-orb {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
       color: #090705;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       flex-shrink: 0;
     }
 
@@ -275,7 +289,7 @@
 
     .text-3d-box strong {
       display: block;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       color: var(--gold-light);
       margin-bottom: 1px;
     }
@@ -283,15 +297,17 @@
     .text-3d-box small {
       display: block;
       color: var(--text-muted);
-      font-size: 0.71rem;
+      font-size: 0.72rem;
       line-height: 1.3;
     }
 
+    /* شريط الأيقونتين الصغيرتين (اكتشف الخصومات + دفع آمن) */
     .mini-badges-row {
       display: flex;
       justify-content: center;
       align-items: center;
       gap: 8px;
+      margin-top: 2px;
       width: 100%;
     }
 
@@ -302,7 +318,7 @@
       border-radius: 25px;
       padding: 7px 10px;
       color: var(--gold-light);
-      font-size: 0.76rem;
+      font-size: 0.77rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -310,6 +326,7 @@
       justify-content: center;
       gap: 5px;
       white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
     }
 
     .mini-pill-btn.discounts-pill {
@@ -320,14 +337,14 @@
     /* شريط البحث والتصفية */
     .search-filter-area {
       max-width: 1200px;
-      margin: 4px auto 14px;
+      margin: 6px auto 16px;
       padding: 0 14px;
     }
 
     .search-box-wrap {
       width: 100%;
       max-width: 480px;
-      margin: 0 auto 9px;
+      margin: 0 auto 10px;
       position: relative;
     }
 
@@ -336,9 +353,9 @@
       background: var(--bg-card);
       border: 1px solid var(--border-gold);
       color: var(--text-main);
-      padding: 9px 35px 9px 14px;
+      padding: 10px 36px 10px 14px;
       border-radius: 30px;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
     }
 
     .search-input:focus {
@@ -352,7 +369,7 @@
       top: 50%;
       transform: translateY(-50%);
       color: var(--gold-primary);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
     }
 
     .filters {
@@ -366,13 +383,13 @@
       background: var(--bg-card);
       border: 1px solid var(--border-gold);
       color: var(--text-muted);
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 30px;
       cursor: pointer;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
     }
 
-    .filter-btn.active {
+    .filter-btn.active, .filter-btn:hover {
       background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
       color: #090705;
       font-weight: 700;
@@ -389,7 +406,7 @@
     .products-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
-      gap: 15px;
+      gap: 16px;
       width: 100%;
     }
 
@@ -439,7 +456,7 @@
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      background: rgba(9, 7, 5, 0.82);
+      background: rgba(9, 7, 5, 0.8);
       border: 1px solid var(--border-gold);
       color: #fff;
       display: flex;
@@ -457,7 +474,7 @@
 
     .product-img-wrap {
       width: 100%;
-      height: 210px;
+      height: 215px;
       background: #0d0a07;
       overflow: hidden;
       cursor: pointer;
@@ -601,7 +618,7 @@
     .review-text { font-size: 0.84rem; color: var(--text-main); line-height: 1.5; margin-bottom: 7px; }
     .review-author { font-size: 0.76rem; color: var(--gold-light); font-weight: 700; }
 
-    /* النوافذ المنبثقة (متوافقة 100% مع WebView) */
+    /* النوافذ المنبثقة */
     .modal-backdrop {
       position: fixed;
       top: 0;
@@ -610,15 +627,16 @@
       left: 0;
       width: 100%;
       height: 100%;
-      background: rgba(0, 0, 0, 0.9);
+      background: rgba(0, 0, 0, 0.88);
       display: none;
-      overflow-y: auto;
-      z-index: 600;
-      padding: 18px 12px 90px;
+      align-items: center;
+      justify-content: center;
+      z-index: 500;
+      padding: 12px;
     }
 
     .modal-backdrop.open {
-      display: block;
+      display: flex;
     }
 
     .modal-box {
@@ -627,10 +645,11 @@
       border-radius: 20px;
       width: 100%;
       max-width: 520px;
-      margin: 10px auto;
+      max-height: 88vh;
+      overflow-y: auto;
       padding: 16px;
       position: relative;
-      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.95);
+      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.9);
     }
 
     .modal-header {
@@ -650,17 +669,18 @@
     }
 
     .close-btn {
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.08);
       border: 1px solid var(--border-gold);
       color: var(--text-main);
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       cursor: pointer;
       flex-shrink: 0;
-      font-size: 1rem;
+      font-size: 0.95rem;
     }
 
+    /* بطاقات نافذة الخصومات والدفع الآمن */
     .offer-item-box {
       background: var(--bg-elevated);
       border: 1px solid var(--border-gold);
@@ -690,6 +710,7 @@
       line-height: 1.45;
     }
 
+    /* واجهة مستشار الذكاء الاصطناعي */
     .ai-prompt-textarea {
       width: 100%;
       background: #0b0805;
@@ -705,6 +726,7 @@
 
     .ai-prompt-textarea:focus {
       outline: none;
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
     }
 
     .ai-chips-wrap {
@@ -718,9 +740,9 @@
       background: var(--bg-elevated);
       border: 1px solid var(--border-gold);
       color: var(--gold-light);
-      padding: 6px 10px;
+      padding: 5px 9px;
       border-radius: 20px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       cursor: pointer;
     }
 
@@ -1011,26 +1033,26 @@
 
     .floating-wa-btn {
       position: fixed;
-      bottom: 62px;
+      bottom: 66px;
       left: 12px;
       background: linear-gradient(135deg, #25d366, #128c7e);
       color: #fff;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
+      padding: 8px 13px;
+      border-radius: 30px;
       text-decoration: none;
-      font-size: 1.3rem;
+      font-weight: 700;
+      font-size: 0.78rem;
       display: flex;
       align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+      gap: 5px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
       z-index: 95;
     }
 
     .modal-3d-box { max-width: 700px; padding: 15px; }
     #canvas3dContainer {
       width: 100%;
-      height: 310px;
+      height: 320px;
       background: radial-gradient(circle at center, #261b0e 0%, #070503 100%);
       border-radius: 15px;
       border: 1px solid var(--border-gold);
@@ -1162,10 +1184,12 @@
   </header>
 
   <section class="hero">
+    <div class="hero-crown">👑</div>
     <h2>فخامة العطور الملكية وعبق البخور الأصيل</h2>
     <p>تشكيلة منتقاة بعناية من أرقى العطور الشرقية والعود المخلوط والبخور العدني واليمني الفاخر.</p>
 
     <div class="hero-actions-stack">
+      <!-- أيقونة الذكاء الاصطناعي الرئيسية -->
       <button type="button" class="btn-action-card ai-featured" onclick="openAISommelier()">
         <div class="icon-3d-orb">🤖</div>
         <div class="text-3d-box">
@@ -1174,6 +1198,7 @@
         </div>
       </button>
 
+      <!-- صف المعرض 3D وصندوق الهدية -->
       <div class="hero-two-cols">
         <button type="button" class="btn-action-card" onclick="open3DShowcase()">
           <div class="icon-3d-orb">🔮</div>
@@ -1192,6 +1217,7 @@
         </button>
       </div>
 
+      <!-- أيقونتان صغيرتان مدمجتان: اكتشف الخصومات + دفع آمن -->
       <div class="mini-badges-row">
         <button type="button" class="mini-pill-btn discounts-pill" onclick="openModalById('discountsModal')">
           🏷️ اكتشف الخصومات
@@ -1246,8 +1272,8 @@
     </div>
   </section>
 
-  <a id="floatingWaHelp" href="https://api.whatsapp.com/send?phone=967773329391&text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%81%D9%8A%20%D8%A7%D8%AE%D8%AA%D9%8A%D8%A7%D8%B1%20%D8%B9%D8%B7%D8%B1%20%D9%85%D9%86%20%D9%86%D9%81%D8%AD%D8%A7%D8%AA%20%D9%85%D9%84%D9%83%D9%8A%D8%A9" target="_blank" rel="noopener" class="floating-wa-btn" title="تواصل مع خبير العطور">
-    💬
+  <a id="floatingWaHelp" href="https://api.whatsapp.com/send?phone=967773329391&text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%81%D9%8A%20%D8%A7%D8%AE%D8%AA%D9%8A%D8%A7%D8%B1%20%D8%B9%D8%B7%D8%B1%20%D9%85%D9%86%20%D9%86%D9%81%D8%AD%D8%A7%D8%AA%20%D9%85%D9%84%D9%83%D9%8A%D8%A9" target="_blank" rel="noopener" class="floating-wa-btn">
+    💬 استشر الخبير
   </a>
 
   <!-- نافذة اكتشف الخصومات المجمعة -->
@@ -1586,20 +1612,4 @@
             <label>اسم العطر في المعرض 3D</label>
             <input type="text" id="item3DName" class="form-control" placeholder="مثال: عطر الفلامينغو الملكي">
           </div>
-          <div class="form-group">
-            <label>اختر صورة العطر</label>
-            <input type="file" id="item3DFile" accept="image/*" class="form-control" onchange="handle3DImageUpload(event)">
-          </div>
-          <div class="form-group">
-            <label style="display:flex; justify-content:space-between;">
-              <span>حساسية قص الخلفية التلقائي:</span>
-              <span id="toleranceVal" style="color:var(--gold-primary);">42</span>
-            </label>
-            <input type="range" id="cutoutTolerance" min="10" max="110" value="42" style="width:100%; accent-color:var(--gold-primary);" oninput="document.getElementById('toleranceVal').textContent=this.value; reprocess3DCutout();">
-          </div>
-          <div class="cutout-preview-box" id="cutoutPreviewBox">
-            <span style="color:var(--text-muted); font-size:0.8rem;">معاينة العطر بعد قص الخلفية ستظهر هنا</span>
-          </div>
-          <button type="button" class="btn-add" id="btnSave3D" style="width:100%; padding:10px;" onclick="saveCustom3DItem()">☁️ نشر العطر في المعرض 3D للجميع</button>
-        </div>
-        <h4 style="color:var(--gold-light); margin-bo
+          <div class="form-gr
