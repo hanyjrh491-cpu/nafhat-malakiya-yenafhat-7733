@@ -3012,6 +3012,43 @@
     }
   });
 </script>
+<!-- تفعيل وضع العمل بدون إنترنت وحفظ أحدث المنتجات تلقائياً -->
+<div id="offlineNoticeBar" style="display:none; position:fixed; bottom:0; left:0; right:0; background:#2b1d08; border-top:1px solid #d4af37; color:#f6e08b; text-align:center; padding:7px 12px; font-size:0.78rem; font-weight:700; z-index:9997;">
+  📡 أنت تتصفح المتجر الآن بدون إنترنت (يتم عرض آخر المنتجات المحفوظة)
+</div>
+
+<script>
+  // تسجيل ملف العمل بدون نت
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function() {
+      navigator.serviceWorker.register('./sw.js').catch(function() {});
+    });
+  }
+
+  // حفظ آخر بيانات السحابة تلقائياً في ذاكرة الجوال لتعمل بدون نت
+  window.addEventListener('load', function() {
+    setTimeout(function() {
+      try {
+        if (typeof products !== 'undefined' && products.length > 0) {
+          localStorage.setItem('nafhat_products', JSON.stringify(products));
+        }
+        if (typeof custom3DItems !== 'undefined') {
+          localStorage.setItem('nafhat_3d_items', JSON.stringify(custom3DItems));
+        }
+      } catch (e) {}
+    }, 3500);
+  });
+
+  // إظهار وإخفاء شريط التنبيه عند انقطاع أو عودة الإنترنت
+  function updateOfflineStatus() {
+    var bar = document.getElementById('offlineNoticeBar');
+    if (!bar) return;
+    bar.style.display = navigator.onLine ? 'none' : 'block';
+  }
+  window.addEventListener('online', updateOfflineStatus);
+  window.addEventListener('offline', updateOfflineStatus);
+  updateOfflineStatus();
+</script>
 
 </body>
 </html>
